@@ -43,7 +43,8 @@ Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design
 | Like, love, not for me | `rate(id, rating)` (null clears) | `PUT library/ratings/:titleId` `{ rating }`, `DELETE …` (new) | Yes |
 | Comments | `CommentRepository.list`, `post`, `toggleLike`, `report`, `delete` | `GET/POST streaming/titles/:id/comments`, `POST …/comments/:cid/like`, `POST …/:cid/report`, `DELETE …/:cid` (new) | Read: no; write: yes |
 | Comment likes | `CommentRepository.liked` | `GET library/comment-likes` (new) | Yes |
-| Player | `PlaybackRepository.start(titleId, episodeId:)` → `PlaybackGrant { url, expiresAt, captions, intro, adBreaks }` | `POST streaming/playback` (new) | Yes |
+| Player | `PlaybackRepository.start(titleId, episodeId:, dataSaver:)` → `PlaybackGrant { url, expiresAt, captions, intro, adBreaks }` | `POST streaming/playback` `{ titleId, episodeId?, quality?: "data_saver" }` (new) | Yes |
+| Subtitles | `PlaybackRepository.captionText(caption)` | the caption file's https URL (site-relative paths resolve against the stream site), fetched **without** the member's token | — |
 | Player progress | `LibraryRepository.saveProgress(...)` every 5 s and on exit | `PUT library/progress` `{ titleId, episodeId?, seconds, duration, done }` (new) | Yes |
 | Viewing activity | `removeProgress(id)`, `clearProgress` | `DELETE library/progress[/:titleId]` (new) | Yes |
 | Account: name | `AccountRepository.updateName` | `PATCH auth/me` | Yes |

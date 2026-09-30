@@ -12,10 +12,10 @@ enum AppButtonStyle { primary, light, glass }
 
 /// A pill button, at least 48 dp tall, with the brand's press feedback.
 class AppButton extends StatelessWidget {
-  const AppButton({super.key, required this.label, required this.onPressed, this.icon, this.style = AppButtonStyle.primary, this.loading = false, this.expand = false});
+  const AppButton({super.key, required this.label, required this.onPressed, this.icon, this.style = AppButtonStyle.primary, this.loading = false, this.expand = false, this.large = false});
 
-  const AppButton.light({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = false}) : style = AppButtonStyle.light;
-  const AppButton.glass({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = false}) : style = AppButtonStyle.glass;
+  const AppButton.light({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = false, this.large = false}) : style = AppButtonStyle.light;
+  const AppButton.glass({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = false, this.large = false}) : style = AppButtonStyle.glass;
 
   final String label;
   final VoidCallback? onPressed;
@@ -26,13 +26,16 @@ class AppButton extends StatelessWidget {
   /// Fill the available width (forms, sheets).
   final bool expand;
 
+  /// 56 dp tall with a bigger label: the one main action on a screen (Play).
+  final bool large;
+
   @override
   Widget build(BuildContext context) {
     final fg = style == AppButtonStyle.glass ? AppColors.textPrimary : Colors.black;
     final enabled = onPressed != null && !loading;
 
     final content = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
+      constraints: BoxConstraints(minHeight: large ? 56 : 48),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Row(
@@ -42,9 +45,9 @@ class AppButton extends StatelessWidget {
             if (loading)
               SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2, color: fg))
             else if (icon != null)
-              Icon(icon, size: 20, color: fg),
+              Icon(icon, size: large ? 28 : 20, color: fg),
             if (loading || icon != null) const SizedBox(width: 8),
-            Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: AppText.bodyStrong.copyWith(color: fg, fontSize: 15))),
+            Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: AppText.bodyStrong.copyWith(color: fg, fontSize: large ? 17 : 15, fontWeight: large ? FontWeight.w700 : null))),
           ],
         ),
       ),
@@ -59,7 +62,15 @@ class AppButton extends StatelessWidget {
           ),
           child: content,
         ),
-      AppButtonStyle.light => DecoratedBox(decoration: const BoxDecoration(color: AppColors.textPrimary, borderRadius: AppRadii.pillAll), child: content),
+      AppButtonStyle.light => DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.textPrimary,
+            borderRadius: AppRadii.pillAll,
+            // A soft light under the big button lifts it off dark artwork.
+            boxShadow: large ? [BoxShadow(color: Colors.white.withValues(alpha: 0.18), blurRadius: 28, offset: const Offset(0, 8))] : null,
+          ),
+          child: content,
+        ),
       AppButtonStyle.glass => GlassPanel(radius: AppRadii.pill, rim: false, child: content),
     };
 

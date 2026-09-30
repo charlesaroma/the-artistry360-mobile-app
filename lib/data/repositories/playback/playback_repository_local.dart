@@ -1,4 +1,7 @@
 // ─── Playback Repository (demo) ───────────────────────────────────
+import 'package:flutter/foundation.dart' show FlutterError;
+import 'package:flutter/services.dart' show rootBundle;
+
 import 'package:artistry360_stream/data/model/playback_api_model.dart';
 import 'package:artistry360_stream/data/model/title_api_model.dart';
 import 'package:artistry360_stream/data/repositories/playback/playback_repository.dart';
@@ -16,7 +19,7 @@ class PlaybackRepositoryLocal implements PlaybackRepository {
   final Member? Function() _currentMember;
 
   @override
-  Future<PlaybackGrant> start(String titleId, {String? episodeId}) async {
+  Future<PlaybackGrant> start(String titleId, {String? episodeId, bool dataSaver = false}) async {
     final member = _currentMember() ?? (throw const Unauthorized());
     await demoLatency(400);
     final raw = (await loadDemoJson('titles') as List).cast<Map<String, dynamic>>().where((t) => t['id'] == titleId).firstOrNull;
@@ -44,5 +47,16 @@ class PlaybackRepositoryLocal implements PlaybackRepository {
       intro: intro,
       adBreaks: film.access == AccessTier.free ? const [0] : const [],
     );
+  }
+
+  /// The demo's bundled files, in `assets/demo/captions/`.
+  @override
+  Future<String> captionText(Caption caption) async {
+    final name = Uri.parse(caption.src).pathSegments.lastOrNull ?? '';
+    try {
+      return await rootBundle.loadString('assets/demo/captions/$name');
+    } on FlutterError {
+      throw const NotFound("Subtitles aren't available.");
+    }
   }
 }

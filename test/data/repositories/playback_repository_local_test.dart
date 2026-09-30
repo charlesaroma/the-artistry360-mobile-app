@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:artistry360_stream/data/repositories/playback/playback_repository_local.dart';
 import 'package:artistry360_stream/domain/models/failure.dart';
+import 'package:artistry360_stream/domain/models/film.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 
 void main() {
@@ -39,5 +40,11 @@ void main() {
     final grant = await repo.start('ttl_020', episodeId: 'cl_s1e1');
     expect(grant.intro?.end, greaterThan(grant.intro!.start));
     expect(repo.start('ttl_020', episodeId: 'nope'), throwsA(isA<NotFound>()));
+  });
+
+  test('demo subtitles come from the bundled WebVTT files', () async {
+    final text = await repo.captionText(const Caption(lang: 'en', label: 'English', src: '/captions/demo-en.vtt'));
+    expect(text, startsWith('WEBVTT'));
+    expect(repo.captionText(const Caption(lang: 'x', label: 'x', src: '/captions/missing.vtt')), throwsA(isA<NotFound>()));
   });
 }

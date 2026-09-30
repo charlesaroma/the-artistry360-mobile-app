@@ -247,6 +247,16 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 - **Comments:** 500 characters, spoiler cover, like, report, delete your own.
 - **Player route:** asks the server for a grant and shows the real states (brand loader, locked, offline). The video itself comes in step 6.
 
-**Still to rebuild on the design system:** the player (step 6), and Account and the auth screens (step 7).
+**Step 6 (the player), 30 Sep 2026:**
+- **Playback:** landscape and full screen; HLS through `video_player`; resumes where you stopped; the brand sting once per title per session.
+- **Controls:** ±10 s, double-tap seek, a scrub bar that seeks on release, and a settings sheet (speed, subtitle track and size, auto next, auto skip intro).
+- **Around the video:** the rating notice for 7 s, Skip intro or auto-skip, Up next with a 10-second countdown, and an end screen with ratings. Progress is saved every 5 s, on pause and on exit.
+- **Settings honoured:** Wi-Fi only (asks first on mobile data) and data saver (asks the server for about 480p).
+- **Protection:** the screen stays on. Android blocks screenshots and recordings (FLAG_SECURE); iOS covers the picture while the screen is recorded or mirrored.
+- **Native code:** one small channel, in `MainActivity.kt` and `AppDelegate.swift`, for the secure screen, recording detection and network type. `connectivity_plus` conflicts with `wakelock_plus`, which is why the network check is native.
+- **Code layout:** the playback logic lives in `PlaybackSession`; the screen only draws. `test/code_size_test.dart` enforces file (300) and `build()` (100) limits.
+- **Not yet:** ads before free titles (AdMob, E-05). An iOS build to confirm the new Swift code: it passes a syntax check, but the full build clashed with a `flutter run` already open on the simulator.
+
+**Still to rebuild on the design system:** Account and the auth screens (step 7).
 
 **Next:** Home, Films and Search (step 4); the title page, episodes and comments (step 5); the player (step 6); My List, Account and the auth screens (step 7); then visual QA on devices (step 8).

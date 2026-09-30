@@ -38,6 +38,7 @@ flutter:
   # (tool/export_demo_json.mjs; docs/04-backend-readiness.md).
   assets:
     - assets/demo/
+    - assets/demo/captions/
 
   # Quicksand, the brand font (SIL Open Font Licence, assets/fonts/OFL.txt).
   # One variable file; weights are applied with FontVariation (core/design/typography.dart).

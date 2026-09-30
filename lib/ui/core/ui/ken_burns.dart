@@ -34,7 +34,9 @@ class _KenBurnsState extends State<KenBurns> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
+    // Clipped: the zoom must never paint over what sits below the picture.
+    return ClipRect(
+      child: RepaintBoundary(
       child: AnimatedBuilder(
         animation: _c,
         child: widget.child,
@@ -45,6 +47,7 @@ class _KenBurnsState extends State<KenBurns> with SingleTickerProviderStateMixin
             child: Transform.scale(scale: 1.04 + 0.10 * t, child: child),
           );
         },
+      ),
       ),
     );
   }

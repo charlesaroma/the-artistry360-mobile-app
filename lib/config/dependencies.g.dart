@@ -154,6 +154,52 @@ final class ApiClientProvider
 
 String _$apiClientHash() => r'86b37f44f4a46e2f2c431b8de26e7f3799a3e5cd';
 
+/// The phone's screen, network and keep-awake, for the player.
+
+@ProviderFor(deviceService)
+final deviceServiceProvider = DeviceServiceProvider._();
+
+/// The phone's screen, network and keep-awake, for the player.
+
+final class DeviceServiceProvider
+    extends $FunctionalProvider<DeviceService, DeviceService, DeviceService>
+    with $Provider<DeviceService> {
+  /// The phone's screen, network and keep-awake, for the player.
+  DeviceServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deviceServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deviceServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<DeviceService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  DeviceService create(Ref ref) {
+    return deviceService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeviceService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeviceService>(value),
+    );
+  }
+}
+
+String _$deviceServiceHash() => r'7315242d961a333171df5cf8d05437d3dfbdccf6';
+
 /// The demo auth repository, kept so the other demo repositories can ask
 /// who is signed in (the real API reads that from the token).
 
@@ -473,7 +519,7 @@ final class PlaybackRepositoryProvider
 }
 
 String _$playbackRepositoryHash() =>
-    r'68799ad3cf6eb11627cf66ed05bcc20582a9228f';
+    r'307d409715d5c03faf37b2db10e9b77a3892b2c4';
 
 @ProviderFor(accountRepository)
 final accountRepositoryProvider = AccountRepositoryProvider._();

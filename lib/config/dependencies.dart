@@ -31,6 +31,7 @@ import 'package:artistry360_stream/data/repositories/titles/title_repository.dar
 import 'package:artistry360_stream/data/repositories/titles/title_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/titles/title_repository_remote.dart';
 import 'package:artistry360_stream/data/services/api/api_client.dart';
+import 'package:artistry360_stream/data/services/device_service.dart';
 import 'package:artistry360_stream/data/services/token_store.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 
@@ -56,6 +57,10 @@ ApiClient apiClient(Ref ref) => ApiClient.create(
       tokens: ref.watch(tokenStoreProvider),
       onSessionExpired: () => ref.read(sessionExpiryProvider)(),
     );
+
+/// The phone's screen, network and keep-awake, for the player.
+@Riverpod(keepAlive: true)
+DeviceService deviceService(Ref ref) => const DeviceService();
 
 bool _demo(Ref ref) => ref.watch(flavorProvider).useDemoData;
 
@@ -91,7 +96,7 @@ CommentRepository commentRepository(Ref ref) =>
 
 @Riverpod(keepAlive: true)
 PlaybackRepository playbackRepository(Ref ref) =>
-    _demo(ref) ? PlaybackRepositoryLocal(_member(ref)) : PlaybackRepositoryRemote(ref.watch(apiClientProvider));
+    _demo(ref) ? PlaybackRepositoryLocal(_member(ref)) : PlaybackRepositoryRemote(ref.watch(apiClientProvider), siteBase: WebUrls.stream);
 
 @Riverpod(keepAlive: true)
 AccountRepository accountRepository(Ref ref) => _demo(ref)

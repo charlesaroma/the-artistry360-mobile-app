@@ -9,7 +9,8 @@
 | Start every file with a heading: `// ─── Title Screen ─────────────` then `///` on the public class saying what it's for | Anyone can scan a folder and know each file in seconds (the websites use `/* Poster Card */`) |
 | Mark sections of long widget trees: `// ── Hero ──`, `// ── Episodes ──` | Jump straight to the part of a screen you're changing |
 | One public widget per file; helpers below it as private `_Widgets` | The file name tells you where a widget lives |
-| Keep files under about 250 lines; split by section when longer | Short files are read, long ones are skimmed |
+| Keep files to about 250 lines (**fails above 300**), `build()` to about 80 (**fails above 100**), a screen class to 150–200. `test/code_size_test.dart` enforces the hard limits | Short files are read, long ones are skimmed. If you scroll to find where a widget closes, it's too long |
+| Over the limit? Extract sub-trees into widget classes (`_Row`, `PlayerLayers`), and move state and logic into a view model or a plain class (`PlaybackSession`) | A 500-line screen doing API calls, validation, state and layout is four things in one file |
 | Name by meaning: `PosterCard`, `canWatch`, `titleProvider`; files in `snake_case` | The code reads like the product |
 | Comment *why*, not *what* | `// Seeks on release: 20 seeks per drag froze playback` beats `// seek` |
 

@@ -10,7 +10,9 @@ import 'package:artistry360_stream/ui/core/ui/app_shell.dart';
 import 'package:artistry360_stream/ui/core/view_models/session_viewmodel.dart';
 import 'package:artistry360_stream/ui/films/widgets/films_screen.dart';
 import 'package:artistry360_stream/ui/home/widgets/home_screen.dart';
+import 'package:artistry360_stream/ui/legal/widgets/legal_screen.dart';
 import 'package:artistry360_stream/ui/my_list/widgets/my_list_screen.dart';
+import 'package:artistry360_stream/ui/plans/widgets/plans_screen.dart';
 import 'package:artistry360_stream/ui/player/widgets/player_screen.dart';
 import 'package:artistry360_stream/ui/search/widgets/search_screen.dart';
 import 'package:artistry360_stream/ui/splash/view_models/splash_viewmodel.dart';
@@ -40,7 +42,8 @@ GoRouter router(Ref ref) {
       final waiting = !ref.read(splashDoneProvider) || (session.isLoading && !session.hasValue);
       if (waiting) return at == Routes.splash ? null : Routes.splash;
       final signedIn = session.value != null;
-      if (!signedIn) return at == Routes.signIn ? null : Routes.signIn;
+      // Legal pages open signed out too (sign-up links to them).
+      if (!signedIn) return at == Routes.signIn || at.startsWith('/legal/') ? null : Routes.signIn;
       if (at == Routes.signIn || at == Routes.splash) return Routes.home;
       return null;
     },
@@ -62,6 +65,8 @@ GoRouter router(Ref ref) {
       // ── Full screen, over whichever tab opened them; back returns there ──
       GoRoute(path: '/title/:id', builder: (_, s) => TitleDetailsScreen(id: s.pathParameters['id']!)),
       GoRoute(path: Routes.search, builder: (_, _) => const SearchScreen()),
+      GoRoute(path: Routes.plans, builder: (_, _) => const PlansScreen()),
+      GoRoute(path: '/legal/:doc', builder: (_, s) => LegalScreen(slug: s.pathParameters['doc']!)),
       GoRoute(path: '/watch/:id', builder: (_, s) => PlayerScreen(titleId: s.pathParameters['id']!, episodeId: s.uri.queryParameters['ep'])),
     ],
   );

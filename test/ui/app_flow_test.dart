@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:artistry360_stream/app.dart';
 import 'package:artistry360_stream/config/dependencies.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/payments/payments_repository_local.dart';
+import 'package:artistry360_stream/data/services/demo_member_store.dart';
 import 'package:artistry360_stream/data/repositories/site/site_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/titles/title_repository_local.dart';
 import 'package:artistry360_stream/ui/core/ui/app_image.dart';
@@ -20,6 +22,7 @@ Widget app(FakeAuth auth) => ProviderScope(
         siteRepositoryProvider.overrideWithValue(SiteRepositoryLocal()),
         libraryRepositoryProvider.overrideWithValue(LibraryRepositoryLocal(() => auth.member)),
         networkImagesProvider.overrideWithValue(false),
+        paymentsRepositoryProvider.overrideWithValue(PaymentsRepositoryLocal(DemoMemberStore())),
       ],
       child: const Artistry360App(),
     );
@@ -81,10 +84,17 @@ void main() {
       await settle();
     }
 
+    // A plan title without a plan offers the way in: subscribe in the app.
     await openFromSearch('kings', 'Kings & Queens');
-    expect(find.text("This title isn't included in your plan."), findsOneWidget);
-    expect(find.textContaining('UGX'), findsNothing);
-    expect(find.text('Buy'), findsNothing);
+    expect(find.text('Subscribe to watch'), findsOneWidget);
+    await tester.tap(find.text('Subscribe to watch'));
+    await settle();
+    expect(find.text('Choose a plan'), findsOneWidget, reason: 'the paywall lists the Studio plans');
+    await tester.scrollUntilVisible(find.text('Terms of Use'), 200, scrollable: find.byType(Scrollable).last);
+    expect(find.textContaining('Subscribe · UGX 20,000'), findsOneWidget, reason: 'the highlighted plan is chosen first');
+    expect(find.text('Terms of Use'), findsOneWidget, reason: 'store rule 3.1.2: terms next to a subscription');
+    await tester.tapAt(const Offset(20, 60)); // dismiss the sheet
+    await settle();
 
     // Back goes title → search → Home: they're full-screen pages over the tab.
     Future<void> backToHome() async {
@@ -99,7 +109,7 @@ void main() {
     await backToHome();
     await openFromSearch('monologue', 'Monologue Masterclass: Finding the Want');
     expect(find.text('Play'), findsOneWidget);
-    expect(find.text("This title isn't included in your plan."), findsNothing);
+    expect(find.text('Subscribe to watch'), findsNothing);
 
     // A search with no match says so.
     await backToHome();

@@ -10,6 +10,11 @@ abstract final class Routes {
   static const films = '/films';
   static const myList = '/my-list';
   static const account = '/account';
+  static const plans = '/plans';
+
+  /// A legal page, shown in the app: terms, privacy, refunds, community,
+  /// cookies, copyright.
+  static String legal(String doc) => '/legal/${Uri.encodeComponent(doc)}';
 
   static String title(String id) => '/title/${Uri.encodeComponent(id)}';
 

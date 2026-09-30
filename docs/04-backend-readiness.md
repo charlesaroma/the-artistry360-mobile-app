@@ -51,7 +51,11 @@ Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design
 | Security | `requestEmailChange`, `changePassword`, `signOutEverywhere` | `POST auth/me/email`, `POST auth/me/password`, `POST auth/sessions/revoke-all` | Yes |
 | Playback settings | `playbackPrefs`, `savePlaybackPrefs` | none: on the device, like the web | — |
 | Privacy & data | `deleteAccount` | `DELETE auth/me` | Yes |
-| Legal, voting, academy | — (web links, `config/links.dart`) | the websites | — |
+| Plans and film rentals for sale | `PaymentsRepository.catalog` | `GET payments/catalog` → `{ plans[{ id, name, priceUGX, interval, benefits, highlight, store{ apple, google } }], films{ rentalHours, offers[{ titleId, priceUGX, store }] } }` (new) | Yes |
+| Subscribe, rent | `subscribe(plan)`, `rent(film)` → the store sheet, then | `POST payments/apple/verify` `{ productId, transactionId, receipt, titleId? }`, `POST payments/google/verify` `{ productId, purchaseToken, titleId? }` → the member (new) | Yes |
+| Renewals, refunds, Ask to Buy | `PaymentsRepository.updates` (store stream) | + App Store Server Notifications v2 and Google RTDN webhooks on the server (new) | — |
+| Restore purchases | `restore()` | the store, then the verify endpoints | Yes |
+| Legal pages | `ContentRepository.legal(slug)` | `GET content/legal/:doc` (new), bundled copy offline | — |
 
 ## Before switching a feature to the API
 

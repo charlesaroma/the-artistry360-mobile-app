@@ -257,6 +257,24 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 - **Code layout:** the playback logic lives in `PlaybackSession`; the screen only draws. `test/code_size_test.dart` enforces file (300) and `build()` (100) limits.
 - **Not yet:** ads before free titles (AdMob, E-05). An iOS build to confirm the new Swift code: it passes a syntax check, but the full build clashed with a `flutter run` already open on the simulator.
 
+**Payments (in-app purchases), 30 Sep 2026:**
+- **Buying:** through `in_app_purchase` (StoreKit on iOS, Play Billing on Android). Each purchase follows the same order:
+  1. the catalog from `GET payments/catalog`, which the Studio sets;
+  2. the store sheet takes the payment;
+  3. the server confirms the receipt (`POST payments/apple|google/verify`);
+  4. only then is the purchase completed with the store.
+- **Later confirmations:** renewals, restores and "Ask to Buy" approvals are confirmed as they arrive and update the member.
+- **Paywall on a locked title:** "Rent · UGX 15,000" (48 hours from first play) for pay-per-view, and "Subscribe to watch" with the plan cards for plan titles. Episodes open it too.
+- **Plans screen** (`/plans`): the current plan is marked, with switching plans.
+- **The stores' required small print:** auto-renewal, cancelling in the store, charged to your Apple or Google account, Terms, Privacy, and Restore purchases.
+- **Legal pages in the app** (`/legal/:doc`) from the website's own text. They're exported to `assets/demo/legal/` and are also the offline fallback, and they open when signed out.
+- **Demo:** every purchase succeeds and updates the demo member, which the demo auth and payments share through `DemoMemberStore`.
+- **Still to do:**
+  - store setup: products in App Store Connect and the Play Console, and a StoreKit configuration file for Simulator testing;
+  - the server endpoints;
+  - switching plans on Android (Play's replacement mode);
+  - **updating the website's legal text for app purchases** (it mentions PesaPal only).
+
 **Still to rebuild on the design system:** Account and the auth screens (step 7).
 
 **Next:** Home, Films and Search (step 4); the title page, episodes and comments (step 5); the player (step 6); My List, Account and the auth screens (step 7); then visual QA on devices (step 8).

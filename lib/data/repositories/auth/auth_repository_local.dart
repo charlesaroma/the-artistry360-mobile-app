@@ -1,36 +1,26 @@
 // ─── Auth (demo) ──────────────────────────────────────────────────
-import 'dart:convert';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-
-import 'package:artistry360_stream/data/model/member_api_model.dart';
 import 'package:artistry360_stream/data/repositories/auth/auth_repository.dart';
 import 'package:artistry360_stream/data/services/demo_assets.dart';
+import 'package:artistry360_stream/data/services/demo_member_store.dart';
 import 'package:artistry360_stream/domain/models/failure.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 import 'package:artistry360_stream/domain/use_cases/validate_input.dart';
 
 /// Demo sign-in until the API is live: any email with a password of 8+
 /// characters; phone code 123456. The demo member has an active plan and has
-/// bought Boda Nights, so both open and locked titles show. Remembered in
-/// secure storage, so the demo stays signed in across restarts.
+/// rented Boda Nights; Red Earth and The Silent Echo show the rental paywall.
 class AuthRepositoryLocal implements AuthRepository {
-  AuthRepositoryLocal([FlutterSecureStorage? storage]) : _storage = storage ?? const FlutterSecureStorage();
-  final FlutterSecureStorage _storage;
-  static const _key = 'a360.demo_member';
+  AuthRepositoryLocal(this._members);
 
-  /// Who is signed in on this device, for the other demo repositories (the
-  /// real API knows the member from the access token instead).
-  Member? current;
+  /// Shared with the demo payments and account repositories.
+  final DemoMemberStore _members;
 
   /// The phone code the demo accepts.
   static const demoOtp = '123456';
 
   @override
-  Future<Member?> restore() async {
-    final raw = await _storage.read(key: _key);
-    return current = raw == null ? null : MemberApiModel.fromJson(jsonDecode(raw) as Map<String, dynamic>).toEntity();
-  }
+  Future<Member?> restore() => _members.read();
 
   Future<Member> _start({required String id, required String name, required String email}) async {
     final member = Member(
@@ -40,8 +30,7 @@ class AuthRepositoryLocal implements AuthRepository {
       subscription: Subscription(planId: 'plan_monthly', status: 'active', renewsAt: DateTime.now().add(const Duration(days: 23))),
       purchases: const ['ttl_004'],
     );
-    await _storage.write(key: _key, value: jsonEncode(MemberApiModel.fromEntity(member).toJson()));
-    return current = member;
+    return _members.save(member);
   }
 
   String _nameFrom(String email) {
@@ -99,8 +88,5 @@ class AuthRepositoryLocal implements AuthRepository {
   Future<void> requestPasswordReset(String email) => demoLatency(500);
 
   @override
-  Future<void> signOut() async {
-    current = null;
-    await _storage.delete(key: _key);
-  }
+  Future<void> signOut() => _members.clear();
 }

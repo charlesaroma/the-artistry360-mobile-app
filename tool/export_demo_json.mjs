@@ -6,8 +6,9 @@
 //   node tool/export_demo_json.mjs [path/to/stream.theartistry360]
 //
 // Re-run whenever the stream site's seed or logo changes.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const stream = resolve(process.argv[2] ?? "../../Vite React projects/stream.theartistry360");
@@ -17,6 +18,15 @@ const { streamingTitlesSeed } = await load("data/streamingTitles.js");
 const { streamSiteSeed } = await load("data/streamSite.js");
 const { streamingCategoriesSeed } = await load("data/streamingCategories.js");
 const { streamingTypesSeed } = await load("data/streamingTypes.js");
+const { streamingPlansSeed } = await load("data/streamingPlans.js");
+// The legal pages use Vite's extension-less imports; copy them to a temp
+// folder with ".js" added so Node can load them as they are.
+const legalTmp = mkdtempSync(join(tmpdir(), "a360-legal-"));
+for (const f of readdirSync(`${stream}/src/pages/10.legal/content`)) {
+  const src = readFileSync(`${stream}/src/pages/10.legal/content/${f}`, "utf8").replace(/from "(\.\/[^".]+)"/g, 'from "$1.js"');
+  writeFileSync(join(legalTmp, f), src);
+}
+const { LEGAL_DOCS } = await import(pathToFileURL(join(legalTmp, "index.js")).href);
 const { commentsSeed } = await load("data/comments.js");
 const { LOGO_PATHS } = await load("components/ui/brand/brandLogoPaths.js");
 
@@ -34,6 +44,28 @@ write("site", streamSiteSeed);
 write("categories", streamingCategoriesSeed);
 write("types", streamingTypesSeed);
 write("comments", commentsSeed);
+
+// ── What GET content/legal/:doc returns: the website's own legal text ──
+mkdirSync("assets/demo/legal", { recursive: true });
+for (const doc of LEGAL_DOCS) write(`legal/${doc.slug}`, doc);
+write("legal/index", LEGAL_DOCS.map(({ slug, title }) => ({ slug, title })));
+
+// ── What GET payments/catalog returns: what the Studio sells, and the ──
+// store product for each. Films are 48-hour rentals, sold through a few
+// price-point products the server maps to the film (docs/01, section 2).
+const storeIds = (key) => ({ apple: `com.theartistry360.stream.${key.replaceAll("_", ".")}`, google: key });
+write("payments_catalog", {
+  currency: "UGX",
+  plans: streamingPlansSeed.filter((p) => p.active).map(({ id, name, priceUGX, interval, benefits, highlight }) => ({
+    id, name, priceUGX, interval, benefits, highlight, store: storeIds(id),
+  })),
+  films: {
+    rentalHours: 48,
+    offers: titles
+      .filter((t) => t.access?.tier === "ppv")
+      .map((t) => ({ titleId: t.id, priceUGX: t.access.priceUGX, store: storeIds(`film_${t.access.priceUGX}`) })),
+  },
+});
 
 // ── Orbit A logo paths, as Dart constants ──
 const dart = `// ─── Brand Paths (generated) ──────────────────────────────────────
@@ -60,6 +92,6 @@ abstract final class BrandPaths {
 }
 `;
 mkdirSync("lib/core/design/brand", { recursive: true });
-writeFileSync("lib/core/design/brand/brand_paths.dart", dart);
+writeFileSync("lib/ui/core/ui/brand/brand_paths.dart", dart);
 
 console.log(`demo data: ${titles.length} titles, ${Object.keys(commentsSeed).length} comment threads; brand paths written`);

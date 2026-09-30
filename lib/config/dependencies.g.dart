@@ -200,60 +200,55 @@ final class DeviceServiceProvider
 
 String _$deviceServiceHash() => r'7315242d961a333171df5cf8d05437d3dfbdccf6';
 
-/// The demo auth repository, kept so the other demo repositories can ask
-/// who is signed in (the real API reads that from the token).
+/// The demo's signed-in member, shared by the demo repositories (the real
+/// API knows who is signed in from the token).
 
-@ProviderFor(_authLocal)
-final _authLocalProvider = _AuthLocalProvider._();
+@ProviderFor(_demoMembers)
+final _demoMembersProvider = _DemoMembersProvider._();
 
-/// The demo auth repository, kept so the other demo repositories can ask
-/// who is signed in (the real API reads that from the token).
+/// The demo's signed-in member, shared by the demo repositories (the real
+/// API knows who is signed in from the token).
 
-final class _AuthLocalProvider
+final class _DemoMembersProvider
     extends
-        $FunctionalProvider<
-          AuthRepositoryLocal,
-          AuthRepositoryLocal,
-          AuthRepositoryLocal
-        >
-    with $Provider<AuthRepositoryLocal> {
-  /// The demo auth repository, kept so the other demo repositories can ask
-  /// who is signed in (the real API reads that from the token).
-  _AuthLocalProvider._()
+        $FunctionalProvider<DemoMemberStore, DemoMemberStore, DemoMemberStore>
+    with $Provider<DemoMemberStore> {
+  /// The demo's signed-in member, shared by the demo repositories (the real
+  /// API knows who is signed in from the token).
+  _DemoMembersProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'_authLocalProvider',
+        name: r'_demoMembersProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$_authLocalHash();
+  String debugGetCreateSourceHash() => _$_demoMembersHash();
 
   @$internal
   @override
-  $ProviderElement<AuthRepositoryLocal> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<DemoMemberStore> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
-  AuthRepositoryLocal create(Ref ref) {
-    return _authLocal(ref);
+  DemoMemberStore create(Ref ref) {
+    return _demoMembers(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(AuthRepositoryLocal value) {
+  Override overrideWithValue(DemoMemberStore value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<AuthRepositoryLocal>(value),
+      providerOverride: $SyncValueProvider<DemoMemberStore>(value),
     );
   }
 }
 
-String _$_authLocalHash() => r'7892b4f840c7140056787c333cf38ce2036abe09';
+String _$_demoMembersHash() => r'2af886ec4fd0119b0bcff79ef06685d4815e8ba0';
 
 @ProviderFor(authRepository)
 final authRepositoryProvider = AuthRepositoryProvider._();
@@ -294,7 +289,7 @@ final class AuthRepositoryProvider
   }
 }
 
-String _$authRepositoryHash() => r'f4ec9266af09b1c5bfc01b3852b7b385f5613efd';
+String _$authRepositoryHash() => r'7d296e94364fc1076f59c6a3143115c076f582bd';
 
 @ProviderFor(titleRepository)
 final titleRepositoryProvider = TitleRepositoryProvider._();
@@ -620,3 +615,108 @@ final class SearchHistoryRepositoryProvider
 
 String _$searchHistoryRepositoryHash() =>
     r'c43b96711a13679f9451f9671af964b775786295';
+
+/// Store billing plus our API; demo purchases in development.
+
+@ProviderFor(paymentsRepository)
+final paymentsRepositoryProvider = PaymentsRepositoryProvider._();
+
+/// Store billing plus our API; demo purchases in development.
+
+final class PaymentsRepositoryProvider
+    extends
+        $FunctionalProvider<
+          PaymentsRepository,
+          PaymentsRepository,
+          PaymentsRepository
+        >
+    with $Provider<PaymentsRepository> {
+  /// Store billing plus our API; demo purchases in development.
+  PaymentsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'paymentsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$paymentsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<PaymentsRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PaymentsRepository create(Ref ref) {
+    return paymentsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PaymentsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PaymentsRepository>(value),
+    );
+  }
+}
+
+String _$paymentsRepositoryHash() =>
+    r'7c27e14b937ab200b3f4f74c77e978dd10a632ea';
+
+/// Legal pages: the API, with the bundled copy as the offline fallback.
+
+@ProviderFor(contentRepository)
+final contentRepositoryProvider = ContentRepositoryProvider._();
+
+/// Legal pages: the API, with the bundled copy as the offline fallback.
+
+final class ContentRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ContentRepository,
+          ContentRepository,
+          ContentRepository
+        >
+    with $Provider<ContentRepository> {
+  /// Legal pages: the API, with the bundled copy as the offline fallback.
+  ContentRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'contentRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$contentRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ContentRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ContentRepository create(Ref ref) {
+    return contentRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ContentRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ContentRepository>(value),
+    );
+  }
+}
+
+String _$contentRepositoryHash() => r'13d88a80da6d68ae56c6d0b37da2267020d6a05d';

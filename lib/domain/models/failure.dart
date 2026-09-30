@@ -27,6 +27,11 @@ final class Locked extends Failure {
   const Locked([super.message = "This title isn't included in your membership."]);
 }
 
+/// The member backed out of a purchase: not an error, nothing to show.
+final class Cancelled extends Failure {
+  const Cancelled([super.message = 'Purchase cancelled.']);
+}
+
 final class NotFound extends Failure {
   const NotFound([super.message = "This isn't available."]);
 }

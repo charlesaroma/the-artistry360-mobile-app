@@ -11,9 +11,9 @@ import 'package:artistry360_stream/ui/core/themes/typography.dart';
 import 'package:artistry360_stream/ui/core/ui/app_image.dart';
 import 'package:artistry360_stream/ui/core/ui/app_sheet.dart';
 import 'package:artistry360_stream/ui/core/ui/ember_press.dart';
+import 'package:artistry360_stream/ui/core/ui/paywall_sheet.dart';
 import 'package:artistry360_stream/ui/core/view_models/library_viewmodel.dart';
 import 'package:artistry360_stream/ui/title_details/view_models/title_details_viewmodel.dart';
-import 'package:artistry360_stream/ui/title_details/widgets/title_actions.dart';
 import 'package:artistry360_stream/utils/dates.dart';
 
 /// A series' seasons and episodes: a season picker, then one row per
@@ -85,13 +85,10 @@ class _EpisodeRow extends ConsumerWidget {
     final progress = ref.watch(myLibraryProvider.select((l) => l.value?.episodes[episode.id]));
     final status = !out && episode.releaseAt != null ? 'Coming ${shortDate(episode.releaseAt!)}' : formatDuration(episode.durationSeconds);
 
-    void play() {
+    Future<void> play() async {
       if (!out) return;
-      if (allowed) {
-        context.push(Routes.watch(film.id, episodeId: episode.id));
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(TitleActions.lockedMessage)));
-      }
+      if (!allowed && !await showPaywall(context, film)) return;
+      if (context.mounted) context.push(Routes.watch(film.id, episodeId: episode.id));
     }
 
     return Padding(

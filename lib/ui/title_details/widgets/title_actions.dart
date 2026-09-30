@@ -10,37 +10,44 @@ import 'package:artistry360_stream/routing/routes.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 import 'package:artistry360_stream/ui/core/ui/app_button.dart';
+import 'package:artistry360_stream/ui/core/ui/paywall_sheet.dart';
 import 'package:artistry360_stream/ui/core/ui/rate_buttons.dart';
 import 'package:artistry360_stream/ui/core/ui/title_poster.dart';
 import 'package:artistry360_stream/ui/core/view_models/library_viewmodel.dart';
+import 'package:artistry360_stream/ui/core/view_models/payments_viewmodel.dart';
 import 'package:artistry360_stream/ui/title_details/view_models/title_details_viewmodel.dart';
 
 /// The big Play (or Resume, or Continue S1:E3), then rate, My List and share.
-/// A title the member can't watch yet says so plainly; buying it arrives
-/// with in-app payments (docs/01-app-plan.md, section 2).
+/// A title the member can't watch yet offers the way in: rent it, or pick
+/// a plan, through the store (docs/01-app-plan.md, section 2).
 class TitleActions extends ConsumerWidget {
   const TitleActions(this.film, {super.key});
   final Film film;
-
-  static const lockedMessage = "This title isn't included in your plan.";
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final action = ref.watch(playActionProvider(film));
     final saved = ref.watch(myLibraryProvider.select((l) => l.value?.onList(film.id) ?? false));
+    final rent = film.access == AccessTier.payPerView;
+    final price = ref.watch(storeCatalogProvider.select((c) => rent ? c.value?.films[film.id]?.priceLabel : null));
+
+    Future<void> play() async {
+      if (!action.allowed && !await showPaywall(context, film)) return;
+      if (context.mounted) context.push(Routes.watch(film.id, episodeId: action.episodeId));
+    }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      // ── Play ──
+      // ── Play, or the way in ──
       AppButton.light(
         large: true,
-        label: action.label,
-        icon: action.allowed ? Icons.play_arrow_rounded : Icons.lock_outline_rounded,
+        label: action.allowed ? action.label : (rent ? (price == null ? 'Rent to watch' : 'Rent · $price') : 'Subscribe to watch'),
+        icon: action.allowed ? Icons.play_arrow_rounded : Icons.lock_open_rounded,
         expand: true,
-        onPressed: action.allowed ? () => context.push(Routes.watch(film.id, episodeId: action.episodeId)) : null,
+        onPressed: play,
       ),
       if (!action.allowed) ...[
         const SizedBox(height: AppSpace.sm),
-        Text(lockedMessage, style: AppText.small, textAlign: TextAlign.center),
+        Text(rent ? 'Watch for 48 hours from when you first press Play.' : 'Included with every plan, with no ads.', style: AppText.small, textAlign: TextAlign.center),
       ],
       const SizedBox(height: AppSpace.lg),
       // ── Rate · My List · Share ──

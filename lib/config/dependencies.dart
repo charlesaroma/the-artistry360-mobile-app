@@ -16,9 +16,15 @@ import 'package:artistry360_stream/data/repositories/auth/auth_repository_remote
 import 'package:artistry360_stream/data/repositories/comments/comment_repository.dart';
 import 'package:artistry360_stream/data/repositories/comments/comment_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/comments/comment_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/content/content_repository.dart';
+import 'package:artistry360_stream/data/repositories/content/content_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/content/content_repository_remote.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/payments/payments_repository.dart';
+import 'package:artistry360_stream/data/repositories/payments/payments_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/payments/payments_repository_remote.dart';
 import 'package:artistry360_stream/data/repositories/playback/playback_repository.dart';
 import 'package:artistry360_stream/data/repositories/playback/playback_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/playback/playback_repository_remote.dart';
@@ -31,7 +37,9 @@ import 'package:artistry360_stream/data/repositories/titles/title_repository.dar
 import 'package:artistry360_stream/data/repositories/titles/title_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/titles/title_repository_remote.dart';
 import 'package:artistry360_stream/data/services/api/api_client.dart';
+import 'package:artistry360_stream/data/services/demo_member_store.dart';
 import 'package:artistry360_stream/data/services/device_service.dart';
+import 'package:artistry360_stream/data/services/store_billing_service.dart';
 import 'package:artistry360_stream/data/services/token_store.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 
@@ -66,19 +74,20 @@ bool _demo(Ref ref) => ref.watch(flavorProvider).useDemoData;
 
 // ── Repositories ──
 
-/// The demo auth repository, kept so the other demo repositories can ask
-/// who is signed in (the real API reads that from the token).
+/// The demo's signed-in member, shared by the demo repositories (the real
+/// API knows who is signed in from the token).
 @Riverpod(keepAlive: true)
-AuthRepositoryLocal _authLocal(Ref ref) => AuthRepositoryLocal();
+DemoMemberStore _demoMembers(Ref ref) => DemoMemberStore();
 
 Member? Function() _member(Ref ref) {
-  final auth = ref.watch(_authLocalProvider);
-  return () => auth.current;
+  final members = ref.watch(_demoMembersProvider);
+  return () => members.current;
 }
 
 @Riverpod(keepAlive: true)
-AuthRepository authRepository(Ref ref) =>
-    _demo(ref) ? ref.watch(_authLocalProvider) : AuthRepositoryRemote(ref.watch(apiClientProvider), ref.watch(tokenStoreProvider));
+AuthRepository authRepository(Ref ref) => _demo(ref)
+    ? AuthRepositoryLocal(ref.watch(_demoMembersProvider))
+    : AuthRepositoryRemote(ref.watch(apiClientProvider), ref.watch(tokenStoreProvider));
 
 @Riverpod(keepAlive: true)
 TitleRepository titleRepository(Ref ref) => _demo(ref) ? TitleRepositoryLocal() : TitleRepositoryRemote(ref.watch(apiClientProvider));
@@ -106,3 +115,16 @@ AccountRepository accountRepository(Ref ref) => _demo(ref)
 /// Device-only in every flavor: recent searches never leave the phone.
 @Riverpod(keepAlive: true)
 SearchHistoryRepository searchHistoryRepository(Ref ref) => const SearchHistoryRepositoryLocal();
+
+/// Store billing plus our API; demo purchases in development.
+@Riverpod(keepAlive: true)
+PaymentsRepository paymentsRepository(Ref ref) {
+  if (_demo(ref)) return PaymentsRepositoryLocal(ref.watch(_demoMembersProvider));
+  final repo = PaymentsRepositoryRemote(ref.watch(apiClientProvider), StoreBillingService());
+  ref.onDispose(repo.dispose);
+  return repo;
+}
+
+/// Legal pages: the API, with the bundled copy as the offline fallback.
+@Riverpod(keepAlive: true)
+ContentRepository contentRepository(Ref ref) => _demo(ref) ? ContentRepositoryLocal() : ContentRepositoryRemote(ref.watch(apiClientProvider));

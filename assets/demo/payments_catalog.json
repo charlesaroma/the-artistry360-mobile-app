@@ -1,0 +1,81 @@
+{
+  "currency": "UGX",
+  "plans": [
+    {
+      "id": "plan_monthly",
+      "name": "Monthly",
+      "priceUGX": 20000,
+      "interval": "month",
+      "benefits": [
+        "Every film and replay",
+        "No ads",
+        "HD streaming",
+        "Watch on web and the app"
+      ],
+      "highlight": true,
+      "store": {
+        "apple": "com.theartistry360.stream.plan.monthly",
+        "google": "plan_monthly"
+      }
+    },
+    {
+      "id": "plan_quarterly",
+      "name": "3 Months",
+      "priceUGX": 55000,
+      "interval": "quarter",
+      "benefits": [
+        "Everything in Monthly",
+        "Save 8%"
+      ],
+      "highlight": false,
+      "store": {
+        "apple": "com.theartistry360.stream.plan.quarterly",
+        "google": "plan_quarterly"
+      }
+    },
+    {
+      "id": "plan_yearly",
+      "name": "Yearly",
+      "priceUGX": 200000,
+      "interval": "year",
+      "benefits": [
+        "Everything in Monthly",
+        "Two months free"
+      ],
+      "highlight": false,
+      "store": {
+        "apple": "com.theartistry360.stream.plan.yearly",
+        "google": "plan_yearly"
+      }
+    }
+  ],
+  "films": {
+    "rentalHours": 48,
+    "offers": [
+      {
+        "titleId": "ttl_004",
+        "priceUGX": 10000,
+        "store": {
+          "apple": "com.theartistry360.stream.film.10000",
+          "google": "film_10000"
+        }
+      },
+      {
+        "titleId": "ttl_012",
+        "priceUGX": 8000,
+        "store": {
+          "apple": "com.theartistry360.stream.film.8000",
+          "google": "film_8000"
+        }
+      },
+      {
+        "titleId": "ttl_013",
+        "priceUGX": 5000,
+        "store": {
+          "apple": "com.theartistry360.stream.film.5000",
+          "google": "film_5000"
+        }
+      }
+    ]
+  }
+}

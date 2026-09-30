@@ -1,8 +1,8 @@
 # 01 — App Plan
 
-**Rule:** the app is a *reader app*. Members sign in and watch; they never pay inside it. Plans and films are bought on stream.theartistry360.com through PesaPal. The app and both websites talk to one API (`the_artistry360_2024/docs/17-api-server.md`, in the website repo).
+**Rule:** members sign in, watch, and **pay inside the app** through Apple's and Google's billing (decided 30 Sep 2026; section 2). The website keeps its own PesaPal checkout. One account, one membership: a purchase on either works on both. The app and both websites talk to one API (`the_artistry360_2024/docs/17-api-server.md`, in the website repo).
 
-Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client's SRS, section 07 (E-01 to E-09), and section 11 (in-app purchases: reader-style app chosen). Supported: **Android 8.0 (API 26) and later, iOS 15 and later** (SRS, operating environment).
+Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client's SRS, section 07 (E-01 to E-09), and section 11. Section 11 chose a reader-style app; **that changed on 30 Sep 2026 to in-app payments** (section 2), so the SRS needs updating with the Client. Supported: **Android 8.0 (API 26) and later, iOS 15 and later** (SRS, operating environment).
 
 | SRS | Requirement | Where |
 |---|---|---|
@@ -12,7 +12,7 @@ Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client
 | E-04 | Live classes and push reminders | Section 8 |
 | E-05 | Free ad-supported titles through AdMob | Sections 3, 7 |
 | E-06 | Voting and academy stay on the website; the app links out | Section 1 (Account) |
-| E-07 | Purchases follow the store rules: reader-style app | Section 2 |
+| E-07 | Purchases follow the store rules: in-app purchases through Apple and Google billing (changed from reader-style, 30 Sep 2026) | Section 2 |
 | E-08 | Published under the Client's store accounts | Section 10 |
 | E-09 | Graceful offline state and retry; no downloads | Sections 1, 5 |
 
@@ -27,22 +27,35 @@ Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client
 | Player | See section 7 |
 | My List | Saved titles and Continue Watching |
 | Live classes | Timetable, reminders, join the live stream, class chat |
-| Account | Membership (read-only: plan, renewal, films bought), Security (name, phone, email, password, sign out of all devices), Playback (auto next, skip intro, subtitles, data saver), Viewing activity, Privacy & data with **delete account in the app** (App Store rule 5.1.1(v)). The same set as the web's `/account` |
+| Account | Membership (plan, renewal, films bought; subscribe, change or cancel through the store), Security (name, phone, email, password, sign out of all devices), Playback (auto next, skip intro, subtitles, data saver), Viewing activity, Privacy & data with **delete account in the app** (App Store rule 5.1.1(v)). The same set as the web's `/account` |
 | Links out (E-06) | Voting and academy information stay on theartistry360.com; Account links to them in the in-app browser |
 | Legal | Terms, Privacy, Refunds, Community, Cookies & Ads, Copyright: the web pages in an in-app browser |
 | Offline (E-09) | A clear "You're offline" state with Try again on every screen that loads data; the catalogue shows its last cached copy |
 
 Not in v1: downloads (PRD: none), Chromecast and AirPlay casting, profiles, comments (read-only later).
 
-## 2. Reader-app rules
+## 2. In-app payments (decided 30 Sep 2026; built after step 5)
 
-Apple and Google require their own billing (15–30% commission) for anything sold inside an app. Selling only on the web avoids that, the way Netflix and Spotify do, as long as the app keeps to these rules:
+**Decision:**
+- Everything the website sells can be bought in the app: subscriptions and pay-per-view films.
+- The Studio controls what's for sale and the prices. App prices match the web's.
+- The website keeps its PesaPal checkout.
 
-- No prices, no Buy or Subscribe buttons, and no links or instructions pointing to web checkout.
-- A locked title says, neutrally, "This title isn't included in your plan." It doesn't mention prices or the website.
-- Free titles play, with ads (section 3).
-- A new purchase on the web shows in the app on its next refresh (`GET auth/me`).
-- Re-check the exact wording against Apple's and Google's policies of the day before each submission.
+**Store rules** (App Store 3.1.1, Google Play payments policy): digital content bought in an app must use the store's billing. PesaPal, cards or mobile money inside the app would be rejected. So:
+
+| Part | How |
+|---|---|
+| App | `in_app_purchase` (StoreKit 2 on iOS, Play Billing on Android). A `payments` repository in `data/`, with `_remote` (the stores plus our API) and `_local` (demo purchases) versions. A plans screen and a paywall instead of the locked message. |
+| Subscriptions | One store subscription per Studio plan (monthly, yearly…), in one subscription group. Cancel, change and renewal go through the store's own screens (the app links to them). |
+| Pay-per-view | Each store needs a product for anything sold. For a growing catalogue, use a small set of price-point "film" products that the server maps to the chosen film. **Check against Apple's and Google's policy before building.** |
+| Prices | Set in the Studio. The server pushes them to App Store Connect and the Play Console through their APIs, at each store's nearest price point to the web price. Apple may charge Ugandan buyers in USD. The store fee (15% on the small-business programmes and on subscriptions after a year, otherwise up to 30%) comes out of the Client's share. |
+| Server | New API: `POST payments/apple/verify`, `POST payments/google/verify` (confirm the receipt, then grant the plan or film), and store notification webhooks (App Store Server Notifications v2, Google Real-Time Developer Notifications) for renewals, refunds and cancellations. Entitlements stay in one place, so `GET auth/me` is the truth for app and web alike. |
+| Legal | Refunds policy: app purchases are refunded by Apple or Google. Terms: store billing terms. Privacy: the stores as payment processors (they share no card details with us). Update the website's legal pages to match. |
+
+**Open items for the Client:**
+- **Accounts:** an Apple Developer and Google Play developer account in the Client's name, paid-apps agreements, tax and banking forms, and API keys for the price sync.
+- **Mobile money:** confirm which payment methods each store offers Ugandan buyers (Google Play may support mobile money for MTN customers; Apple is mostly cards).
+- **The SRS:** update section 11.
 
 ## 3. Stack
 

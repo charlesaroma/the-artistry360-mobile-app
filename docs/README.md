@@ -1,10 +1,10 @@
 # The Artistry360 Streaming App — Docs
 
-The Flutter app for Android and iOS (product E). It's a streaming-only reader app: members sign in and watch, and buy on the web.
+The Flutter app for Android and iOS (product E). Members sign in, watch, and buy plans and films in the app through Apple's and Google's billing (from the payments step on).
 
 | Doc | What |
 |---|---|
-| `01-app-plan.md` | The plan: SRS mapping (E-01 to E-09), reader-app rules, stack, Riverpod state, sign-in, player, live classes, deep links, release, phases, progress |
+| `01-app-plan.md` | The plan: SRS mapping (E-01 to E-09), in-app payments through the stores, stack, Riverpod state, sign-in, player, live classes, deep links, release, phases, progress |
 | `02-architecture.md` | The official Flutter architecture (UI by screen, data by type): folders, data flow, layers, Riverpod view models, flavors, member-scoped data, errors, naming, adding a screen |
 | `03-flutter-dos-and-donts.md` | Flutter rules with reasons: code layout and heading comments, architecture, widgets, Riverpod, performance, theming, accessibility, platform, security, networking, testing |
 | `04-backend-readiness.md` | The API switch contract: repositories only, demo parity, the four states; every screen mapped to its repository and endpoint |
@@ -25,7 +25,7 @@ Shared with the websites, in the website repo (`the_artistry360_2024/docs/`):
 General Flutter design guidance: the `flutter-mobile-design` skill (`~/.claude/skills/flutter-mobile-design`). Official Flutter agent tools: `claude plugin marketplace add flutter/agent-plugins` then `claude plugin install dart-flutter@dart-flutter` (Dart MCP server + official skills).
 
 
-1. **Reader app.** No prices, Buy or Subscribe, and no links to checkout. A locked title says "This title isn't included in your plan."
+1. **Payments go through the stores.** Plans and pay-per-view are bought in the app with Apple's and Google's billing (never PesaPal or cards inside the app), priced from the Studio at the web's price (`01-app-plan.md`, section 2; built after step 5). Until then, a locked title shows a neutral message.
 2. **Official Flutter architecture** (`02-architecture.md`): views → view models → repositories → services. The domain is pure Dart. Widgets never call repositories. Only `config/dependencies.dart` picks `_remote` or `_local`. `test/architecture_test.dart` enforces it.
 3. **One session.** Every view model of a member's own data watches `sessionProvider`, so signing out resets it all.
 4. **Secrets.** The refresh token lives only in secure storage; the access token only in memory.

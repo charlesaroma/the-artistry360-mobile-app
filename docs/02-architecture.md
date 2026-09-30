@@ -160,4 +160,4 @@ Anything that belongs to one member (library, comments likes, account) must neve
 - **Don't import `_remote` or `_local` anywhere but `config/`.**
 - **Don't let one repository import another.** Combine them in a use case or a view model.
 - **Don't import one screen's folder from another.** Move the shared piece to `ui/core/`.
-- **Don't put secrets, prices or checkout links in the app.** It's a reader app, and the server decides access.
+- **Don't put secrets in the app, or take payment any way but the stores' billing.** The server confirms every purchase and decides access.

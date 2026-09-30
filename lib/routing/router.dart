@@ -5,7 +5,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:artistry360_stream/routing/routes.dart';
 import 'package:artistry360_stream/ui/account/widgets/account_screen.dart';
+import 'package:artistry360_stream/ui/auth/widgets/forgot_password_screen.dart';
+import 'package:artistry360_stream/ui/auth/widgets/phone_sign_in_screen.dart';
 import 'package:artistry360_stream/ui/auth/widgets/sign_in_screen.dart';
+import 'package:artistry360_stream/ui/auth/widgets/sign_up_screen.dart';
 import 'package:artistry360_stream/ui/core/ui/app_shell.dart';
 import 'package:artistry360_stream/ui/core/view_models/session_viewmodel.dart';
 import 'package:artistry360_stream/ui/films/widgets/films_screen.dart';
@@ -42,14 +45,17 @@ GoRouter router(Ref ref) {
       final waiting = !ref.read(splashDoneProvider) || (session.isLoading && !session.hasValue);
       if (waiting) return at == Routes.splash ? null : Routes.splash;
       final signedIn = session.value != null;
-      // Legal pages open signed out too (sign-up links to them).
-      if (!signedIn) return at == Routes.signIn || at.startsWith('/legal/') ? null : Routes.signIn;
-      if (at == Routes.signIn || at == Routes.splash) return Routes.home;
+      // Signed out: the sign-in pages and the legal pages (sign-up links to them).
+      if (!signedIn) return Routes.isPublic(at) ? null : Routes.signIn;
+      if (at == Routes.splash || (Routes.isPublic(at) && !at.startsWith('/legal/'))) return Routes.home;
       return null;
     },
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Routes.signIn, builder: (_, _) => const SignInScreen()),
+      GoRoute(path: Routes.signUp, builder: (_, _) => const SignUpScreen()),
+      GoRoute(path: Routes.phone, builder: (_, _) => const PhoneSignInScreen()),
+      GoRoute(path: Routes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()),
       // ── The four tabs, each with its own history ──
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),

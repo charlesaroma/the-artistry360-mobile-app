@@ -61,13 +61,13 @@ void main() {
     // A wrong password shows the server's message.
     await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'nakato@example.com');
     await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'wrong-password');
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.tap(find.text('Sign in'));
     await settle();
     expect(find.text("That email and password don't match."), findsOneWidget);
 
     // The right one goes to Home: the featured hero, then rows.
     await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'correct-horse');
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.tap(find.text('Sign in'));
     await settle();
     expect(find.text('FEATURED'), findsOneWidget);
     expect(find.text('Most Watched'), findsOneWidget, reason: 'rows come from the Studio settings (site.json)');
@@ -128,5 +128,67 @@ void main() {
     await tester.tap(find.text('Sign out'));
     await settle();
     expect(find.text('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('signed out: sign up, forgot password and phone code screens', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(app(FakeAuth()));
+    await settle();
+
+    // Forgot password never says whether the email has an account.
+    await tester.tap(find.text('Forgot password?'));
+    await settle();
+    await tester.enterText(find.byType(TextField), 'someone@example.com');
+    await tester.tap(find.text('Send link'));
+    await settle();
+    expect(find.text('Check your email'), findsOneWidget);
+    await tester.tap(find.text('Back to sign in'));
+    await settle();
+
+    // A phone number that isn't Ugandan is refused before anything is sent.
+    await tester.tap(find.text('Use a phone number'));
+    await settle();
+    await tester.enterText(find.byType(TextField), '12345');
+    await tester.tap(find.text('Send code'));
+    await settle();
+    expect(find.textContaining('Enter a Ugandan mobile number'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '0772 123 456');
+    await tester.tap(find.text('Send code'));
+    await settle();
+    expect(find.text('We texted a 6-digit code to +256772123456.'), findsOneWidget);
+    // Back goes from the code to the number first, then out.
+    for (var i = 0; i < 2; i++) {
+      await tester.pageBack();
+      await settle();
+    }
+
+    // Sign up checks the fields first, and links to the terms.
+    await tester.ensureVisible(find.text('Create an account'));
+    await tester.tap(find.text('Create an account'));
+    await settle();
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.tap(find.text('Create account'));
+    await settle();
+    expect(find.text('Enter your name.'), findsOneWidget);
+    expect(find.text('Use at least 8 characters.'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextFormField, 'Your name'), 'Nakato');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'nakato@example.com');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'long-enough');
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.tap(find.text('Create account'));
+    await settle();
+    expect(find.text('Most Watched'), findsOneWidget, reason: 'a new account lands on Home');
   });
 }

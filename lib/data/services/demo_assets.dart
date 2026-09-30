@@ -6,10 +6,15 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-/// The parsed contents of `assets/demo/<name>.json`, cached after first read.
-Future<dynamic> loadDemoJson(String name) => _cache[name] ??= rootBundle.loadString('assets/demo/$name.json').then(jsonDecode);
+/// The parsed contents of `assets/demo/<name>.json`, cached once read.
+/// Only finished results are kept: a load that never finished (a closed
+/// screen, a test that ended) is simply read again next time.
+Future<dynamic> loadDemoJson(String name) async {
+  if (_cache.containsKey(name)) return _cache[name];
+  return _cache[name] = jsonDecode(await rootBundle.loadString('assets/demo/$name.json', cache: false));
+}
 
-final _cache = <String, Future<dynamic>>{};
+final _cache = <String, dynamic>{};
 
 /// A short pause, so demo screens show their loading states like the real API.
 Future<void> demoLatency([int ms = 350]) => Future<void>.delayed(Duration(milliseconds: ms));

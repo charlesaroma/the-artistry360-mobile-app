@@ -5,6 +5,12 @@
 abstract final class Routes {
   static const splash = '/splash';
   static const signIn = '/sign-in';
+  static const signUp = '/sign-up';
+  static const phone = '/sign-in/phone';
+  static const forgotPassword = '/forgot-password';
+
+  /// Pages a signed-out visitor may open.
+  static bool isPublic(String path) => {signIn, signUp, phone, forgotPassword}.contains(path) || path.startsWith('/legal/');
   static const home = '/';
   static const search = '/search';
   static const films = '/films';

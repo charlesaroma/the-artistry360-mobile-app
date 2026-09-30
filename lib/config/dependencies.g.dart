@@ -561,7 +561,7 @@ final class AccountRepositoryProvider
   }
 }
 
-String _$accountRepositoryHash() => r'f020026950db34c53627c4a90ad55c391d154a07';
+String _$accountRepositoryHash() => r'5319f4990c0d27a2e08b601401b002d234fd7d06';
 
 /// Device-only in every flavor: recent searches never leave the phone.
 

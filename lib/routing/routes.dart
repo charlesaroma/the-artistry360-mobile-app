@@ -18,6 +18,17 @@ abstract final class Routes {
   static const account = '/account';
   static const plans = '/plans';
 
+  // Account sections (under the Account tab, so the tabs stay).
+  static const membership = '/account/membership';
+  static const profile = '/account/profile';
+  static const devices = '/account/devices';
+  static const playback = '/account/playback';
+  static const notifications = '/account/notifications';
+  static const activity = '/account/activity';
+  static const privacy = '/account/privacy';
+  static const help = '/account/help';
+  static const legalList = '/account/legal';
+
   /// A legal page, shown in the app: terms, privacy, refunds, community,
   /// cookies, copyright.
   static String legal(String doc) => '/legal/${Uri.encodeComponent(doc)}';

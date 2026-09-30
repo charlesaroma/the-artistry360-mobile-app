@@ -275,6 +275,19 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
   - switching plans on Android (Play's replacement mode);
   - **updating the website's legal text for app purchases** (it mentions PesaPal only).
 
-**Still to rebuild on the design system:** Account and the auth screens (step 7).
+**Step 7 (sign-in and Account), 30 Sep 2026:**
+- **Sign-in screens:** sign in, sign up (with Terms and Privacy), phone code (two steps, resend timer), forgot password (never says whether an email has an account), Google, and Apple on iPhone.
+- **Account** (`06-account.md`), all in the app:
+  - membership: plan, change plan, and cancel (in the store, or here for website plans) or resume; films rented, payment history, Restore purchases;
+  - profile and sign-in: name; email and phone confirmed by code; set or change password; connect or disconnect Google and Apple (never the last way in);
+  - devices; playback (with Wi-Fi only and subtitle size); notifications (billing always on);
+  - viewing activity and ratings; privacy and data (delete account, with the store warning);
+  - help (FAQ, WhatsApp, email, report a problem with the version and phone); legal pages in the app; about (version, licences); sign out.
+- **Still open:**
+  - push notifications (Firebase Cloud Messaging), so the toggles are saved but nothing is sent yet;
+  - connecting Google and Apple on the API, which needs their SDKs and the Client's accounts;
+  - the server endpoints listed in `04`.
+
+**Next:** step 8, visual QA on devices, then store setup.
 
 **Next:** Home, Films and Search (step 4); the title page, episodes and comments (step 5); the player (step 6); My List, Account and the auth screens (step 7); then visual QA on devices (step 8).

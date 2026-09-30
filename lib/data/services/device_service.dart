@@ -1,5 +1,6 @@
 // ─── Device Service ───────────────────────────────────────────────
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'package:artistry360_stream/domain/models/network_kind.dart';
@@ -31,6 +32,16 @@ class DeviceService {
       await WakelockPlus.toggle(enable: on);
     } on Object {
       // No wakelock here (tests): nothing to keep awake.
+    }
+  }
+
+  /// "1.0.0 (7)": the version people see, and the build number.
+  Future<String> appVersion() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      return '${info.version} (${info.buildNumber})';
+    } on Object {
+      return '';
     }
   }
 

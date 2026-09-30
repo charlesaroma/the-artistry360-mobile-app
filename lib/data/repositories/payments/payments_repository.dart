@@ -1,4 +1,5 @@
 // ─── Payments Repository ──────────────────────────────────────────
+import 'package:artistry360_stream/domain/models/account.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 import 'package:artistry360_stream/domain/models/store_catalog.dart';
 
@@ -16,6 +17,14 @@ abstract interface class PaymentsRepository {
   /// Asks the store for past purchases (Apple requires the button). Any
   /// found arrive through [updates].
   Future<void> restore();
+
+  /// Every payment, newest first: plan periods and rentals, from any store.
+  Future<List<PaymentRecord>> history();
+
+  /// Website plans only: the stores' plans are cancelled in the store.
+  /// Access continues to the end of the paid period.
+  Future<Member> cancelSubscription();
+  Future<Member> resumeSubscription();
 
   /// Purchases confirmed outside a button press: renewals, restores, and
   /// ones a parent approved later ("Ask to Buy").

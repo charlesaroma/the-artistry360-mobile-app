@@ -18,4 +18,18 @@ abstract final class WebLinks {
 
   /// Hands the link to the app that owns it (WhatsApp for the community card).
   static Future<void> openApp(Uri uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
+
+  /// The store's own subscriptions screen, where store-bought plans are
+  /// changed or cancelled (Apple and Google allow nothing else).
+  static Uri storeSubscriptions({required bool apple, String? productId}) => apple
+      ? Uri.parse('https://apps.apple.com/account/subscriptions')
+      : Uri.https('play.google.com', '/store/account/subscriptions', {
+          'package': 'com.theartistry360.artistry360_stream',
+          'sku': ?productId,
+        });
+
+  // ── Support (the same contacts as the legal pages) ──
+  static Uri supportEmail({String subject = 'Help with the Artistry360 app'}) =>
+      Uri(scheme: 'mailto', path: 'theartistry360@gmail.com', query: 'subject=${Uri.encodeComponent(subject)}');
+  static Uri supportWhatsApp() => Uri.parse('https://wa.me/256773897080');
 }

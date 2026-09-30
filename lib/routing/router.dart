@@ -5,6 +5,15 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:artistry360_stream/routing/routes.dart';
 import 'package:artistry360_stream/ui/account/widgets/account_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/activity_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/devices_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/help_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/legal_list_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/membership_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/notifications_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/playback_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/privacy_screen.dart';
+import 'package:artistry360_stream/ui/account/widgets/profile_screen.dart';
 import 'package:artistry360_stream/ui/auth/widgets/forgot_password_screen.dart';
 import 'package:artistry360_stream/ui/auth/widgets/phone_sign_in_screen.dart';
 import 'package:artistry360_stream/ui/auth/widgets/sign_in_screen.dart';
@@ -65,7 +74,23 @@ GoRouter router(Ref ref) {
             GoRoute(path: Routes.films, builder: (_, s) => FilmsScreen(filter: FilmsScreen.filterFrom(s.uri.queryParameters))),
           ]),
           StatefulShellBranch(routes: [GoRoute(path: Routes.myList, builder: (_, _) => const MyListScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: Routes.account, builder: (_, _) => const AccountScreen())]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.account,
+              builder: (_, _) => const AccountScreen(),
+              routes: [
+                GoRoute(path: 'membership', builder: (_, _) => const MembershipScreen()),
+                GoRoute(path: 'profile', builder: (_, _) => const ProfileScreen()),
+                GoRoute(path: 'devices', builder: (_, _) => const DevicesScreen()),
+                GoRoute(path: 'playback', builder: (_, _) => const PlaybackScreen()),
+                GoRoute(path: 'notifications', builder: (_, _) => const NotificationsScreen()),
+                GoRoute(path: 'activity', builder: (_, _) => const ActivityScreen()),
+                GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
+                GoRoute(path: 'help', builder: (_, _) => const HelpScreen()),
+                GoRoute(path: 'legal', builder: (_, _) => const LegalListScreen()),
+              ],
+            ),
+          ]),
         ],
       ),
       // ── Full screen, over whichever tab opened them; back returns there ──

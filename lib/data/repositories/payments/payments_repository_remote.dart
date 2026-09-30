@@ -3,12 +3,14 @@ import 'dart:async';
 
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import 'package:artistry360_stream/data/model/account_api_model.dart';
 import 'package:artistry360_stream/data/model/member_api_model.dart';
 import 'package:artistry360_stream/data/model/payments_catalog_api_model.dart';
 import 'package:artistry360_stream/data/repositories/payments/payments_repository.dart';
 import 'package:artistry360_stream/data/services/api/api_client.dart';
 import 'package:artistry360_stream/data/services/api/failure_mapping.dart';
 import 'package:artistry360_stream/data/services/store_billing_service.dart';
+import 'package:artistry360_stream/domain/models/account.dart';
 import 'package:artistry360_stream/domain/models/failure.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 import 'package:artistry360_stream/domain/models/store_catalog.dart';
@@ -77,6 +79,17 @@ class PaymentsRepositoryRemote implements PaymentsRepository {
 
   @override
   Future<void> restore() => _store.restore();
+
+  @override
+  Future<List<PaymentRecord>> history() => guard(() async => [
+        for (final j in await _api.get<List<dynamic>>('/payments/history')) PaymentRecordApiModel.fromJson(j as Map<String, dynamic>).toEntity(),
+      ]);
+
+  @override
+  Future<Member> cancelSubscription() => guard(() async => MemberApiModel.fromJson(await _api.post<Map<String, dynamic>>('/payments/subscription/cancel')).toEntity());
+
+  @override
+  Future<Member> resumeSubscription() => guard(() async => MemberApiModel.fromJson(await _api.post<Map<String, dynamic>>('/payments/subscription/resume')).toEntity());
 
   @override
   Stream<Member> get updates => _updates.stream;

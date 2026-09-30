@@ -47,14 +47,23 @@ Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design
 | Subtitles | `PlaybackRepository.captionText(caption)` | the caption file's https URL (site-relative paths resolve against the stream site), fetched **without** the member's token | — |
 | Player progress | `LibraryRepository.saveProgress(...)` every 5 s and on exit | `PUT library/progress` `{ titleId, episodeId?, seconds, duration, done }` (new) | Yes |
 | Viewing activity | `removeProgress(id)`, `clearProgress` | `DELETE library/progress[/:titleId]` (new) | Yes |
-| Account: name | `AccountRepository.updateName` | `PATCH auth/me` | Yes |
-| Security | `requestEmailChange`, `changePassword`, `signOutEverywhere` | `POST auth/me/email`, `POST auth/me/password`, `POST auth/sessions/revoke-all` | Yes |
-| Playback settings | `playbackPrefs`, `savePlaybackPrefs` | none: on the device, like the web | — |
-| Privacy & data | `deleteAccount` | `DELETE auth/me` | Yes |
 | Plans and film rentals for sale | `PaymentsRepository.catalog` | `GET payments/catalog` → `{ plans[{ id, name, priceUGX, interval, benefits, highlight, store{ apple, google } }], films{ rentalHours, offers[{ titleId, priceUGX, store }] } }` (new) | Yes |
 | Subscribe, rent | `subscribe(plan)`, `rent(film)` → the store sheet, then | `POST payments/apple/verify` `{ productId, transactionId, receipt, titleId? }`, `POST payments/google/verify` `{ productId, purchaseToken, titleId? }` → the member (new) | Yes |
 | Renewals, refunds, Ask to Buy | `PaymentsRepository.updates` (store stream) | + App Store Server Notifications v2 and Google RTDN webhooks on the server (new) | — |
 | Restore purchases | `restore()` | the store, then the verify endpoints | Yes |
+| Account: name | `AccountRepository.updateName` | `PATCH auth/me` → the member | Yes |
+| Email | `requestEmailChange(newEmail, password)`, `confirmEmailChange(newEmail, code)` | `POST auth/me/email`, `POST auth/me/email/verify` (new) | Yes |
+| Phone | `requestPhoneChange(phone)`, `confirmPhoneChange(phone, code)` | `POST auth/me/phone`, `POST auth/me/phone/verify` (new) | Yes |
+| Password (change, or set a first one) | `setPassword(current?, next)` | `POST auth/me/password` → the member; revokes other sessions | Yes |
+| Connected sign-ins | `connect(method)`, `disconnect(method)` | `POST/DELETE auth/me/providers/:provider` (new; connect needs the Google/Apple SDKs) | Yes |
+| Devices | `sessions()`, `signOutSession(id)`, `signOutEverywhere()` | `GET auth/sessions`, `DELETE auth/sessions/:id`, `POST auth/sessions/revoke-all` | Yes |
+| Notifications | `notificationPrefs()`, `saveNotificationPrefs(p)` | `GET/PUT me/notification-preferences` (new) | Yes |
+| Report a problem | `reportProblem(message, diagnostics)` | `POST support/reports` (new) | Yes |
+| Delete account | `deleteAccount(password?)` | `POST auth/me/delete` `{ password?, confirm: "DELETE" }` (new) | Yes |
+| Playback settings | `playbackPrefs`, `savePlaybackPrefs` | none: on the device | — |
+| Payment history | `PaymentsRepository.history()` | `GET payments/history` (new) | Yes |
+| Cancel / resume a website plan | `cancelSubscription()`, `resumeSubscription()` | `POST payments/subscription/cancel`, `POST payments/subscription/resume` (new) | Yes |
+| Help answers | `ContentRepository.faq()` | `GET content/faq` (new), bundled copy offline | — |
 | Legal pages | `ContentRepository.legal(slug)` | `GET content/legal/:doc` (new), bundled copy offline | — |
 
 ## Before switching a feature to the API

@@ -8,8 +8,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:video_player/video_player.dart' hide Caption;
 
-import 'package:artistry360_stream/domain/models/film.dart';
 import 'package:artistry360_stream/domain/models/failure.dart';
+import 'package:artistry360_stream/domain/models/film.dart';
 import 'package:artistry360_stream/domain/models/film_rules.dart';
 import 'package:artistry360_stream/domain/models/library.dart';
 import 'package:artistry360_stream/domain/models/network_kind.dart';

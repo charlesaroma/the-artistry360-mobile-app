@@ -122,9 +122,24 @@ void main() {
     await tester.pageBack();
     await settle();
 
-    // Sign out from Account returns to sign-in.
+    // Account: the member, then every section in the app (no website links).
     await tester.tap(find.text('Account'));
     await settle();
+    expect(find.text('Nakato'), findsOneWidget);
+    expect(find.text('Free account'), findsOneWidget, reason: 'the fake member has no plan');
+    await tester.tap(find.text('Membership and payments'));
+    await settle();
+    expect(find.text('See plans'), findsOneWidget);
+    await tester.pageBack();
+    await settle();
+    await tester.tap(find.text('Playback'));
+    await settle();
+    expect(find.text('Wi-Fi only'), findsOneWidget);
+    await tester.pageBack();
+    await settle();
+
+    // Sign out returns to sign-in.
+    await tester.scrollUntilVisible(find.text('Sign out'), 300, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Sign out'));
     await settle();
     expect(find.text('Welcome back'), findsOneWidget);

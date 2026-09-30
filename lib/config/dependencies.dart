@@ -109,7 +109,7 @@ PlaybackRepository playbackRepository(Ref ref) =>
 
 @Riverpod(keepAlive: true)
 AccountRepository accountRepository(Ref ref) => _demo(ref)
-    ? AccountRepositoryLocal(_member(ref))
+    ? AccountRepositoryLocal(ref.watch(_demoMembersProvider))
     : AccountRepositoryRemote(ref.watch(apiClientProvider));
 
 /// Device-only in every flavor: recent searches never leave the phone.

@@ -3,6 +3,7 @@ import 'package:artistry360_stream/data/model/payments_catalog_api_model.dart';
 import 'package:artistry360_stream/data/repositories/payments/payments_repository.dart';
 import 'package:artistry360_stream/data/services/demo_assets.dart';
 import 'package:artistry360_stream/data/services/demo_member_store.dart';
+import 'package:artistry360_stream/domain/models/account.dart';
 import 'package:artistry360_stream/domain/models/failure.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 import 'package:artistry360_stream/domain/models/store_catalog.dart';
@@ -56,6 +57,60 @@ class PaymentsRepositoryLocal implements PaymentsRepository {
 
   @override
   Future<void> restore() => demoLatency(600);
+
+  /// A plausible history for the demo member: their plan's last payments
+  /// and each rental.
+  @override
+  Future<List<PaymentRecord>> history() async {
+    final me = _me();
+    await demoLatency();
+    final now = DateTime.now();
+    final plan = me.subscription;
+    return [
+      if (plan != null)
+        for (var i = 0; i < 3; i++)
+          PaymentRecord(
+            id: 'pay_plan_$i',
+            date: DateTime(now.year, now.month - i, 7),
+            description: '${_planName(plan.planId)} plan',
+            amountLabel: formatUGX(_planPrice(plan.planId)),
+            method: switch (plan.source) {
+              BillingSource.appStore => 'App Store',
+              BillingSource.googlePlay => 'Google Play',
+              BillingSource.web => 'MTN MoMo (PesaPal)',
+            },
+          ),
+      for (final (i, id) in me.purchases.indexed)
+        PaymentRecord(id: 'pay_rent_$i', date: now.subtract(Duration(days: 4 + i * 9)), description: 'Film rental ($id)', amountLabel: formatUGX(15000), method: 'App Store'),
+    ]..sort((a, b) => b.date.compareTo(a.date));
+  }
+
+  static String _planName(String id) => switch (id) {
+        'plan_yearly' => 'Yearly',
+        'plan_quarterly' => '3 Months',
+        _ => 'Monthly',
+      };
+
+  static int _planPrice(String id) => switch (id) {
+        'plan_yearly' => 200000,
+        'plan_quarterly' => 55000,
+        _ => 20000,
+      };
+
+  @override
+  Future<Member> cancelSubscription() => _setCancelled(true);
+
+  @override
+  Future<Member> resumeSubscription() => _setCancelled(false);
+
+  Future<Member> _setCancelled(bool cancelled) async {
+    final me = _me();
+    final sub = me.subscription;
+    if (sub == null) throw const NotFound("You don't have a plan.");
+    if (sub.source != BillingSource.web) throw const Invalid('This plan is managed in your store subscriptions.');
+    await demoLatency(700);
+    return _members.save(me.copyWith(subscription: sub.copyWith(cancelAtPeriodEnd: cancelled)));
+  }
 
   @override
   Stream<Member> get updates => const Stream.empty();

@@ -1,6 +1,6 @@
 # 06 — Account (agreed 30 Sep 2026)
 
-**Rule:** the Account tab is the one place for **account settings** (kept on the server, the same on web and app) and **app settings** (kept on this phone). Everything happens **inside the app**. There are no links to the website. Built in step 7, with payments in the step after 5 (`01-app-plan.md`, section 2).
+**Built 30 Sep 2026** (step 7). **Rule:** the Account tab is the one place for **account settings** (kept on the server, the same on web and app) and **app settings** (kept on this phone). Everything happens **inside the app**. There are no links to the website. Built in step 7, with payments in the step after 5 (`01-app-plan.md`, section 2).
 
 ## Header
 
@@ -43,6 +43,8 @@ The member's initials, name, email or phone, and a plan badge ("Premium · renew
 | Change phone | `POST auth/me/phone` → SMS code; `POST auth/me/phone/verify` |
 | Connected sign-ins | `GET auth/me/providers`, `POST auth/me/providers/google|apple`, `DELETE auth/me/providers/:provider` |
 | Devices | `GET auth/sessions`, `DELETE auth/sessions/:id`, `POST auth/sessions/revoke-all` |
-| Payments | `GET payments/history`, `GET payments/:id/receipt`, `POST payments/subscription/cancel`, `POST payments/subscription/resume` (website billing only) |
+| Payments | `GET payments/history`, `POST payments/subscription/cancel`, `POST payments/subscription/resume` (website billing only) |
+| Delete account | `POST auth/me/delete` `{ password?, confirm: "DELETE" }` |
+| Report a problem | `POST support/reports` `{ message, diagnostics }` |
 | Notifications | `GET/PUT me/notification-preferences`, `POST me/devices` (push token) |
 | Legal and help | `GET content/legal/:doc`, `GET content/faq` |

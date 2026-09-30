@@ -16,10 +16,13 @@ import 'package:artistry360_stream/ui/core/ui/stagger.dart';
 import 'package:artistry360_stream/ui/core/view_models/catalogue_viewmodel.dart';
 
 /// The top of the title page: the backdrop drifting behind film grain, a
-/// back button, the genres, the title, its facts and the story in brief.
+/// back button, then the genres, title, facts, the story in brief and the
+/// [actions] (Play and friends), all over the picture as it fades to black.
+/// It grows with its content, so nothing is ever cut or overlapped.
 class TitleStage extends ConsumerWidget {
-  const TitleStage(this.film, {super.key});
+  const TitleStage(this.film, {super.key, required this.actions});
   final Film film;
+  final Widget actions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,35 +33,29 @@ class TitleStage extends ConsumerWidget {
     final seasons = film.seasons.length;
     final length = film.isSeries ? (seasons == 0 ? '' : '$seasons season${seasons == 1 ? '' : 's'}') : formatDuration(film.durationSeconds);
 
-    return SizedBox(
-      height: (size.height * 0.66).clamp(460, 720),
-      child: Stack(fit: StackFit.expand, children: [
-        // ── Backdrop ──
-        RepaintBoundary(child: KenBurns(child: AppImage(film.heroImage, decodeWidth: size.width))),
-        const IgnorePointer(child: FilmGrain()),
-        const IgnorePointer(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0x99000000), Color(0x00000000), Color(0x8C000000), AppColors.surface],
-                stops: [0, 0.25, 0.6, 1],
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: (size.height * 0.8).clamp(560, 860)),
+      child: Stack(alignment: AlignmentDirectional.bottomStart, children: [
+        // ── Backdrop: fully black by the time it reaches Play ──
+        Positioned.fill(child: RepaintBoundary(child: KenBurns(child: AppImage(film.heroImage, decodeWidth: size.width)))),
+        const Positioned.fill(child: IgnorePointer(child: FilmGrain())),
+        const Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x99000000), Color(0x00000000), Color(0xB3000000), AppColors.surface, AppColors.surface],
+                  stops: [0, 0.22, 0.5, 0.78, 1],
+                ),
               ),
             ),
           ),
         ),
-        // ── Back ──
-        Positioned(
-          top: MediaQuery.paddingOf(context).top + AppSpace.sm,
-          left: AppSpace.md,
-          child: AppIconButton(icon: Icons.arrow_back_rounded, tooltip: 'Back', onPressed: () => Navigator.of(context).maybePop()),
-        ),
-        // ── Copy ──
-        Positioned(
-          left: AppSpace.screen,
-          right: AppSpace.screen,
-          bottom: AppSpace.lg,
+        // ── Copy, then the actions ──
+        Padding(
+          padding: EdgeInsets.fromLTRB(AppSpace.screen, MediaQuery.paddingOf(context).top + 96, AppSpace.screen, 0),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             if (genres.isNotEmpty)
               Stagger(index: 0, child: Wrap(spacing: AppSpace.sm, runSpacing: AppSpace.sm, children: [for (final g in genres) AppChip(label: g)])),
@@ -83,7 +80,15 @@ class TitleStage extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpace.md),
             Stagger(index: 3, child: Text(film.synopsis, style: AppText.lead.copyWith(fontSize: 15))),
+            const SizedBox(height: AppSpace.xl),
+            Stagger(index: 4, child: actions),
           ]),
+        ),
+        // ── Back ──
+        Positioned(
+          top: MediaQuery.paddingOf(context).top + AppSpace.sm,
+          left: AppSpace.md,
+          child: AppIconButton(icon: Icons.arrow_back_rounded, tooltip: 'Back', onPressed: () => Navigator.of(context).maybePop()),
         ),
       ]),
     );

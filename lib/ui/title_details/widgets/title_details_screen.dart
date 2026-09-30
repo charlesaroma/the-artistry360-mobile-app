@@ -51,12 +51,10 @@ class _Page extends ConsumerWidget {
     const side = EdgeInsets.symmetric(horizontal: AppSpace.screen);
 
     return CustomScrollView(slivers: [
-      SliverToBoxAdapter(child: TitleStage(film)),
+      SliverToBoxAdapter(child: TitleStage(film, actions: TitleActions(film))),
       SliverPadding(
         padding: EdgeInsets.fromLTRB(0, AppSpace.sm, 0, MediaQuery.paddingOf(context).bottom + AppSpace.section),
         sliver: SliverList.list(children: [
-          // ── Play and actions ──
-          Padding(padding: side, child: TitleActions(film)),
           // ── Episodes ──
           if (film.isSeries) ...[gap, Padding(padding: side, child: EpisodesSection(film))],
           // ── The story ──

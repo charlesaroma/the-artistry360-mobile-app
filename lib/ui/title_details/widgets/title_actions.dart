@@ -31,7 +31,6 @@ class TitleActions extends ConsumerWidget {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       // ── Play ──
-      const SizedBox(height: AppSpace.lg),
       AppButton.light(
         large: true,
         label: action.label,

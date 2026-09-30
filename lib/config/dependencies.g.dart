@@ -521,3 +521,56 @@ final class AccountRepositoryProvider
 }
 
 String _$accountRepositoryHash() => r'f020026950db34c53627c4a90ad55c391d154a07';
+
+/// Device-only in every flavor: recent searches never leave the phone.
+
+@ProviderFor(searchHistoryRepository)
+final searchHistoryRepositoryProvider = SearchHistoryRepositoryProvider._();
+
+/// Device-only in every flavor: recent searches never leave the phone.
+
+final class SearchHistoryRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SearchHistoryRepository,
+          SearchHistoryRepository,
+          SearchHistoryRepository
+        >
+    with $Provider<SearchHistoryRepository> {
+  /// Device-only in every flavor: recent searches never leave the phone.
+  SearchHistoryRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'searchHistoryRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$searchHistoryRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SearchHistoryRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SearchHistoryRepository create(Ref ref) {
+    return searchHistoryRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SearchHistoryRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SearchHistoryRepository>(value),
+    );
+  }
+}
+
+String _$searchHistoryRepositoryHash() =>
+    r'c43b96711a13679f9451f9671af964b775786295';

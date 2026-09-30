@@ -22,6 +22,8 @@ import 'package:artistry360_stream/data/repositories/library/library_repository_
 import 'package:artistry360_stream/data/repositories/playback/playback_repository.dart';
 import 'package:artistry360_stream/data/repositories/playback/playback_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/playback/playback_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/search_history/search_history_repository.dart';
+import 'package:artistry360_stream/data/repositories/search_history/search_history_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/site/site_repository.dart';
 import 'package:artistry360_stream/data/repositories/site/site_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/site/site_repository_remote.dart';
@@ -95,3 +97,7 @@ PlaybackRepository playbackRepository(Ref ref) =>
 AccountRepository accountRepository(Ref ref) => _demo(ref)
     ? AccountRepositoryLocal(_member(ref))
     : AccountRepositoryRemote(ref.watch(apiClientProvider));
+
+/// Device-only in every flavor: recent searches never leave the phone.
+@Riverpod(keepAlive: true)
+SearchHistoryRepository searchHistoryRepository(Ref ref) => const SearchHistoryRepositoryLocal();

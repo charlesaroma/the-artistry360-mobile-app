@@ -1,7 +1,7 @@
 // ─── Browse ───────────────────────────────────────────────────────
 import 'package:artistry360_stream/domain/models/film.dart';
 
-/// Titles matching [query] in the title, synopsis or description, best first
+/// Titles matching [query] in the title, story, cast or crew, best first
 /// (a title match beats a synopsis match). Case and accents on plain letters
 /// don't matter. The API's `GET streaming/titles?q=` replaces this once live.
 List<Film> searchFilms(List<Film> films, String query) {
@@ -11,7 +11,8 @@ List<Film> searchFilms(List<Film> films, String query) {
     final t = _fold(f.title);
     if (t.startsWith(q)) return 3;
     if (t.contains(q)) return 2;
-    if (_fold('${f.synopsis} ${f.description}').contains(q)) return 1;
+    final people = [...f.cast, ...f.crew].map((c) => c.name).join(' ');
+    if (_fold('${f.synopsis} ${f.description} $people').contains(q)) return 1;
     return 0;
   }
 

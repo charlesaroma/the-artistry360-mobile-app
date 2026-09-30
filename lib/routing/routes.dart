@@ -1,13 +1,27 @@
 // ─── Routes ───────────────────────────────────────────────────────
 // Every path in the app, in one place. They match the stream site's URLs
-// (/title/:id), so shared links can open the app later.
+// (/title/:id, /films?tab=), so shared links can open the app later.
 
 abstract final class Routes {
   static const splash = '/splash';
   static const signIn = '/sign-in';
   static const home = '/';
   static const search = '/search';
+  static const films = '/films';
+  static const myList = '/my-list';
   static const account = '/account';
 
   static String title(String id) => '/title/${Uri.encodeComponent(id)}';
+
+  /// The Films tab showing [tab] (`films`, `series`…), filtered by genre
+  /// (category ids) and access (`free`, `subscription`, `ppv`).
+  static String filmsWith({String tab = '', List<String> genres = const [], List<String> access = const [], String? sort}) {
+    final q = <String, String>{
+      if (tab.isNotEmpty) 'tab': tab,
+      if (genres.isNotEmpty) 'genre': genres.join(','),
+      if (access.isNotEmpty) 'access': access.join(','),
+      'sort': ?sort,
+    };
+    return Uri(path: films, queryParameters: q.isEmpty ? null : q).toString();
+  }
 }

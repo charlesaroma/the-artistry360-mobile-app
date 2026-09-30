@@ -1,132 +1,104 @@
+// ─── Home Screen ──────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:artistry360_stream/domain/models/film.dart';
-import 'package:artistry360_stream/domain/use_cases/build_home.dart';
+import 'package:artistry360_stream/domain/use_cases/browse_films.dart';
 import 'package:artistry360_stream/routing/routes.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
-import 'package:artistry360_stream/ui/core/ui/age_badge.dart';
-import 'package:artistry360_stream/ui/core/ui/poster_card.dart';
+import 'package:artistry360_stream/ui/core/ui/community_card.dart';
+import 'package:artistry360_stream/ui/core/ui/content_row.dart';
 import 'package:artistry360_stream/ui/core/ui/states.dart';
+import 'package:artistry360_stream/ui/core/ui/title_poster.dart';
+import 'package:artistry360_stream/ui/core/view_models/catalogue_viewmodel.dart';
 import 'package:artistry360_stream/ui/home/view_models/home_viewmodel.dart';
+import 'package:artistry360_stream/ui/home/widgets/home_hero.dart';
+import 'package:artistry360_stream/ui/home/widgets/home_skeleton.dart';
+import 'package:artistry360_stream/ui/home/widgets/home_top_bar.dart';
 
-/// Home: a hero for the newest title, then rows, as on the stream site.
-/// Pull down to refresh; offline shows Try again (SRS E-09).
-class HomeScreen extends ConsumerWidget {
+/// Home, as the Studio arranges it: the featured hero, then the rows (Most
+/// watched with ranks, Continue watching with progress…), then the
+/// community card. No plans or prices: it's a reader app.
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final layout = ref.watch(homeLayoutProvider);
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        title: const Text('The Artistry360', style: TextStyle(fontWeight: FontWeight.w700)),
-        actions: [IconButton(tooltip: 'Search', icon: const Icon(Icons.search_rounded), onPressed: () => context.go(Routes.search))],
-      ),
-      body: layout.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(homeLayoutProvider)),
-        data: (home) => RefreshIndicator(
-          onRefresh: () => ref.refresh(homeLayoutProvider.future),
-          child: ListView(
-            padding: const EdgeInsets.only(bottom: 24),
-            children: [
-              if (home.hero.firstOrNull case final hero?) _Hero(film: hero),
-              for (final row in home.rows) _Row(row: row),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _Hero extends StatelessWidget {
-  const _Hero({required this.film});
-  final Film film;
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    ref
+      ..invalidate(titlesProvider)
+      ..invalidate(siteConfigProvider);
+    await ref.read(homeLayoutProvider.future);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 4 / 5,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.network(film.heroImage, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.surfaceCard)),
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0x66000000), Colors.transparent, Color(0xCC000000), AppColors.surface],
-                stops: [0, 0.3, 0.75, 1],
-              ),
-            ),
-          ),
-          Positioned(
-            left: 20,
-            right: 20,
-            bottom: 20,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('FEATURED', style: TextStyle(color: AppColors.brand, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2)),
-                const SizedBox(height: 8),
-                Text(film.title, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, height: 1.1)),
-                const SizedBox(height: 8),
-                Row(children: [
-                  if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: AppColors.textSecondary)),
-                  const SizedBox(width: 10),
-                  AgeBadge(film.ageRating),
-                ]),
-                const SizedBox(height: 8),
-                Text(film.synopsis, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.textSecondary)),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  onPressed: () => context.go(Routes.title(film.id)),
-                  icon: const Icon(Icons.info_outline_rounded),
-                  label: const Text('More info'),
+    final home = ref.watch(homeLayoutProvider);
+    final bottom = MediaQuery.paddingOf(context).bottom;
+
+    return Scaffold(
+      body: Stack(children: [
+        home.when(
+          skipLoadingOnRefresh: true,
+          loading: () => const HomeSkeleton(),
+          error: (e, _) => ErrorView(error: e, onRetry: _refresh),
+          data: (home) => RefreshIndicator(
+            onRefresh: _refresh,
+            edgeOffset: MediaQuery.paddingOf(context).top + 56,
+            child: CustomScrollView(
+              controller: _scroll,
+              slivers: [
+                // ── Hero ──
+                SliverToBoxAdapter(child: home.hero.isEmpty ? SizedBox(height: MediaQuery.paddingOf(context).top + 72) : HomeHero(home.hero)),
+                // ── Rows ──
+                for (final row in home.rows)
+                  SliverPadding(
+                    padding: const EdgeInsets.only(top: AppSpace.xxl),
+                    sliver: SliverToBoxAdapter(
+                      child: ContentRow(
+                        title: row.label,
+                        itemCount: row.films.length,
+                        onSeeAll: () => context.go(_seeAll(row.spec.source)),
+                        itemBuilder: (_, i) => TitlePoster(row.films[i], rank: row.ranked ? i + 1 : null),
+                      ),
+                    ),
+                  ),
+                // ── Community ──
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.section, AppSpace.screen, bottom + AppSpace.section),
+                  sliver: SliverToBoxAdapter(child: CommunityCard(home.community)),
                 ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        Positioned(top: 0, left: 0, right: 0, child: HomeTopBar(scroll: _scroll)),
+      ]),
     );
   }
 }
 
-class _Row extends StatelessWidget {
-  const _Row({required this.row});
-  final HomeRow row;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Semantics(header: true, child: Text(row.label, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 250,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: row.films.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
-              itemBuilder: (_, i) => SizedBox(width: 130, child: PosterCard(film: row.films[i])),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+/// Where a row's "See all" leads, like the web's `seeAllFor`.
+String _seeAll(String source) {
+  final i = source.indexOf(':');
+  final (kind, value) = i < 0 ? (source, '') : (source.substring(0, i), source.substring(i + 1));
+  return switch (kind) {
+    'continue' => Routes.myList,
+    'trending' => Routes.filmsWith(sort: FilmSort.popular.name),
+    'type' => Routes.filmsWith(tab: tabForType(value).id),
+    'category' => Routes.filmsWith(genres: [value]),
+    'tier' => Routes.filmsWith(access: [value]),
+    _ => Routes.films,
+  };
 }

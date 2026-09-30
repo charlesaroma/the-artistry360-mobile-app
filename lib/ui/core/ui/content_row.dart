@@ -40,8 +40,8 @@ class ContentRow extends StatelessWidget {
     required this.title,
     required this.itemCount,
     required this.itemBuilder,
-    this.itemWidth = 136,
-    this.height = 262,
+    this.itemWidth = 132,
+    this.height = 288,
     this.onSeeAll,
   });
 
@@ -70,7 +70,8 @@ class ContentRow extends StatelessWidget {
             ).createShader(r),
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpace.screen),
+              // Room below for the cards' shadows.
+              padding: const EdgeInsets.fromLTRB(AppSpace.screen, 4, AppSpace.screen, 18),
               itemCount: itemCount,
               separatorBuilder: (_, _) => const SizedBox(width: AppSpace.md),
               itemBuilder: (context, i) => SizedBox(width: itemWidth, child: itemBuilder(context, i)),

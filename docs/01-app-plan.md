@@ -214,6 +214,18 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 - liked %, age-rating meanings and the advisory line;
 - input checks for email, password, Ugandan phone numbers, the code and the DELETE confirmation.
 
-**Screens so far:** splash, sign in, Home (hero and rows), search, the title page with the reader-app locked message, and account. They're being rebuilt on the design system next.
+**Step 4 (Home, Films, Search), 30 Sep 2026:**
+- **Glass bottom tabs:** Home, Films, My List, Account. The title page and Search open full screen over any tab.
+- **Home:**
+  - a featured hero carousel with a 9-second auto-advance (off under reduced motion) and swipe, and a focus pull on each swap;
+  - staggered copy, Play / More info / +, and a progress pill;
+  - Studio rows with #1–10 ranks and progress bars, "See all" into Films, and the WhatsApp card;
+  - a skeleton while loading, and pull to refresh.
+- **Films:** type tabs; Genre, Access and Sort sheets; removable chips and Clear all. The filter lives in the URL. It shows a featured banner, genre rows and a grid, or a "nothing matches" state.
+- **Search:** title, story, cast and crew; recent searches per member on the device.
+- **My List:** Continue watching and Saved (full version in step 7).
+- **Poster card:** as on the web, with bookmark, rank, year, progress, and genre with age rating.
+
+**Screens still to rebuild on the design system:** the title page (step 5), the player (step 6), and Account and the auth screens (step 7).
 
 **Next:** Home, Films and Search (step 4); the title page, episodes and comments (step 5); the player (step 6); My List, Account and the auth screens (step 7); then visual QA on devices (step 8).

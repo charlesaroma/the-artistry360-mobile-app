@@ -35,6 +35,8 @@ Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design
 | Home, Films, Search: catalogue | `TitleRepository.titles` | `GET streaming/titles?published=true` | — |
 | Films: filters, chips | `TitleRepository.taxonomy` | `GET streaming/types`, `GET streaming/categories` | — |
 | Search | client-side over `titles` (`domain/use_cases/search_titles.dart`) | later `GET streaming/titles?q=` | — |
+| Recent searches | `SearchHistoryRepository` (device only, per member) | none | — |
+| Films: tabs, filters, sort | client-side over `titles` + `taxonomy` (`domain/use_cases/browse_films.dart`) | later query params on `GET streaming/titles` | — |
 | Title page | `TitleRepository.title(id)` (seasons, episodes, cast, crew, trailer) | `GET streaming/titles/:id` | — |
 | My List, Continue watching, ratings, progress bars | `LibraryRepository.load` | `GET library` → `{ watchlist, progress: { titles, episodes }, ratings }` (new) | Yes |
 | My List toggle | `addToList(id)`, `removeFromList(id)` | `PUT/DELETE library/watchlist/:titleId` (new) | Yes |

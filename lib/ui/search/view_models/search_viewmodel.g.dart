@@ -90,3 +90,57 @@ final class SearchResultsFamily extends $Family
   @override
   String toString() => r'searchResultsProvider';
 }
+
+/// The member's recent searches, newest first. Empty when signed out, and
+/// reloaded for whoever signs in next.
+
+@ProviderFor(RecentSearches)
+final recentSearchesProvider = RecentSearchesProvider._();
+
+/// The member's recent searches, newest first. Empty when signed out, and
+/// reloaded for whoever signs in next.
+final class RecentSearchesProvider
+    extends $AsyncNotifierProvider<RecentSearches, List<String>> {
+  /// The member's recent searches, newest first. Empty when signed out, and
+  /// reloaded for whoever signs in next.
+  RecentSearchesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'recentSearchesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$recentSearchesHash();
+
+  @$internal
+  @override
+  RecentSearches create() => RecentSearches();
+}
+
+String _$recentSearchesHash() => r'08588bf96da6b82db1448e060415ba714a3dabf7';
+
+/// The member's recent searches, newest first. Empty when signed out, and
+/// reloaded for whoever signs in next.
+
+abstract class _$RecentSearches extends $AsyncNotifier<List<String>> {
+  FutureOr<List<String>> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<List<String>>, List<String>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<String>>, List<String>>,
+              AsyncValue<List<String>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

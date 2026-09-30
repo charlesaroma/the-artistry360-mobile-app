@@ -8,7 +8,9 @@ import 'package:artistry360_stream/ui/account/widgets/account_screen.dart';
 import 'package:artistry360_stream/ui/auth/widgets/sign_in_screen.dart';
 import 'package:artistry360_stream/ui/core/ui/app_shell.dart';
 import 'package:artistry360_stream/ui/core/view_models/session_viewmodel.dart';
+import 'package:artistry360_stream/ui/films/widgets/films_screen.dart';
 import 'package:artistry360_stream/ui/home/widgets/home_screen.dart';
+import 'package:artistry360_stream/ui/my_list/widgets/my_list_screen.dart';
 import 'package:artistry360_stream/ui/search/widgets/search_screen.dart';
 import 'package:artistry360_stream/ui/splash/view_models/splash_viewmodel.dart';
 import 'package:artistry360_stream/ui/splash/widgets/splash_screen.dart';
@@ -44,22 +46,21 @@ GoRouter router(Ref ref) {
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Routes.signIn, builder: (_, _) => const SignInScreen()),
+      // ── The four tabs, each with its own history ──
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
+          StatefulShellBranch(routes: [GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen())]),
           StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.home,
-              builder: (_, _) => const HomeScreen(),
-              routes: [
-                GoRoute(path: 'title/:id', builder: (_, s) => TitleDetailsScreen(id: s.pathParameters['id']!)),
-                GoRoute(path: 'search', builder: (_, _) => const SearchScreen()),
-              ],
-            ),
+            GoRoute(path: Routes.films, builder: (_, s) => FilmsScreen(filter: FilmsScreen.filterFrom(s.uri.queryParameters))),
           ]),
+          StatefulShellBranch(routes: [GoRoute(path: Routes.myList, builder: (_, _) => const MyListScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: Routes.account, builder: (_, _) => const AccountScreen())]),
         ],
       ),
+      // ── Full screen, over whichever tab opened them; back returns there ──
+      GoRoute(path: '/title/:id', builder: (_, s) => TitleDetailsScreen(id: s.pathParameters['id']!)),
+      GoRoute(path: Routes.search, builder: (_, _) => const SearchScreen()),
     ],
   );
 }

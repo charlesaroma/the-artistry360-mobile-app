@@ -8,6 +8,7 @@ import 'package:artistry360_stream/config/dependencies.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/site/site_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/titles/title_repository_local.dart';
+import 'package:artistry360_stream/ui/core/ui/app_image.dart';
 
 import '../../testing/fakes/fake_auth_repository.dart';
 
@@ -18,6 +19,7 @@ Widget app(FakeAuth auth) => ProviderScope(
         titleRepositoryProvider.overrideWithValue(TitleRepositoryLocal()),
         siteRepositoryProvider.overrideWithValue(SiteRepositoryLocal()),
         libraryRepositoryProvider.overrideWithValue(LibraryRepositoryLocal(() => auth.member)),
+        networkImagesProvider.overrideWithValue(false),
       ],
       child: const Artistry360App(),
     );
@@ -30,10 +32,25 @@ void main() {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
+    // Reduced motion: ambient loops (Ken Burns, grain, the hero's timer) stop,
+    // so the app can settle between steps.
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    // Demo data answers after a short delay, like a network, and big files
+    // are decoded on a background isolate, which runs in real time. Under
+    // reduced motion nothing animates meanwhile, so give both a chance.
+    Future<void> settle() async {
+      for (var i = 0; i < 8; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await tester.pumpAndSettle();
+    }
 
     final auth = FakeAuth();
     await tester.pumpWidget(app(auth));
-    await tester.pumpAndSettle();
+    await settle();
 
     // Signed out lands on sign-in.
     expect(find.text('Welcome back'), findsOneWidget);
@@ -42,13 +59,13 @@ void main() {
     await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'nakato@example.com');
     await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'wrong-password');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.text("That email and password don't match."), findsOneWidget);
 
     // The right one goes to Home: the featured hero, then rows.
     await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'correct-horse');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.text('FEATURED'), findsOneWidget);
     expect(find.text('Most Watched'), findsOneWidget, reason: 'rows come from the Studio settings (site.json)');
 
@@ -56,12 +73,12 @@ void main() {
     // neutral reader-app message: no price, no Buy.
     Future<void> openFromSearch(String query, String title) async {
       await tester.tap(find.byTooltip('Search'));
-      await tester.pumpAndSettle();
+      await settle();
       await tester.enterText(find.byType(TextField), query);
       await tester.pump(const Duration(milliseconds: 300)); // the typing pause
-      await tester.pumpAndSettle();
+      await settle();
       await tester.tap(find.text(title));
-      await tester.pumpAndSettle();
+      await settle();
     }
 
     await openFromSearch('kings', 'Kings & Queens');
@@ -69,29 +86,36 @@ void main() {
     expect(find.textContaining('UGX'), findsNothing);
     expect(find.text('Buy'), findsNothing);
 
+    // Back goes title → search → Home: they're full-screen pages over the tab.
+    Future<void> backToHome() async {
+      for (var i = 0; i < 2; i++) {
+        await tester.pageBack();
+        await settle();
+      }
+      expect(find.text('FEATURED'), findsOneWidget);
+    }
+
     // A free title can be played by any signed-in member.
-    await tester.pageBack();
-    await tester.pumpAndSettle();
+    await backToHome();
     await openFromSearch('monologue', 'Monologue Masterclass: Finding the Want');
     expect(find.widgetWithText(FilledButton, 'Play'), findsOneWidget);
 
     // A search with no match says so.
-    await tester.pageBack();
-    await tester.pumpAndSettle();
+    await backToHome();
     await tester.tap(find.byTooltip('Search'));
-    await tester.pumpAndSettle();
+    await settle();
     await tester.enterText(find.byType(TextField), 'zzz');
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.text('Nothing matches "zzz".'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await settle();
 
     // Sign out from Account returns to sign-in.
     await tester.tap(find.text('Account'));
-    await tester.pumpAndSettle();
+    await settle();
     await tester.tap(find.text('Sign out'));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.text('Welcome back'), findsOneWidget);
   });
 }

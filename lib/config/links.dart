@@ -13,4 +13,7 @@ abstract final class WebLinks {
 
   /// Opens in the in-app browser, so the member comes straight back.
   static Future<void> open(Uri uri) => launchUrl(uri, mode: LaunchMode.inAppBrowserView);
+
+  /// Hands the link to the app that owns it (WhatsApp for the community card).
+  static Future<void> openApp(Uri uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
 }

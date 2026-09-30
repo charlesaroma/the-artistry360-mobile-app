@@ -22,18 +22,19 @@ class Comments extends _$Comments {
 
   Future<void> post({required String body, required bool spoiler}) async {
     await _repo.post(titleId, body: body, spoiler: spoiler);
-    ref.invalidateSelf();
+    if (ref.mounted) ref.invalidateSelf();
   }
 
   Future<void> delete(String commentId) async {
     await _repo.delete(titleId, commentId);
-    ref.invalidateSelf();
+    if (ref.mounted) ref.invalidateSelf();
   }
 
   Future<void> toggleLike(String commentId) async {
     await _repo.toggleLike(titleId, commentId);
+    if (!ref.mounted) return;
     ref.invalidate(likedCommentsProvider);
-    ref.invalidateSelf();
+    if (ref.mounted) ref.invalidateSelf();
   }
 
   Future<void> report(String commentId) => _repo.report(titleId, commentId);

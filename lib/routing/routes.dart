@@ -13,6 +13,10 @@ abstract final class Routes {
 
   static String title(String id) => '/title/${Uri.encodeComponent(id)}';
 
+  /// The player for a film, or one episode of a series.
+  static String watch(String id, {String? episodeId}) =>
+      Uri(path: '/watch/${Uri.encodeComponent(id)}', queryParameters: episodeId == null ? null : {'ep': episodeId}).toString();
+
   /// The Films tab showing [tab] (`films`, `series`…), filtered by genre
   /// (category ids) and access (`free`, `subscription`, `ppv`).
   static String filmsWith({String tab = '', List<String> genres = const [], List<String> access = const [], String? sort}) {

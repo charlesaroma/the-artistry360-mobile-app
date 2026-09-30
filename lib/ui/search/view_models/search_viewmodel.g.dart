@@ -122,7 +122,7 @@ final class RecentSearchesProvider
   RecentSearches create() => RecentSearches();
 }
 
-String _$recentSearchesHash() => r'08588bf96da6b82db1448e060415ba714a3dabf7';
+String _$recentSearchesHash() => r'c70b9ed29e02f7dca617a916ae99157c5cb194d6';
 
 /// The member's recent searches, newest first. Empty when signed out, and
 /// reloaded for whoever signs in next.

@@ -239,6 +239,14 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 - **My List:** Continue watching and Saved (full version in step 7).
 - **Poster card:** as on the web, with bookmark, rank, year, progress, and genre with age rating.
 
-**Screens still to rebuild on the design system:** the title page (step 5), the player (step 6), and Account and the auth screens (step 7).
+**Step 5 (the title page), 30 Sep 2026:**
+- **The stage:** Ken Burns backdrop with film grain, back, genre chips, title (a size smaller when long), meta line and synopsis, arriving in sequence.
+- **Actions:** Play, Resume, or Play/Continue S1:E3 for series. Under it, the locked message when the title isn't in the plan (a paywall once payments land). Then I like this, Love this!, Not for me (thumbs up first); My List; Share (the system share sheet, with the title's web link).
+- **Episodes:** a season picker sheet; rows with still, progress, length or "Coming 5 Nov".
+- **Sections:** The story, Parental guidance (rating, meaning, warnings), Cast & crew, Comments, the community card, More like this.
+- **Comments:** 500 characters, spoiler cover, like, report, delete your own.
+- **Player route:** asks the server for a grant and shows the real states (brand loader, locked, offline). The video itself comes in step 6.
+
+**Still to rebuild on the design system:** the player (step 6), and Account and the auth screens (step 7).
 
 **Next:** Home, Films and Search (step 4); the title page, episodes and comments (step 5); the player (step 6); My List, Account and the auth screens (step 7); then visual QA on devices (step 8).

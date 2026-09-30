@@ -9,6 +9,8 @@ abstract final class WebLinks {
   static Uri voting() => Uri.parse('${WebUrls.main}/voting');
   static Uri academy() => Uri.parse('${WebUrls.main}/classes');
   static Uri legal(String doc) => Uri.parse('${WebUrls.stream}/legal/$doc');
+  /// A title's public page, for sharing: it opens the app once deep links are on.
+  static Uri title(String id) => Uri.parse('${WebUrls.stream}/title/${Uri.encodeComponent(id)}');
   static Uri forgotPassword() => Uri.parse('${WebUrls.stream}/forgot-password');
 
   /// Opens in the in-app browser, so the member comes straight back.

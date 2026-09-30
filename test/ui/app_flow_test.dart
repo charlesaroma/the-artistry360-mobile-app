@@ -98,7 +98,8 @@ void main() {
     // A free title can be played by any signed-in member.
     await backToHome();
     await openFromSearch('monologue', 'Monologue Masterclass: Finding the Want');
-    expect(find.widgetWithText(FilledButton, 'Play'), findsOneWidget);
+    expect(find.text('Play'), findsOneWidget);
+    expect(find.text("This title isn't included in your plan."), findsNothing);
 
     // A search with no match says so.
     await backToHome();

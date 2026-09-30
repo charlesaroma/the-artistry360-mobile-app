@@ -1,0 +1,10 @@
+[
+  { "question": "How do I pay for a plan or a film?", "answer": "In the app, with your App Store or Google Play account. Choose a plan in Account › Membership, or tap Rent on a film. On the website you can also pay with MTN MoMo, Airtel Money or a card through PesaPal. Either way it's the same account." },
+  { "question": "How do I cancel my plan?", "answer": "Go to Account › Membership › Cancel. A plan bought in the app is cancelled in your App Store or Google Play subscriptions (the button opens them); a plan bought on the website cancels right there. You keep watching until the end of the period you paid for." },
+  { "question": "How long is a rented film mine?", "answer": "48 hours from when you first press Play. You can watch it as many times as you like in that time." },
+  { "question": "I paid but the film is still locked", "answer": "Tap Restore purchases in Account › Membership. If it's still locked, contact us in Help with the time you paid; we'll sort it out." },
+  { "question": "Can I download films to watch offline?", "answer": "Not yet. Films stream while you're online. Turn on Wi-Fi only in Account › Playback to avoid using mobile data." },
+  { "question": "How much data does streaming use?", "answer": "About 1 GB an hour in HD. With Data saver on (Account › Playback), about a third of that." },
+  { "question": "Someone else is using my account", "answer": "Change your password in Account › Profile and sign-in, then sign out every other device in Account › Devices." },
+  { "question": "How do I delete my account?", "answer": "Account › Privacy and data › Delete account. Cancel any App Store or Google Play subscription first, or the store keeps charging." }
+]

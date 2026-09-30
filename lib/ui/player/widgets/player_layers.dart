@@ -1,4 +1,5 @@
 // ─── Player Layers ────────────────────────────────────────────────
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart' hide Caption;
 
@@ -57,6 +58,14 @@ class PlayerLayers extends StatelessWidget {
       if (video == null && s.error == null && !s.needsWifiOk) const Center(child: OrbitMark(height: 64, motion: OrbitMotion.spin)),
       if (s.sting) const ColoredBox(color: Colors.black, child: Center(child: OrbitMark(height: 88, motion: OrbitMotion.press))),
       if (s.error != null) SafeArea(child: ErrorView(error: s.error!, onRetry: onRetry)),
+      // Development builds only: what actually went wrong, to report it.
+      if (kDebugMode && s.errorDetail != null)
+        Positioned(
+          left: AppSpace.xl,
+          right: AppSpace.xl,
+          bottom: AppSpace.lg,
+          child: SafeArea(child: SelectableText(s.errorDetail!, maxLines: 4, style: const TextStyle(fontSize: 11, color: Colors.white54, fontFamily: 'Menlo'))),
+        ),
       if (s.needsWifiOk) MobileDataPrompt(onPlayAnyway: onPlayAnyway, onClose: onClose),
       // ── Flashes and the notice ──
       if (flash != null) IgnorePointer(child: SeekFlash(forward: flash!)),

@@ -71,7 +71,7 @@ final class PlaybackProvider
   }
 }
 
-String _$playbackHash() => r'9ff9cd076d51df25c524180e40de3468883e177d';
+String _$playbackHash() => r'e209b77bcbb7c221cf7058dd6572ab20e0433e5e';
 
 /// A grant for one film or episode, honouring Data saver. Auto-disposed with
 /// the player, so a stream link never outlives the screen that asked for it.

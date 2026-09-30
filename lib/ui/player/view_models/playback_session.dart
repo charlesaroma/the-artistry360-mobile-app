@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:video_player/video_player.dart' hide Caption;
 
 import 'package:artistry360_stream/domain/models/film.dart';
+import 'package:artistry360_stream/domain/models/failure.dart';
 import 'package:artistry360_stream/domain/models/film_rules.dart';
 import 'package:artistry360_stream/domain/models/library.dart';
 import 'package:artistry360_stream/domain/models/network_kind.dart';
@@ -62,6 +63,9 @@ class PlaybackSession extends ChangeNotifier {
   PlaybackGrant? grant;
   Caption? caption;
   Object? error;
+
+  /// The raw cause, shown under the error in debug builds only.
+  String? errorDetail;
 
   bool starting = false;
   bool needsWifiOk = false;
@@ -118,8 +122,11 @@ class PlaybackSession extends ChangeNotifier {
       }
       await v.play();
       _save = Timer.periodic(const Duration(seconds: 5), (_) => saveProgress());
-    } catch (e) {
-      error = e;
+    } catch (e, stack) {
+      // Say what really happened in the log; the screen shows the plain version.
+      debugPrint('Playback failed for ${film?.id ?? '?'}: $e\n$stack');
+      errorDetail = '$e';
+      error = e is Failure ? e : const Unknown("This video couldn't play. Try again in a moment.");
     } finally {
       starting = false;
       _changed();

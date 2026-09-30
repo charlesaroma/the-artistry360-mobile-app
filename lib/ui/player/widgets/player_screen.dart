@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart' hide Caption;
 
@@ -51,9 +52,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
       episodeId: widget.episodeId,
       stingAllowed: !(WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations),
       deps: SessionDeps(
-        loadTitle: () => ref.read(playerTitleProvider(widget.titleId).future),
-        loadGrant: () => ref.read(playbackProvider(widget.titleId, episodeId: widget.episodeId).future),
-        loadCaption: (c) => ref.read(captionTextProvider(c.src).future),
+        loadTitle: () => _whileLoading(playerTitleProvider(widget.titleId).future),
+        loadGrant: () => _whileLoading(playbackProvider(widget.titleId, episodeId: widget.episodeId).future),
+        loadCaption: (c) => _whileLoading(captionTextProvider(c.src).future),
         prefs: () => ref.read(playbackSettingsProvider).value ?? const PlaybackPrefs(),
         library: () => ref.read(myLibraryProvider).value,
         saveProgress: ref.read(myLibraryProvider.notifier).saveProgress,
@@ -64,7 +65,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     )..onPlayNext = _goNext;
     _session.addListener(_onSession);
 
-    SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
+    _rotate(landscape: true);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _device.secure(true);
     _device.keepAwake(true);
@@ -88,9 +89,32 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
       ..dispose();
     _device.secure(false);
     _device.keepAwake(false);
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    _rotate(landscape: false);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
+  }
+
+  /// iOS 16+ refuses a jump straight from "portrait only" to "landscape
+  /// only" (or back): allow both for a moment, then narrow it down.
+  /// Leaving needs longer: the "any" step must land while the page animates away.
+  static Future<void> _rotate({required bool landscape}) async {
+    await SystemChrome.setPreferredOrientations(DeviceOrientation.values);
+    await Future<void>.delayed(Duration(milliseconds: landscape ? 50 : 350));
+    await SystemChrome.setPreferredOrientations(
+      landscape ? [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight] : [DeviceOrientation.portraitUp],
+    );
+  }
+
+  /// Reads a provider's future while listening to it, so Riverpod keeps it
+  /// alive until the answer arrives (a plain `read` lets an auto-dispose
+  /// provider be torn down mid-load).
+  Future<T> _whileLoading<T>(ProviderListenable<Future<T>> future) async {
+    final sub = ref.listenManual<Future<T>>(future, (_, _) {});
+    try {
+      return await sub.read();
+    } finally {
+      sub.close();
+    }
   }
 
   Future<void> _start({bool allowMobileData = false}) async {

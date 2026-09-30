@@ -13,8 +13,11 @@ part 'player_viewmodel.g.dart';
 /// the player, so a stream link never outlives the screen that asked for it.
 @riverpod
 Future<PlaybackGrant> playback(Ref ref, String titleId, {String? episodeId}) async {
-  final prefs = await ref.read(playbackSettingsProvider.future);
-  return ref.watch(playbackRepositoryProvider).start(titleId, episodeId: episodeId, dataSaver: prefs.dataSaver);
+  // Everything from `ref` before the first await: after it, this provider
+  // may already be on its way out if nothing is listening.
+  final repo = ref.watch(playbackRepositoryProvider);
+  final prefs = ref.read(playbackSettingsProvider.future);
+  return repo.start(titleId, episodeId: episodeId, dataSaver: (await prefs).dataSaver);
 }
 
 /// The title being played: its name, episodes, rating and intro times.

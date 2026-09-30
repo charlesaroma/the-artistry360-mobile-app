@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'auth_repository.dart';
+part of 'auth_providers.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,13 +8,20 @@ part of 'auth_repository.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The auth port. Declared here, bound in `app/di.dart` (demo or HTTP), and
+/// overridden with fakes in tests.
 
 @ProviderFor(authRepository)
 final authRepositoryProvider = AuthRepositoryProvider._();
 
+/// The auth port. Declared here, bound in `app/di.dart` (demo or HTTP), and
+/// overridden with fakes in tests.
+
 final class AuthRepositoryProvider
     extends $FunctionalProvider<AuthRepository, AuthRepository, AuthRepository>
     with $Provider<AuthRepository> {
+  /// The auth port. Declared here, bound in `app/di.dart` (demo or HTTP), and
+  /// overridden with fakes in tests.
   AuthRepositoryProvider._()
     : super(
         from: null,
@@ -48,4 +55,4 @@ final class AuthRepositoryProvider
   }
 }
 
-String _$authRepositoryHash() => r'60dc9501258bf375c7c2b60595352a8a4110561a';
+String _$authRepositoryHash() => r'328a1a428a064a76a3ae27a4fe55d15fc53a0023';

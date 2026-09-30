@@ -8,6 +8,62 @@ part of 'catalogue_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The catalogue port. Declared here, bound in `app/di.dart` (demo or HTTP),
+/// and overridden with fakes in tests.
+
+@ProviderFor(catalogueRepository)
+final catalogueRepositoryProvider = CatalogueRepositoryProvider._();
+
+/// The catalogue port. Declared here, bound in `app/di.dart` (demo or HTTP),
+/// and overridden with fakes in tests.
+
+final class CatalogueRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CatalogueRepository,
+          CatalogueRepository,
+          CatalogueRepository
+        >
+    with $Provider<CatalogueRepository> {
+  /// The catalogue port. Declared here, bound in `app/di.dart` (demo or HTTP),
+  /// and overridden with fakes in tests.
+  CatalogueRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'catalogueRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$catalogueRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CatalogueRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CatalogueRepository create(Ref ref) {
+    return catalogueRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CatalogueRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CatalogueRepository>(value),
+    );
+  }
+}
+
+String _$catalogueRepositoryHash() =>
+    r'bf0e4b79cffd8debba2b2ab704a50c7683a83e8f';
+
 /// Every published title. Kept 10 minutes after the last screen stops using
 /// it, so going back is instant (the web's `staleTime`/`gcTime`).
 

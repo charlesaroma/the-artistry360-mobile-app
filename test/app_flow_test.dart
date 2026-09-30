@@ -1,8 +1,11 @@
 import 'package:artistry360_stream/app/app.dart';
-import 'package:artistry360_stream/core/api/api_error.dart';
-import 'package:artistry360_stream/features/auth/data/auth_repository.dart';
-import 'package:artistry360_stream/features/auth/data/member.dart';
-import 'package:artistry360_stream/features/catalogue/data/catalogue_repository.dart';
+import 'package:artistry360_stream/core/errors/failure.dart';
+import 'package:artistry360_stream/features/auth/application/auth_providers.dart';
+import 'package:artistry360_stream/features/auth/domain/auth_repository.dart';
+import 'package:artistry360_stream/features/auth/domain/member.dart';
+import 'package:artistry360_stream/features/catalogue/application/catalogue_providers.dart';
+import 'package:artistry360_stream/features/catalogue/data/catalogue_repository_impl.dart';
+import 'package:artistry360_stream/features/catalogue/data/catalogue_sources.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +19,7 @@ class FakeAuth implements AuthRepository {
 
   @override
   Future<Member> signIn({required String email, required String password}) async {
-    if (password != 'correct-horse') throw const ApiError(code: 'invalid_credentials', message: "That email and password don't match.", status: 401);
+    if (password != 'correct-horse') throw const Invalid("That email and password don't match.");
     return member = Member(id: 'm1', name: 'Nakato', email: email);
   }
 
@@ -27,7 +30,7 @@ class FakeAuth implements AuthRepository {
 Widget app(FakeAuth auth) => ProviderScope(
       overrides: [
         authRepositoryProvider.overrideWithValue(auth),
-        catalogueRepositoryProvider.overrideWithValue(DemoCatalogueRepository()),
+        catalogueRepositoryProvider.overrideWithValue(CatalogueRepositoryImpl(CatalogueDemoSource())),
       ],
       child: const Artistry360App(),
     );

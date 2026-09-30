@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/age_badge.dart';
-import '../data/film.dart';
+import '../domain/film.dart';
 
 /// Clean 2:3 artwork with the title, year and rating below: the web card.
 class PosterCard extends StatelessWidget {

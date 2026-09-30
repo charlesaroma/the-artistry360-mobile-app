@@ -1,17 +1,18 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'film.dart';
+part of 'film_dto.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-Film _$FilmFromJson(Map<String, dynamic> json) => Film(
+FilmDto _$FilmDtoFromJson(Map<String, dynamic> json) => FilmDto(
   id: json['id'] as String,
   title: json['title'] as String,
   type: json['type'] as String,
   synopsis: json['synopsis'] as String,
   poster: json['poster'] as String,
+  access: AccessDto.fromJson(json['access'] as Map<String, dynamic>),
   backdrop: json['backdrop'] as String? ?? '',
   description: json['description'] as String? ?? '',
   releaseYear: (json['releaseYear'] as num?)?.toInt(),
@@ -27,10 +28,9 @@ Film _$FilmFromJson(Map<String, dynamic> json) => Film(
           .toList() ??
       const [],
   format: json['format'] as String?,
-  access: Access.fromJson(json['access'] as Map<String, dynamic>),
 );
 
-Map<String, dynamic> _$FilmToJson(Film instance) => <String, dynamic>{
+Map<String, dynamic> _$FilmDtoToJson(FilmDto instance) => <String, dynamic>{
   'id': instance.id,
   'title': instance.title,
   'type': instance.type,
@@ -46,9 +46,9 @@ Map<String, dynamic> _$FilmToJson(Film instance) => <String, dynamic>{
   'access': instance.access,
 };
 
-Access _$AccessFromJson(Map<String, dynamic> json) =>
-    Access(tier: json['tier'] as String);
+AccessDto _$AccessDtoFromJson(Map<String, dynamic> json) =>
+    AccessDto(tier: json['tier'] as String);
 
-Map<String, dynamic> _$AccessToJson(Access instance) => <String, dynamic>{
+Map<String, dynamic> _$AccessDtoToJson(AccessDto instance) => <String, dynamic>{
   'tier': instance.tier,
 };

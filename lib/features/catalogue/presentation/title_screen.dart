@@ -5,9 +5,10 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/age_badge.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../auth/application/session.dart';
-import '../../auth/data/member.dart';
+import '../../auth/domain/member.dart';
 import '../application/catalogue_providers.dart';
-import '../data/film.dart';
+import '../domain/access_policy.dart';
+import '../domain/film.dart';
 
 /// The title page. Reader-app rule (docs/README.md): a title the member can't
 /// watch says so neutrally, with no price, Buy button or link to checkout.
@@ -29,14 +30,6 @@ class TitleScreen extends ConsumerWidget {
   }
 }
 
-/// Only a hint for the button: the server checks access again at playback.
-bool canWatch(Film f, Member? m) => switch (f.access.tier) {
-      'free' => m != null,
-      'subscription' => m?.isSubscribed ?? false,
-      'ppv' => m?.purchases.contains(f.id) ?? false,
-      _ => false,
-    };
-
 class _Details extends StatelessWidget {
   const _Details({required this.film, required this.member});
   final Film film;
@@ -52,7 +45,7 @@ class _Details extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           child: AspectRatio(
             aspectRatio: 16 / 9,
-            child: Image.network(film.backdrop.isEmpty ? film.poster : film.backdrop, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: Brand.surfaceCard)),
+            child: Image.network(film.heroImage, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: Brand.surfaceCard)),
           ),
         ),
         const SizedBox(height: 20),
@@ -62,7 +55,7 @@ class _Details extends StatelessWidget {
           if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: Brand.textSecondary)),
           const SizedBox(width: 10),
           AgeBadge(film.ageRating),
-          if (film.access.tier == 'free') ...[
+          if (film.access == AccessTier.free) ...[
             const SizedBox(width: 10),
             const Text('Free with ads', style: TextStyle(color: Brand.success, fontSize: 12, fontWeight: FontWeight.w600)),
           ],

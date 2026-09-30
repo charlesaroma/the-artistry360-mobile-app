@@ -1,8 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/api/api_client.dart';
-import '../data/auth_repository.dart';
-import '../data/member.dart';
+import '../../../core/auth/session_expiry.dart';
+import '../domain/member.dart';
+import 'auth_providers.dart';
 
 part 'session.g.dart';
 

@@ -64,28 +64,9 @@ Apple and Google require their own billing (15–30% commission) for anything so
 
 **Why not TanStack Query?** It has no official Flutter version; it's a JavaScript library. The community Dart copies (`fquery`, `cached_query`) are one- or two-person projects, too small to bet a client app on. Riverpod 3 covers the same ideas and is the most widely used choice in Flutter (section 5).
 
-## 4. Folders
+## 4. Architecture
 
-Feature-first, with the same layering as the web (component → query hook → service → transport):
-
-```
-lib/
-├── main_dev.dart · main_staging.dart · main_prod.dart
-├── app/            bootstrap, router (go_router), theme (brand tokens as a ThemeExtension)
-├── core/
-│   ├── api/        dio client, interceptors, ApiError (the { error: { code, message, details } } envelope)
-│   ├── auth/       session notifier, token store (secure storage)
-│   ├── realtime/   socket client → provider invalidation
-│   ├── env/        flavors and config
-│   └── storage/    catalogue cache, preferences
-└── features/
-    └── <feature>/          auth, home, films, title, player, my_list, search, live_classes, account, legal
-        ├── data/           repository + DTOs: the only layer that calls the API
-        ├── application/    Riverpod providers and notifiers
-        └── presentation/   screens and widgets: read providers only
-```
-
-The rule: `presentation/` may use a feature's *models* (`data/*.dart` value classes) but never its repository or `core/api/`, just as the web's ESLint rule keeps components away from services. Enforce it with `import_lint` in phase A2.
+Clean architecture, feature-first: `domain` (pure Dart entities, ports, rules), `data` (DTOs, sources, repository implementations), `application` (Riverpod state), `presentation` (screens). Dependencies point inward, ports are bound in `app/di.dart`, and a test enforces the rules. Everything is in **`02-architecture.md`**.
 
 ## 5. State management (Riverpod 3)
 
@@ -203,6 +184,7 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 **Phase A1, started 30 Sep 2026.** Built and tested (`flutter analyze` clean, `flutter test` passing):
 
 - Project: `com.theartistry360.artistry360_stream`, Android 8.0+ (minSdk 26), iOS 15+, the INTERNET permission for release builds.
+- **Clean architecture** (`02-architecture.md`): every feature split into domain, data, application and presentation; `app/di.dart` binds the ports; `core/errors/failure.dart` for domain failures; `test/architecture_test.dart` fails the build on a wrong import (checked by planting one).
 - `core/`:
   - `env` (`--dart-define`, demo data by default);
   - `api` (dio client, envelope unwrapping, `ApiError`, the refresh-once `AuthInterceptor`);
@@ -214,7 +196,10 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 - `features/auth`: `Member` model, `AuthRepository` (HTTP + demo), `sessionProvider`, sign-in screen.
 - `features/catalogue`: `Film` model, `CatalogueRepository` (HTTP + demo), `titlesProvider`, `titleProvider(id)`, home grid, title page with the reader-app locked message.
 - `features/account`: signed-in member, links out to voting, academy and legal pages, sign out.
-- Tests:
+- Tests (21):
+  - architecture rules;
+  - the `canWatch` rule (free, subscription, lapsed plan, pay-per-view);
+  - DTO → entity mapping and HTTP error → `Failure` mapping;
   - `ApiError` envelope and offline mapping;
   - the full flow: sign in (wrong and right password) → home → locked title shows no price → free title shows Play → sign out.
 

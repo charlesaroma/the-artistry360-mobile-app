@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../auth/session_expiry.dart';
 import '../auth/token_store.dart';
 import '../env/env.dart';
 import 'api_error.dart';
@@ -10,14 +11,6 @@ part 'api_client.g.dart';
 
 @Riverpod(keepAlive: true)
 TokenStore tokenStore(Ref ref) => TokenStore();
-
-/// Set by the session, so the interceptor can end it when a refresh fails.
-@Riverpod(keepAlive: true)
-class SessionExpiry extends _$SessionExpiry {
-  @override
-  Future<void> Function() build() => () async {};
-  void set(Future<void> Function() onExpired) => state = onExpired;
-}
 
 BaseOptions _options() => BaseOptions(
       baseUrl: Env.apiRoot,

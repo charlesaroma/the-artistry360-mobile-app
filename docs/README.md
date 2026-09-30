@@ -4,7 +4,8 @@ The Flutter app for Android and iOS (product E). It's a streaming-only reader ap
 
 | Doc | What |
 |---|---|
-| `01-app-plan.md` | The plan: SRS mapping (E-01 to E-09), reader-app rules, stack, folders, Riverpod state, sign-in, player, live classes, deep links, release, phases, progress |
+| `01-app-plan.md` | The plan: SRS mapping (E-01 to E-09), reader-app rules, stack, Riverpod state, sign-in, player, live classes, deep links, release, phases, progress |
+| `02-architecture.md` | Clean architecture: the four layers, the dependency rule, ports and the composition root (`app/di.dart`), errors as `Failure`s, DTOs vs entities, testing per layer, adding a feature |
 
 Shared with the websites, in the website repo (`the_artistry360_2024/docs/`):
 
@@ -19,7 +20,7 @@ Shared with the websites, in the website repo (`the_artistry360_2024/docs/`):
 ## Rules
 
 1. **Reader app.** No prices, Buy or Subscribe, and no links to checkout. A locked title says "This title isn't included in your plan."
-2. **Layers.** Screens read providers; providers call repositories; only repositories call the API (`core/api`). Screens may use model classes, never repositories.
+2. **Clean architecture** (`02-architecture.md`): `presentation → application → domain ← data`. The domain is pure Dart; screens never touch `data/` or `core/api`; every port is bound in `app/di.dart`. `test/architecture_test.dart` enforces it.
 3. **One session.** Every provider of a member's own data watches `sessionProvider`, so signing out resets it all.
 4. **Secrets.** The refresh token lives only in secure storage; the access token only in memory.
 5. **The server decides access.** The app's lock message is a hint; playback asks the API.

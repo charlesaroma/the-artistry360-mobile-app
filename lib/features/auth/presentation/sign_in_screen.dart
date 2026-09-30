@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme.dart';
-import '../../../core/api/api_error.dart';
+import '../../../core/errors/failure.dart';
 import '../../../core/links.dart';
 import '../application/session.dart';
 
@@ -39,7 +39,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     try {
       await ref.read(sessionProvider.notifier).signIn(email: _email.text.trim(), password: _password.text);
       // The router moves on to Home once the session changes.
-    } on ApiError catch (e) {
+    } on Failure catch (e) {
       setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _busy = false);

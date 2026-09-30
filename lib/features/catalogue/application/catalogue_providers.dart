@@ -1,10 +1,15 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/cache/cache_for.dart';
-import '../data/catalogue_repository.dart';
-import '../data/film.dart';
+import '../domain/catalogue_repository.dart';
+import '../domain/film.dart';
 
 part 'catalogue_providers.g.dart';
+
+/// The catalogue port. Declared here, bound in `app/di.dart` (demo or HTTP),
+/// and overridden with fakes in tests.
+@Riverpod(keepAlive: true)
+CatalogueRepository catalogueRepository(Ref ref) => throw UnimplementedError('Bound in app/di.dart');
 
 /// Every published title. Kept 10 minutes after the last screen stops using
 /// it, so going back is instant (the web's `staleTime`/`gcTime`).

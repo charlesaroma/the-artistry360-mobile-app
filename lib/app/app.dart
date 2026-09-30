@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'router.dart';
-import 'theme.dart';
+import '../core/design/theme.dart';
 
 class Artistry360App extends ConsumerWidget {
   const Artistry360App({super.key});

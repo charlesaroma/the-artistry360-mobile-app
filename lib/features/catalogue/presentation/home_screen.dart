@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/theme.dart';
-import '../../../core/widgets/age_badge.dart';
-import '../../../core/widgets/error_view.dart';
+import '../../../core/design/tokens.dart';
+import '../../../core/design/components/age_badge.dart';
+import '../../../core/design/components/states.dart';
 import '../application/catalogue_providers.dart';
 import '../domain/browse.dart';
 import '../domain/film.dart';
@@ -54,13 +54,13 @@ class _Hero extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.network(film.heroImage, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: Brand.surfaceCard)),
+          Image.network(film.heroImage, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.surfaceCard)),
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x66000000), Colors.transparent, Color(0xCC000000), Brand.surface],
+                colors: [Color(0x66000000), Colors.transparent, Color(0xCC000000), AppColors.surface],
                 stops: [0, 0.3, 0.75, 1],
               ),
             ),
@@ -72,17 +72,17 @@ class _Hero extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('FEATURED', style: TextStyle(color: Brand.orange, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2)),
+                const Text('FEATURED', style: TextStyle(color: AppColors.brand, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2)),
                 const SizedBox(height: 8),
                 Text(film.title, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, height: 1.1)),
                 const SizedBox(height: 8),
                 Row(children: [
-                  if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: Brand.textSecondary)),
+                  if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: AppColors.textSecondary)),
                   const SizedBox(width: 10),
                   AgeBadge(film.ageRating),
                 ]),
                 const SizedBox(height: 8),
-                Text(film.synopsis, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Brand.textSecondary)),
+                Text(film.synopsis, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.textSecondary)),
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   onPressed: () => context.go('/title/${film.id}'),

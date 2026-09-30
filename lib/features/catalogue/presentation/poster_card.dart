@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/theme.dart';
-import '../../../core/widgets/age_badge.dart';
+import '../../../core/design/tokens.dart';
+import '../../../core/design/components/age_badge.dart';
 import '../domain/film.dart';
 
 /// Clean 2:3 artwork with the title, year and rating below: the web card.
@@ -29,8 +29,8 @@ class PosterCard extends StatelessWidget {
                   child: Image.network(
                     film.poster,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => const ColoredBox(color: Brand.surfaceCard),
-                    loadingBuilder: (_, child, progress) => progress == null ? child : const ColoredBox(color: Brand.surfaceCard),
+                    errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.surfaceCard),
+                    loadingBuilder: (_, child, progress) => progress == null ? child : const ColoredBox(color: AppColors.surfaceCard),
                   ),
                 ),
               ),
@@ -38,7 +38,7 @@ class PosterCard extends StatelessWidget {
               Text(film.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Row(children: [
-                if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: Brand.textMuted, fontSize: 12)),
+                if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
                 const SizedBox(width: 8),
                 AgeBadge(film.ageRating),
               ]),

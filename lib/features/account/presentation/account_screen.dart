@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/theme.dart';
+import '../../../core/design/tokens.dart';
 import '../../../core/links.dart';
 import '../../auth/application/session.dart';
 
@@ -21,12 +21,12 @@ class AccountScreen extends ConsumerWidget {
           if (member != null)
             ListTile(
               leading: CircleAvatar(
-                backgroundColor: Brand.orange,
+                backgroundColor: AppColors.brand,
                 foregroundColor: Colors.black,
                 child: Text(member.name.isEmpty ? '?' : member.name[0].toUpperCase()),
               ),
               title: Text(member.name),
-              subtitle: Text(member.email, style: const TextStyle(color: Brand.textMuted)),
+              subtitle: Text(member.email, style: const TextStyle(color: AppColors.textMuted)),
             ),
           const Divider(),
           _link('Voting', Icons.how_to_vote_outlined, WebLinks.voting()),
@@ -36,8 +36,8 @@ class AccountScreen extends ConsumerWidget {
           _link('Privacy Policy', Icons.privacy_tip_outlined, WebLinks.legal('privacy')),
           const Divider(),
           ListTile(
-            leading: const Icon(Icons.logout_rounded, color: Brand.danger),
-            title: const Text('Sign out', style: TextStyle(color: Brand.danger)),
+            leading: const Icon(Icons.logout_rounded, color: AppColors.danger),
+            title: const Text('Sign out', style: TextStyle(color: AppColors.danger)),
             onTap: () => ref.read(sessionProvider.notifier).signOut(),
           ),
         ],
@@ -48,7 +48,7 @@ class AccountScreen extends ConsumerWidget {
   Widget _link(String label, IconData icon, Uri uri) => ListTile(
         leading: Icon(icon),
         title: Text(label),
-        trailing: const Icon(Icons.open_in_new_rounded, size: 18, color: Brand.textMuted),
+        trailing: const Icon(Icons.open_in_new_rounded, size: 18, color: AppColors.textMuted),
         onTap: () => WebLinks.open(uri),
       );
 }

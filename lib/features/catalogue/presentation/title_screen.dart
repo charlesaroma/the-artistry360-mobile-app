@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/theme.dart';
-import '../../../core/widgets/age_badge.dart';
-import '../../../core/widgets/error_view.dart';
+import '../../../core/design/tokens.dart';
+import '../../../core/design/components/age_badge.dart';
+import '../../../core/design/components/states.dart';
 import '../../auth/application/session.dart';
 import '../../auth/domain/member.dart';
 import '../application/catalogue_providers.dart';
@@ -45,19 +45,19 @@ class _Details extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           child: AspectRatio(
             aspectRatio: 16 / 9,
-            child: Image.network(film.heroImage, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: Brand.surfaceCard)),
+            child: Image.network(film.heroImage, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.surfaceCard)),
           ),
         ),
         const SizedBox(height: 20),
         Text(film.title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, height: 1.15)),
         const SizedBox(height: 10),
         Row(children: [
-          if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: Brand.textSecondary)),
+          if (film.releaseYear != null) Text('${film.releaseYear}', style: const TextStyle(color: AppColors.textSecondary)),
           const SizedBox(width: 10),
           AgeBadge(film.ageRating),
           if (film.access == AccessTier.free) ...[
             const SizedBox(width: 10),
-            const Text('Free with ads', style: TextStyle(color: Brand.success, fontSize: 12, fontWeight: FontWeight.w600)),
+            const Text('Free with ads', style: TextStyle(color: AppColors.success, fontSize: 12, fontWeight: FontWeight.w600)),
           ],
         ]),
         const SizedBox(height: 20),
@@ -71,18 +71,18 @@ class _Details extends StatelessWidget {
         else
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: Brand.surfaceCard, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: AppColors.surfaceCard, borderRadius: BorderRadius.circular(16)),
             child: const Row(children: [
-              Icon(Icons.lock_outline_rounded, color: Brand.textMuted),
+              Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
               SizedBox(width: 12),
-              Expanded(child: Text("This title isn't included in your plan.", style: TextStyle(color: Brand.textSecondary))),
+              Expanded(child: Text("This title isn't included in your plan.", style: TextStyle(color: AppColors.textSecondary))),
             ]),
           ),
         const SizedBox(height: 24),
-        Text(film.description.isEmpty ? film.synopsis : film.description, style: const TextStyle(color: Brand.textSecondary, height: 1.5)),
+        Text(film.description.isEmpty ? film.synopsis : film.description, style: const TextStyle(color: AppColors.textSecondary, height: 1.5)),
         if (film.advisories.isNotEmpty) ...[
           const SizedBox(height: 20),
-          Text('Contains ${film.advisories.join(', ').toLowerCase()}.', style: const TextStyle(color: Brand.textMuted, fontSize: 13)),
+          Text('Contains ${film.advisories.join(', ').toLowerCase()}.', style: const TextStyle(color: AppColors.textMuted, fontSize: 13)),
         ],
       ],
     );

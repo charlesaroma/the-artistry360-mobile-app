@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/theme.dart';
-import '../../../core/widgets/error_view.dart';
+import '../../../core/design/tokens.dart';
+import '../../../core/design/components/states.dart';
 import '../application/catalogue_providers.dart';
 import 'poster_card.dart';
 
@@ -83,9 +83,9 @@ class _Hint extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 44, color: Brand.textMuted),
+            Icon(icon, size: 44, color: AppColors.textMuted),
             const SizedBox(height: 12),
-            Text(text, textAlign: TextAlign.center, style: const TextStyle(color: Brand.textSecondary)),
+            Text(text, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary)),
           ]),
         ),
       );

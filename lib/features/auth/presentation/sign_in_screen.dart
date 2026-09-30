@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/theme.dart';
+import '../../../core/design/tokens.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/links.dart';
 import '../application/session.dart';
@@ -63,7 +63,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     children: [
                       const Text('Welcome back', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 8),
-                      const Text('Sign in to watch and save titles to your list.', style: TextStyle(color: Brand.textSecondary)),
+                      const Text('Sign in to watch and save titles to your list.', style: TextStyle(color: AppColors.textSecondary)),
                       const SizedBox(height: 32),
                       TextFormField(
                         controller: _email,
@@ -87,7 +87,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         child: TextButton(onPressed: () => WebLinks.open(WebLinks.forgotPassword()), child: const Text('Forgot password?')),
                       ),
                       if (_error != null) ...[
-                        Text(_error!, style: const TextStyle(color: Brand.danger, fontWeight: FontWeight.w600), semanticsLabel: 'Error: $_error'),
+                        Text(_error!, style: const TextStyle(color: AppColors.danger, fontWeight: FontWeight.w600), semanticsLabel: 'Error: $_error'),
                         const SizedBox(height: 12),
                       ],
                       FilledButton(

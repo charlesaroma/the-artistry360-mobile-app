@@ -1,0 +1,73 @@
+{
+  "community": {
+    "enabled": true,
+    "heading": "Join the Artistry360 community",
+    "body": "Get new releases, class times and behind-the-scenes first.",
+    "channelUrl": "https://whatsapp.com/channel/0029VaA360StreamSample",
+    "groupUrl": "https://chat.whatsapp.com/A360StreamCommunitySample"
+  },
+  "hero": {
+    "featuredIds": [
+      "ttl_004",
+      "ttl_001",
+      "ttl_002"
+    ],
+    "autoplayTrailers": true
+  },
+  "rows": [
+    {
+      "id": "trending",
+      "label": "Most Watched",
+      "source": "trending",
+      "enabled": true
+    },
+    {
+      "id": "continue",
+      "label": "Continue Watching",
+      "source": "continue",
+      "enabled": true
+    },
+    {
+      "id": "new",
+      "label": "New Releases",
+      "source": "new",
+      "enabled": true
+    },
+    {
+      "id": "free",
+      "label": "Free to Watch",
+      "source": "tier:free",
+      "enabled": true
+    },
+    {
+      "id": "classes",
+      "label": "Class Replays",
+      "source": "type:class",
+      "enabled": true
+    },
+    {
+      "id": "films",
+      "label": "Films",
+      "source": "type:film",
+      "enabled": true
+    },
+    {
+      "id": "shorts",
+      "label": "Shorts",
+      "source": "type:short",
+      "enabled": true
+    },
+    {
+      "id": "drama",
+      "label": "Drama",
+      "source": "category:cat_drama",
+      "enabled": true
+    }
+  ],
+  "announcement": {
+    "enabled": false,
+    "text": "New Artistry360 films every month.",
+    "linkLabel": "Browse the latest",
+    "linkUrl": "/films"
+  }
+}

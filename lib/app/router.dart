@@ -21,6 +21,7 @@ GoRouter router(Ref ref) {
   // Re-run the redirect whenever who is signed in changes.
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.listen(splashDoneProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -29,7 +30,9 @@ GoRouter router(Ref ref) {
     redirect: (context, state) {
       final session = ref.read(sessionProvider);
       final at = state.matchedLocation;
-      if (session.isLoading && !session.hasValue) return at == '/splash' ? null : '/splash';
+      // The splash stays until the logo has played and the session is known.
+      final waiting = !ref.read(splashDoneProvider) || (session.isLoading && !session.hasValue);
+      if (waiting) return at == '/splash' ? null : '/splash';
       final signedIn = session.value != null;
       if (!signedIn) return at == '/sign-in' ? null : '/sign-in';
       if (at == '/sign-in' || at == '/splash') return '/';

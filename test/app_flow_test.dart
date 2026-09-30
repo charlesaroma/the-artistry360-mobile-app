@@ -56,15 +56,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text("That email and password don't match."), findsOneWidget);
 
-    // The right one goes to Home, with the catalogue.
+    // The right one goes to Home: the featured hero, then rows.
     await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'correct-horse');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
-    expect(find.text('Kings & Queens'), findsOneWidget);
+    expect(find.text('FEATURED'), findsOneWidget);
+    expect(find.text('New releases'), findsOneWidget);
 
-    // A subscription title, without a plan: the neutral reader-app message, no price or Buy.
-    await tester.tap(find.text('Kings & Queens'));
-    await tester.pumpAndSettle();
+    // Search finds a title; a subscription title without a plan shows the
+    // neutral reader-app message: no price, no Buy.
+    Future<void> openFromSearch(String query, String title) async {
+      await tester.tap(find.byTooltip('Search'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), query);
+      await tester.pump(const Duration(milliseconds: 300)); // the typing pause
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(title));
+      await tester.pumpAndSettle();
+    }
+
+    await openFromSearch('kings', 'Kings & Queens');
     expect(find.text("This title isn't included in your plan."), findsOneWidget);
     expect(find.textContaining('UGX'), findsNothing);
     expect(find.text('Buy'), findsNothing);
@@ -72,9 +83,20 @@ void main() {
     // A free title can be played by any signed-in member.
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Monologue Masterclass: Finding the Want'));
-    await tester.pumpAndSettle();
+    await openFromSearch('monologue', 'Monologue Masterclass: Finding the Want');
     expect(find.widgetWithText(FilledButton, 'Play'), findsOneWidget);
+
+    // A search with no match says so.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Search'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing matches "zzz".'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     // Sign out from Account returns to sign-in.
     await tester.tap(find.text('Account'));

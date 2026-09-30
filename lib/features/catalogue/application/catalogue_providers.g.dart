@@ -110,6 +110,132 @@ final class TitlesProvider
 
 String _$titlesHash() => r'ff4d96edaf9684723afa4fb95e367422a4d3d341';
 
+/// Home's hero and rows, derived from the catalogue (no extra request).
+
+@ProviderFor(homeLayout)
+final homeLayoutProvider = HomeLayoutProvider._();
+
+/// Home's hero and rows, derived from the catalogue (no extra request).
+
+final class HomeLayoutProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<HomeLayout>,
+          HomeLayout,
+          FutureOr<HomeLayout>
+        >
+    with $FutureModifier<HomeLayout>, $FutureProvider<HomeLayout> {
+  /// Home's hero and rows, derived from the catalogue (no extra request).
+  HomeLayoutProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'homeLayoutProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$homeLayoutHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<HomeLayout> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<HomeLayout> create(Ref ref) {
+    return homeLayout(ref);
+  }
+}
+
+String _$homeLayoutHash() => r'3a144c06d2511e0582d1750f7a6c74a91b5a5c08';
+
+/// Search results for [query]; each query is its own cached entry.
+
+@ProviderFor(searchResults)
+final searchResultsProvider = SearchResultsFamily._();
+
+/// Search results for [query]; each query is its own cached entry.
+
+final class SearchResultsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Film>>,
+          List<Film>,
+          FutureOr<List<Film>>
+        >
+    with $FutureModifier<List<Film>>, $FutureProvider<List<Film>> {
+  /// Search results for [query]; each query is its own cached entry.
+  SearchResultsProvider._({
+    required SearchResultsFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'searchResultsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$searchResultsHash();
+
+  @override
+  String toString() {
+    return r'searchResultsProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Film>> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Film>> create(Ref ref) {
+    final argument = this.argument as String;
+    return searchResults(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is SearchResultsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$searchResultsHash() => r'ff23abccb97882bb95387582eee85084b1db079e';
+
+/// Search results for [query]; each query is its own cached entry.
+
+final class SearchResultsFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<Film>>, String> {
+  SearchResultsFamily._()
+    : super(
+        retry: null,
+        name: r'searchResultsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Search results for [query]; each query is its own cached entry.
+
+  SearchResultsProvider call(String query) =>
+      SearchResultsProvider._(argument: query, from: this);
+
+  @override
+  String toString() => r'searchResultsProvider';
+}
+
 /// One title; the id is its cache key, like `["site", "title", id]` on the web.
 
 @ProviderFor(title)

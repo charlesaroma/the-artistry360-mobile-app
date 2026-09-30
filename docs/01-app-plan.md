@@ -196,12 +196,18 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 - `features/auth`: `Member` model, `AuthRepository` (HTTP + demo), `sessionProvider`, sign-in screen.
 - `features/catalogue`: `Film` model, `CatalogueRepository` (HTTP + demo), `titlesProvider`, `titleProvider(id)`, home grid, title page with the reader-app locked message.
 - `features/account`: signed-in member, links out to voting, academy and legal pages, sign out.
-- Tests (21):
+- **Home** like the stream site: a featured hero (the newest title with wide artwork), then rows (New releases, Free to watch, Films, Series, Class replays), pull to refresh. The rows come from domain rules (`catalogue/domain/browse.dart`) until the API serves the Studio's row settings.
+- **Search** (E-03): by title or story, title matches first, case and accents ignored, waits for a pause in typing. Client-side until `GET streaming/titles?q=` is live.
+- Tests (27):
   - architecture rules;
   - the `canWatch` rule (free, subscription, lapsed plan, pay-per-view);
+  - Home layout (hero, row order, empty rows) and search ranking;
   - DTO → entity mapping and HTTP error → `Failure` mapping;
   - `ApiError` envelope and offline mapping;
-  - the full flow: sign in (wrong and right password) → home → locked title shows no price → free title shows Play → sign out.
+  - the full flow: sign in (wrong and right password) → Home hero and rows → search → locked title shows no price → free title shows Play → no-match search → sign out.
 
-**Next in A1:** Google, Apple and phone OTP sign-in; the Orbit A splash animation; the hero and rows on Home; Films filters and search.
+**Next in A1:**
+- Google, Apple and phone OTP sign-in. These need the Client's accounts first: a Firebase project, Google OAuth client IDs, an Apple Developer account (Sign in with Apple), and the SMS gateway on the API.
+- The Orbit A splash animation.
+- Films filters (type, genre).
 

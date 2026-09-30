@@ -6,6 +6,7 @@ import '../features/account/presentation/account_screen.dart';
 import '../features/auth/application/session.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/catalogue/presentation/home_screen.dart';
+import '../features/catalogue/presentation/search_screen.dart';
 import '../features/catalogue/presentation/title_screen.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
@@ -44,7 +45,10 @@ GoRouter router(Ref ref) {
             GoRoute(
               path: '/',
               builder: (_, _) => const HomeScreen(),
-              routes: [GoRoute(path: 'title/:id', builder: (_, s) => TitleScreen(id: s.pathParameters['id']!))],
+              routes: [
+                GoRoute(path: 'title/:id', builder: (_, s) => TitleScreen(id: s.pathParameters['id']!)),
+                GoRoute(path: 'search', builder: (_, _) => const SearchScreen()),
+              ],
             ),
           ]),
           StatefulShellBranch(routes: [GoRoute(path: '/account', builder: (_, _) => const AccountScreen())]),

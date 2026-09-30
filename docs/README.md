@@ -8,6 +8,7 @@ The Flutter app for Android and iOS (product E). Members sign in, watch, and buy
 | `02-architecture.md` | The official Flutter architecture (UI by screen, data by type): folders, data flow, layers, Riverpod view models, flavors, member-scoped data, errors, naming, adding a screen |
 | `03-flutter-dos-and-donts.md` | Flutter rules with reasons: code layout and heading comments, architecture, widgets, Riverpod, performance, theming, accessibility, platform, security, networking, testing |
 | `04-backend-readiness.md` | The API switch contract: repositories only, demo parity, the four states; every screen mapped to its repository and endpoint |
+| `06-account.md` | The Account tab: every section (membership, payments, profile, devices, playback, notifications, privacy, help, legal), in-app cancel, security rules, API to add |
 | `05-design-system.md` | Artistry360 tokens, type, components and how the web's effects (glass, ember, Ken Burns, focus pull, grain, Orbit A) are built in Flutter |
 
 Shared with the websites, in the website repo (`the_artistry360_2024/docs/`):

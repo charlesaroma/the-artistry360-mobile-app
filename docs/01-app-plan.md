@@ -11,7 +11,7 @@ Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client
 | E-03 | Home, catalogue, search, title, HLS player, continue watching, My List, profile | Sections 1, 7 |
 | E-04 | Live classes and push reminders | Section 8 |
 | E-05 | Free ad-supported titles through AdMob | Sections 3, 7 |
-| E-06 | Voting and academy stay on the website; the app links out | Section 1 (Account) |
+| E-06 | Voting and academy stay on the website. **The app doesn't link to them** (decided 30 Sep 2026) | `06-account.md` |
 | E-07 | Purchases follow the store rules: in-app purchases through Apple and Google billing (changed from reader-style, 30 Sep 2026) | Section 2 |
 | E-08 | Published under the Client's store accounts | Section 10 |
 | E-09 | Graceful offline state and retry; no downloads | Sections 1, 5 |
@@ -27,9 +27,9 @@ Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client
 | Player | See section 7 |
 | My List | Saved titles and Continue Watching |
 | Live classes | Timetable, reminders, join the live stream, class chat |
-| Account | Membership (plan, renewal, films bought; subscribe, change or cancel through the store), Security (name, phone, email, password, sign out of all devices), Playback (auto next, skip intro, subtitles, data saver), Viewing activity, Privacy & data with **delete account in the app** (App Store rule 5.1.1(v)). The same set as the web's `/account` |
-| Links out (E-06) | Voting and academy information stay on theartistry360.com; Account links to them in the in-app browser |
-| Legal | Terms, Privacy, Refunds, Community, Cookies & Ads, Copyright: the web pages in an in-app browser |
+| Account | Everything in the app, no website links: membership and payments, profile and sign-in, devices, playback, notifications, viewing activity, privacy and data (delete account), help, legal, about, sign out. See **`06-account.md`** |
+| Links out (E-06) | None. Voting and the academy stay on the main website and aren't linked from the app |
+| Legal | Terms, Privacy, Refunds, Community, Cookies & Ads, Copyright, **shown inside the app** from the same text as the website |
 | Offline (E-09) | A clear "You're offline" state with Try again on every screen that loads data; the catalogue shows its last cached copy |
 
 Not in v1: downloads (PRD: none), Chromecast and AirPlay casting, profiles, comments (read-only later).
@@ -50,7 +50,7 @@ Not in v1: downloads (PRD: none), Chromecast and AirPlay casting, profiles, comm
 | Pay-per-view | Each store needs a product for anything sold. For a growing catalogue, use a small set of price-point "film" products that the server maps to the chosen film. **Check against Apple's and Google's policy before building.** |
 | Prices | Set in the Studio. The server pushes them to App Store Connect and the Play Console through their APIs, at each store's nearest price point to the web price. Apple may charge Ugandan buyers in USD. The store fee (15% on the small-business programmes and on subscriptions after a year, otherwise up to 30%) comes out of the Client's share. |
 | Server | New API: `POST payments/apple/verify`, `POST payments/google/verify` (confirm the receipt, then grant the plan or film), and store notification webhooks (App Store Server Notifications v2, Google Real-Time Developer Notifications) for renewals, refunds and cancellations. Entitlements stay in one place, so `GET auth/me` is the truth for app and web alike. |
-| Legal | Refunds policy: app purchases are refunded by Apple or Google. Terms: store billing terms. Privacy: the stores as payment processors (they share no card details with us). Update the website's legal pages to match. |
+| Legal | Terms, Privacy, Refunds, Community, Cookies & Ads, Copyright, **shown inside the app** from the same text as the website |
 
 **Open items for the Client:**
 - **Accounts:** an Apple Developer and Google Play developer account in the Client's name, paid-apps agreements, tax and banking forms, and API keys for the price sync.

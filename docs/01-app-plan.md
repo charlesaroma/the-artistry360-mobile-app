@@ -50,7 +50,7 @@ Not in v1: downloads (PRD: none), Chromecast and AirPlay casting, profiles, comm
 | Pay-per-view | Each store needs a product for anything sold. For a growing catalogue, use a small set of price-point "film" products that the server maps to the chosen film. **Check against Apple's and Google's policy before building.** |
 | Prices | Set in the Studio. The server pushes them to App Store Connect and the Play Console through their APIs, at each store's nearest price point to the web price. Apple may charge Ugandan buyers in USD. The store fee (15% on the small-business programmes and on subscriptions after a year, otherwise up to 30%) comes out of the Client's share. |
 | Server | New API: `POST payments/apple/verify`, `POST payments/google/verify` (confirm the receipt, then grant the plan or film), and store notification webhooks (App Store Server Notifications v2, Google Real-Time Developer Notifications) for renewals, refunds and cancellations. Entitlements stay in one place, so `GET auth/me` is the truth for app and web alike. |
-| Legal | Terms, Privacy, Refunds, Community, Cookies & Ads, Copyright, **shown inside the app** from the same text as the website |
+| Legal | Refunds policy: app purchases are refunded by Apple or Google. Terms: store billing terms. Privacy: the stores as payment processors (they share no card details with us). Update the website's legal pages to match. |
 
 **Open items for the Client:**
 - **Accounts:** an Apple Developer and Google Play developer account in the Client's name, paid-apps agreements, tax and banking forms, and API keys for the price sync.

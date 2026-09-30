@@ -1,8 +1,8 @@
 # 05 — Design System
 
-**Rule:** the app looks and feels like stream.theartistry360.com: Artistry orange on warm black, Quicksand, cinematic depth. Every colour, size and duration comes from `lib/core/design/`; features never type raw values. General Flutter design guidance lives in the `flutter-mobile-design` skill; this doc is the Artistry360 specifics.
+**Rule:** the app looks and feels like stream.theartistry360.com: Artistry orange on warm black, Quicksand, cinematic depth. Every colour, size and duration comes from `lib/ui/core/themes/`; screens never type raw values. General Flutter design guidance lives in the `flutter-mobile-design` skill; this doc is the Artistry360 specifics.
 
-## Tokens (`core/design/tokens.dart`, one-for-one with the web's `src/index.css`)
+## Tokens (`ui/core/themes/tokens.dart`, one-for-one with the web's `src/index.css`)
 
 | Group | Values |
 |---|---|
@@ -17,7 +17,7 @@
 | Durations | fast 150 ms · base 250 ms · slow 400 ms · cinematic 700 ms · hero 1400 ms |
 | Curves | `cinema` cubic(.7, 0, .2, 1) for page moves · `outSoft` cubic(.22, 1, .36, 1) for entrances |
 
-## Type (`core/design/typography.dart`)
+## Type (`ui/core/themes/typography.dart`)
 
 Quicksand, bundled in `assets/fonts/` (SIL Open Font Licence), weights 400–700.
 
@@ -33,7 +33,7 @@ Quicksand, bundled in `assets/fonts/` (SIL Open Font Licence), weights 400–700
 | caption | 12 / 600 | Meta lines, badges |
 | eyebrow | 12 / 700, uppercase, tracking 2.2, brand | "FEATURED", section labels |
 
-## Components (`core/design/components/`)
+## Components (`ui/core/ui/`)
 
 | Component | What |
 |---|---|

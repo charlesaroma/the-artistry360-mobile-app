@@ -66,7 +66,7 @@ Apple and Google require their own billing (15–30% commission) for anything so
 
 ## 4. Architecture
 
-Clean architecture, feature-first: `domain` (pure Dart entities, ports, rules), `data` (DTOs, sources, repository implementations), `application` (Riverpod state), `presentation` (screens). Dependencies point inward, ports are bound in `app/di.dart`, and a test enforces the rules. Everything is in **`02-architecture.md`**.
+The official Flutter architecture (the guide and its Compass app): `ui/` by screen (views and Riverpod view models), `data/` by type (API models, services, repositories with `_remote` and `_local` versions), `domain/` (pure Dart models and use cases), `config/` wiring per flavor. Data flows one way, and a test enforces the rules. Everything is in **`02-architecture.md`**.
 
 ## 5. State management (Riverpod 3)
 
@@ -90,7 +90,7 @@ The web's TanStack Query ideas, in Riverpod:
 | Optimistic update (watchlist toggle) | The `AsyncNotifier` sets the new state first and restores the old one on error |
 | `MemberContext` and the `["member", id]` realm | `sessionProvider` (`AsyncNotifier<Member?>`). Every member provider watches it, so signing out or switching account resets all member data at once |
 | Persist only `["site", …]` | Catalogue JSON cached on disk for an instant cold start. Member data is never persisted; only the refresh token, in secure storage |
-| Socket events → `invalidateQueries` (web plan section 7) | `core/realtime` maps each server event to `ref.invalidate(...)` |
+| Socket events → `invalidateQueries` (web plan section 7) | `data/services/realtime` maps each server event to `ref.invalidate(...)` |
 
 Example:
 
@@ -181,33 +181,39 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 
 ## 12. Progress
 
-**Phase A1, started 30 Sep 2026.** Built and tested (`flutter analyze` clean, `flutter test` passing):
+**Phase A1, started 30 Sep 2026.** Built and tested (`flutter analyze` clean, 73 tests passing).
 
+**Foundation**
 - Project: `com.theartistry360.artistry360_stream`, Android 8.0+ (minSdk 26), iOS 15+, the INTERNET permission for release builds.
-- **Clean architecture** (`02-architecture.md`): every feature split into domain, data, application and presentation; `app/di.dart` binds the ports; `core/errors/failure.dart` for domain failures; `test/architecture_test.dart` fails the build on a wrong import (checked by planting one).
-- `core/`:
-  - `env` (`--dart-define`, demo data by default);
-  - `api` (dio client, envelope unwrapping, `ApiError`, the refresh-once `AuthInterceptor`);
-  - `auth/token_store` (refresh token in secure storage, access token in memory);
-  - `cache/cache_for`;
-  - `links` (E-06);
-  - `widgets` (offline/error view with Try again, age badge).
-- `app/`: brand theme (the web's tokens), `go_router` with a signed-out redirect and splash, bottom tabs (Home, Account).
-- `features/auth`: `Member` model, `AuthRepository` (HTTP + demo), `sessionProvider`, sign-in screen.
-- `features/catalogue`: `Film` model, `CatalogueRepository` (HTTP + demo), `titlesProvider`, `titleProvider(id)`, home grid, title page with the reader-app locked message.
-- `features/account`: signed-in member, links out to voting, academy and legal pages, sign out.
-- **Home** like the stream site: a featured hero (the newest title with wide artwork), then rows (New releases, Free to watch, Films, Series, Class replays), pull to refresh. The rows come from domain rules (`catalogue/domain/browse.dart`) until the API serves the Studio's row settings.
-- **Search** (E-03): by title or story, title matches first, case and accents ignored, waits for a pause in typing. Client-side until `GET streaming/titles?q=` is live.
-- Tests (27):
-  - architecture rules;
-  - the `canWatch` rule (free, subscription, lapsed plan, pay-per-view);
-  - Home layout (hero, row order, empty rows) and search ranking;
-  - DTO → entity mapping and HTTP error → `Failure` mapping;
-  - `ApiError` envelope and offline mapping;
-  - the full flow: sign in (wrong and right password) → Home hero and rows → search → locked title shows no price → free title shows Play → no-match search → sign out.
+- **Architecture** (`02-architecture.md`): the official Flutter layout (UI by screen, data by type), adopted 30 Sep 2026.
+  - Three entry points: development (demo data), staging and production. Production is the default, so a store build can't run on demo sign-in.
+  - `test/architecture_test.dart` fails on a wrong import (checked by planting one).
+- **Services:**
+  - the dio `ApiClient` with envelope unwrapping, `ApiError` and a refresh-once `AuthInterceptor`;
+  - the token store: refresh token in secure storage, access token in memory;
+  - demo assets.
 
-**Next in A1:**
-- Google, Apple and phone OTP sign-in. These need the Client's accounts first: a Firebase project, Google OAuth client IDs, an Apple Developer account (Sign in with Apple), and the SMS gateway on the API.
-- The Orbit A splash animation.
-- Films filters (type, genre).
+**Design system** (`05-design-system.md`)
+- Quicksand bundled; the web's tokens and theme.
+- Components: glass, ember press, Ken Burns, film grain, buttons, chips, age badge, meta line, rows, sheets, skeletons, states.
+- The Orbit A splash animation, checked on the iOS Simulator.
+- Black native launch screens.
 
+**Backend-ready data** (`04-backend-readiness.md`): seven repositories, each with `_remote` (API) and `_local` (demo) versions:
+- **titles** (with seasons, episodes, cast, crew, trailer, captions, ratings) and taxonomy;
+- **site** (hero, rows, community card, with WhatsApp links only);
+- **auth**: email, sign up, Google, Apple, phone code and forgot password. Google and Apple on the API wait for the Client's accounts;
+- **library**: My List, progress, ratings and viewing activity, separate per member;
+- **comments**;
+- **playback**: short-lived grants, and `Locked` for titles outside the plan;
+- **account**: name, email, password, sign out everywhere, delete; playback settings on the device.
+
+**Domain rules** (tested), ported from the web:
+- `canWatch`, and Home rows from the Studio settings (`resolveRow`);
+- episodes: released, listed seasons, next, and resume;
+- liked %, age-rating meanings and the advisory line;
+- input checks for email, password, Ugandan phone numbers, the code and the DELETE confirmation.
+
+**Screens so far:** splash, sign in, Home (hero and rows), search, the title page with the reader-app locked message, and account. They're being rebuilt on the design system next.
+
+**Next:** Home, Films and Search (step 4); the title page, episodes and comments (step 5); the player (step 6); My List, Account and the auth screens (step 7); then visual QA on devices (step 8).

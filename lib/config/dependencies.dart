@@ -1,0 +1,97 @@
+// ─── Dependencies ─────────────────────────────────────────────────
+// The composition root: the one place that decides which implementation
+// serves each repository, from the flavor (config/environment.dart).
+// Development gets the `_local` repositories (demo data); staging and
+// production get the `_remote` ones (the API). View models read these
+// providers; tests override them with fakes from testing/.
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'package:artistry360_stream/config/environment.dart';
+import 'package:artistry360_stream/data/repositories/account/account_repository.dart';
+import 'package:artistry360_stream/data/repositories/account/account_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/account/account_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/auth/auth_repository.dart';
+import 'package:artistry360_stream/data/repositories/auth/auth_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/auth/auth_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/comments/comment_repository.dart';
+import 'package:artistry360_stream/data/repositories/comments/comment_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/comments/comment_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/library/library_repository.dart';
+import 'package:artistry360_stream/data/repositories/library/library_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/library/library_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/playback/playback_repository.dart';
+import 'package:artistry360_stream/data/repositories/playback/playback_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/playback/playback_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/site/site_repository.dart';
+import 'package:artistry360_stream/data/repositories/site/site_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/site/site_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/titles/title_repository.dart';
+import 'package:artistry360_stream/data/repositories/titles/title_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/titles/title_repository_remote.dart';
+import 'package:artistry360_stream/data/services/api/api_client.dart';
+import 'package:artistry360_stream/data/services/token_store.dart';
+import 'package:artistry360_stream/domain/models/member.dart';
+
+part 'dependencies.g.dart';
+
+// ── Services ──
+
+@Riverpod(keepAlive: true)
+TokenStore tokenStore(Ref ref) => TokenStore();
+
+/// Set by the session view model: what to do when a token refresh fails
+/// (sign out). Lets the HTTP layer end the session without knowing the UI.
+@Riverpod(keepAlive: true)
+class SessionExpiry extends _$SessionExpiry {
+  @override
+  Future<void> Function() build() => () async {};
+  void set(Future<void> Function() onExpired) => state = onExpired;
+}
+
+@Riverpod(keepAlive: true)
+ApiClient apiClient(Ref ref) => ApiClient.create(
+      apiRoot: ref.watch(flavorProvider).apiRoot,
+      tokens: ref.watch(tokenStoreProvider),
+      onSessionExpired: () => ref.read(sessionExpiryProvider)(),
+    );
+
+bool _demo(Ref ref) => ref.watch(flavorProvider).useDemoData;
+
+// ── Repositories ──
+
+/// The demo auth repository, kept so the other demo repositories can ask
+/// who is signed in (the real API reads that from the token).
+@Riverpod(keepAlive: true)
+AuthRepositoryLocal _authLocal(Ref ref) => AuthRepositoryLocal();
+
+Member? Function() _member(Ref ref) {
+  final auth = ref.watch(_authLocalProvider);
+  return () => auth.current;
+}
+
+@Riverpod(keepAlive: true)
+AuthRepository authRepository(Ref ref) =>
+    _demo(ref) ? ref.watch(_authLocalProvider) : AuthRepositoryRemote(ref.watch(apiClientProvider), ref.watch(tokenStoreProvider));
+
+@Riverpod(keepAlive: true)
+TitleRepository titleRepository(Ref ref) => _demo(ref) ? TitleRepositoryLocal() : TitleRepositoryRemote(ref.watch(apiClientProvider));
+
+@Riverpod(keepAlive: true)
+SiteRepository siteRepository(Ref ref) => _demo(ref) ? SiteRepositoryLocal() : SiteRepositoryRemote(ref.watch(apiClientProvider));
+
+@Riverpod(keepAlive: true)
+LibraryRepository libraryRepository(Ref ref) =>
+    _demo(ref) ? LibraryRepositoryLocal(_member(ref)) : LibraryRepositoryRemote(ref.watch(apiClientProvider));
+
+@Riverpod(keepAlive: true)
+CommentRepository commentRepository(Ref ref) =>
+    _demo(ref) ? CommentRepositoryLocal(_member(ref)) : CommentRepositoryRemote(ref.watch(apiClientProvider));
+
+@Riverpod(keepAlive: true)
+PlaybackRepository playbackRepository(Ref ref) =>
+    _demo(ref) ? PlaybackRepositoryLocal(_member(ref)) : PlaybackRepositoryRemote(ref.watch(apiClientProvider));
+
+@Riverpod(keepAlive: true)
+AccountRepository accountRepository(Ref ref) => _demo(ref)
+    ? AccountRepositoryLocal(_member(ref))
+    : AccountRepositoryRemote(ref.watch(apiClientProvider));

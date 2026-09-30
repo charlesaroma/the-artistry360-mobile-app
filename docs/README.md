@@ -5,9 +5,9 @@ The Flutter app for Android and iOS (product E). It's a streaming-only reader ap
 | Doc | What |
 |---|---|
 | `01-app-plan.md` | The plan: SRS mapping (E-01 to E-09), reader-app rules, stack, Riverpod state, sign-in, player, live classes, deep links, release, phases, progress |
-| `02-architecture.md` | Clean architecture: the four layers, the dependency rule, ports and the composition root (`app/di.dart`), errors as `Failure`s, DTOs vs entities, testing per layer, adding a feature |
+| `02-architecture.md` | The official Flutter architecture (UI by screen, data by type): folders, data flow, layers, Riverpod view models, flavors, member-scoped data, errors, naming, adding a screen |
 | `03-flutter-dos-and-donts.md` | Flutter rules with reasons: code layout and heading comments, architecture, widgets, Riverpod, performance, theming, accessibility, platform, security, networking, testing |
-| `04-backend-readiness.md` | The API switch contract: ports only, mock parity, the four states; every screen mapped to its port and endpoint |
+| `04-backend-readiness.md` | The API switch contract: repositories only, demo parity, the four states; every screen mapped to its repository and endpoint |
 | `05-design-system.md` | Artistry360 tokens, type, components and how the web's effects (glass, ember, Ken Burns, focus pull, grain, Orbit A) are built in Flutter |
 
 Shared with the websites, in the website repo (`the_artistry360_2024/docs/`):
@@ -22,12 +22,12 @@ Shared with the websites, in the website repo (`the_artistry360_2024/docs/`):
 
 ## Rules
 
-General Flutter design guidance: the `flutter-mobile-design` skill (`~/.claude/skills/flutter-mobile-design`).
+General Flutter design guidance: the `flutter-mobile-design` skill (`~/.claude/skills/flutter-mobile-design`). Official Flutter agent tools: `claude plugin marketplace add flutter/agent-plugins` then `claude plugin install dart-flutter@dart-flutter` (Dart MCP server + official skills).
 
 
 1. **Reader app.** No prices, Buy or Subscribe, and no links to checkout. A locked title says "This title isn't included in your plan."
-2. **Clean architecture** (`02-architecture.md`): `presentation → application → domain ← data`. The domain is pure Dart; screens never touch `data/` or `core/api`; every port is bound in `app/di.dart`. `test/architecture_test.dart` enforces it.
-3. **One session.** Every provider of a member's own data watches `sessionProvider`, so signing out resets it all.
+2. **Official Flutter architecture** (`02-architecture.md`): views → view models → repositories → services. The domain is pure Dart. Widgets never call repositories. Only `config/dependencies.dart` picks `_remote` or `_local`. `test/architecture_test.dart` enforces it.
+3. **One session.** Every view model of a member's own data watches `sessionProvider`, so signing out resets it all.
 4. **Secrets.** The refresh token lives only in secure storage; the access token only in memory.
 5. **The server decides access.** The app's lock message is a hint; playback asks the API.
 
@@ -36,11 +36,14 @@ General Flutter design guidance: the `flutter-mobile-design` skill (`~/.claude/s
 ```bash
 flutter pub get
 dart run build_runner build          # after changing a provider or a model (writes *.g.dart)
-flutter run                          # demo data (no API needed)
-flutter run --dart-define=USE_MOCKS=false --dart-define=API_BASE_URL=https://staging-api.theartistry360.com --dart-define=APP_ENV=staging
+flutter run -t lib/main_development.dart   # demo data (no API needed): everyday work
+flutter run -t lib/main_staging.dart       # the staging API
+flutter run                                # production API (lib/main.dart): what the stores ship
 ```
 
-Demo sign-in: any email, and a password of at least 8 characters.
+Demo sign-in (development only): any email and a password of at least 8 characters, or phone code `123456`. The demo member has an active plan and owns Boda Nights; Red Earth and The Silent Echo stay locked.
+
+In VS Code, pick **Development**, **Staging** or **Production** from Run and Debug (`.vscode/launch.json`).
 
 ## Check before every commit
 

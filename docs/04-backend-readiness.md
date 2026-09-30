@@ -1,11 +1,11 @@
 # 04 — Backend Readiness
 
-**Rule:** switching from demo data to the real API is one flag, `--dart-define=USE_MOCKS=false`, and one file, `app/di.dart`. No screen changes. That holds only if every screen below follows this contract.
+**Rule:** switching from demo data to the real API is choosing the entry point: `main_development.dart` (demo) or `main_staging.dart` / `main.dart` (the API). Only `config/dependencies.dart` knows the difference. No screen changes. That holds only if every screen below follows this contract.
 
 ## The contract
 
-1. **Screens use ports only.** Data comes through Riverpod providers over domain ports (docs/02-architecture.md). A screen never knows whether the data is demo or real.
-2. **Mock parity.** Demo data is the API's exact JSON, in `assets/demo/*.json`, exported from the stream site's seed (`tool/export_demo_json.mjs`). It goes through **the same DTOs** as the API, so a shape mismatch fails a test (`test/data/demo_parity_test.dart`), not a demo in front of the client.
+1. **Screens use view models only.** View models read repository providers from `config/dependencies.dart` (docs/02-architecture.md). A screen never knows whether the data is demo (`_local`) or real (`_remote`).
+2. **Mock parity.** Demo data is the API's exact JSON, in `assets/demo/*.json`, exported from the stream site's seed (`tool/export_demo_json.mjs`). It goes through **the same API models** (`data/model/`) as the API, so a shape mismatch fails a test (`test/data/model/demo_parity_test.dart`), not a demo in front of the client.
 3. **Four states on every data screen:**
 
    | State | Shown as |
@@ -19,37 +19,39 @@
 5. **Sign-in.** Member-only data comes from providers that watch `sessionProvider`. A 401 is refreshed once by the interceptor, then ends the session.
 6. **The server decides.** Access (`canWatch`), prices and entitlements are hints in the app. Playback always asks `POST streaming/playback`.
 
-## Screens → ports → endpoints
+## Screens → repositories → endpoints
 
-Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design (website repo `docs/17-api-server.md`) when the server is built.
+Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design (website repo `docs/17-api-server.md`) when the server is built. Repository methods are exactly as in `lib/data/repositories/`.
 
-| Screen | Port method | Endpoint | Sign-in |
+| Screen | Repository method | Endpoint | Sign-in |
 |---|---|---|---|
 | Splash, session | `AuthRepository.restore` | `POST auth/refresh`, `GET auth/me` | — |
-| Sign in | `signIn` | `POST auth/login` | — |
-| Sign up | `signUp` | `POST auth/register` | — |
-| Google / Apple | `signInWithGoogle(idToken)`, `signInWithApple(idToken)` | `POST auth/google`, `POST auth/apple` (new) | — |
-| Phone | `requestOtp(phone)`, `verifyOtp(phone, code)` | `POST auth/otp/request`, `POST auth/otp/verify` (new) | — |
-| Forgot password | `requestPasswordReset(email)` | `POST auth/password/forgot` | — |
+| Sign in | `signIn` | `POST auth/login` → `{ accessToken, refreshToken, member }` | — |
+| Sign up | `signUp` | `POST auth/register` (same answer) | — |
+| Google / Apple | `signInWithGoogle`, `signInWithApple` (the native sheet, then the ID token to the API) | `POST auth/google`, `POST auth/apple` (new) | — |
+| Phone | `requestOtp(phone)`, `verifyOtp(phone:, code:)` | `POST auth/otp/request`, `POST auth/otp/verify` (new) | — |
+| Forgot password | `requestPasswordReset(email)` (always "sent", never reveals an account) | `POST auth/password/forgot` | — |
 | Home: hero, rows, community | `SiteRepository.config` | `GET stream/site` | — |
-| Home, Films: catalogue | `CatalogueRepository.titles` | `GET streaming/titles?published=true` | — |
-| Films: filters | `types`, `categories` | `GET streaming/types`, `GET streaming/categories` | — |
-| Search | `CatalogueRepository.search(q)` | `GET streaming/titles?q=` | — |
-| Title page | `title(id)` (seasons, episodes, cast, crew, trailer) | `GET streaming/titles/:id` | — |
-| Continue watching, progress bars | `LibraryRepository.progress`, `episodeProgress` | `GET library/progress` (new) | Yes |
-| My List | `watchlist`, `toggleWatchlist(id)` | `GET library/watchlist`, `PUT/DELETE library/watchlist/:titleId` (new) | Yes |
-| Ratings (like, love, not for me) | `ratings`, `rate(id, rating)` | `GET library/ratings`, `PUT/DELETE library/ratings/:titleId` (new) | Yes |
-| Comments | `CommentsRepository.list/post/like/report/delete` | `GET/POST streaming/titles/:id/comments`, `POST …/comments/:cid/like`, `POST …/report`, `DELETE …/:cid` (new) | Read: no; write: yes |
-| Player | `PlaybackRepository.start(titleId, episodeId)` → `PlaybackGrant` | `POST streaming/playback` (new) | Yes |
-| Player progress | `saveProgress(...)` every 5 s | `PUT library/progress` (new) | Yes |
-| Account: member | `AccountRepository.me` | `GET auth/me` | Yes |
-| Security | `updateProfile`, `requestEmailChange`, `changePassword`, `signOutEverywhere` | `PATCH auth/me`, `POST auth/me/email`, `POST auth/me/password`, `POST auth/sessions/revoke-all` | Yes |
-| Viewing activity | `LibraryRepository.progress`, `removeProgress(id)`, `clearProgress` | `GET/DELETE library/progress[/:titleId]` (new) | Yes |
+| Home, Films, Search: catalogue | `TitleRepository.titles` | `GET streaming/titles?published=true` | — |
+| Films: filters, chips | `TitleRepository.taxonomy` | `GET streaming/types`, `GET streaming/categories` | — |
+| Search | client-side over `titles` (`domain/use_cases/search_titles.dart`) | later `GET streaming/titles?q=` | — |
+| Title page | `TitleRepository.title(id)` (seasons, episodes, cast, crew, trailer) | `GET streaming/titles/:id` | — |
+| My List, Continue watching, ratings, progress bars | `LibraryRepository.load` | `GET library` → `{ watchlist, progress: { titles, episodes }, ratings }` (new) | Yes |
+| My List toggle | `addToList(id)`, `removeFromList(id)` | `PUT/DELETE library/watchlist/:titleId` (new) | Yes |
+| Like, love, not for me | `rate(id, rating)` (null clears) | `PUT library/ratings/:titleId` `{ rating }`, `DELETE …` (new) | Yes |
+| Comments | `CommentRepository.list`, `post`, `toggleLike`, `report`, `delete` | `GET/POST streaming/titles/:id/comments`, `POST …/comments/:cid/like`, `POST …/:cid/report`, `DELETE …/:cid` (new) | Read: no; write: yes |
+| Comment likes | `CommentRepository.liked` | `GET library/comment-likes` (new) | Yes |
+| Player | `PlaybackRepository.start(titleId, episodeId:)` → `PlaybackGrant { url, expiresAt, captions, intro, adBreaks }` | `POST streaming/playback` (new) | Yes |
+| Player progress | `LibraryRepository.saveProgress(...)` every 5 s and on exit | `PUT library/progress` `{ titleId, episodeId?, seconds, duration, done }` (new) | Yes |
+| Viewing activity | `removeProgress(id)`, `clearProgress` | `DELETE library/progress[/:titleId]` (new) | Yes |
+| Account: name | `AccountRepository.updateName` | `PATCH auth/me` | Yes |
+| Security | `requestEmailChange`, `changePassword`, `signOutEverywhere` | `POST auth/me/email`, `POST auth/me/password`, `POST auth/sessions/revoke-all` | Yes |
+| Playback settings | `playbackPrefs`, `savePlaybackPrefs` | none: on the device, like the web | — |
 | Privacy & data | `deleteAccount` | `DELETE auth/me` | Yes |
-| Legal, voting, academy | — (web links) | the websites | — |
+| Legal, voting, academy | — (web links, `config/links.dart`) | the websites | — |
 
 ## Before switching a feature to the API
 
-1. The endpoint exists on staging and matches the DTO; if the shape differs, change the DTO (and the demo JSON), never the entity.
-2. `test/data/demo_parity_test.dart` still passes with the updated demo JSON.
-3. Run with `USE_MOCKS=false` against staging: each screen shows data, or its offline/error state with Try again. It never shows a crash or a blank screen.
+1. The endpoint exists on staging and matches the API model; if the shape differs, change the API model (and the demo JSON), never the domain model.
+2. `test/data/model/demo_parity_test.dart` still passes with the updated demo JSON.
+3. Run `flutter run -t lib/main_staging.dart`: each screen shows data, or its offline/error state with Try again. It never shows a crash or a blank screen.

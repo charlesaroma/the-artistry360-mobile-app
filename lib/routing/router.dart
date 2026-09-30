@@ -1,0 +1,65 @@
+// ─── Router ───────────────────────────────────────────────────────
+import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'package:artistry360_stream/routing/routes.dart';
+import 'package:artistry360_stream/ui/account/widgets/account_screen.dart';
+import 'package:artistry360_stream/ui/auth/widgets/sign_in_screen.dart';
+import 'package:artistry360_stream/ui/core/ui/app_shell.dart';
+import 'package:artistry360_stream/ui/core/view_models/session_viewmodel.dart';
+import 'package:artistry360_stream/ui/home/widgets/home_screen.dart';
+import 'package:artistry360_stream/ui/search/widgets/search_screen.dart';
+import 'package:artistry360_stream/ui/splash/view_models/splash_viewmodel.dart';
+import 'package:artistry360_stream/ui/splash/widgets/splash_screen.dart';
+import 'package:artistry360_stream/ui/title_details/widgets/title_details_screen.dart';
+
+part 'router.g.dart';
+
+/// Routes match the stream site's URLs (/title/:id), so shared links can open
+/// the app later (docs/README.md, deep links). Signed-out members only see
+/// sign-in; the splash shows while the saved session is checked.
+@Riverpod(keepAlive: true)
+GoRouter router(Ref ref) {
+  // Re-run the redirect whenever who is signed in changes.
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.listen(splashDoneProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    initialLocation: Routes.home,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final session = ref.read(sessionProvider);
+      final at = state.matchedLocation;
+      // The splash stays until the logo has played and the session is known.
+      final waiting = !ref.read(splashDoneProvider) || (session.isLoading && !session.hasValue);
+      if (waiting) return at == Routes.splash ? null : Routes.splash;
+      final signedIn = session.value != null;
+      if (!signedIn) return at == Routes.signIn ? null : Routes.signIn;
+      if (at == Routes.signIn || at == Routes.splash) return Routes.home;
+      return null;
+    },
+    routes: [
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: Routes.signIn, builder: (_, _) => const SignInScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.home,
+              builder: (_, _) => const HomeScreen(),
+              routes: [
+                GoRoute(path: 'title/:id', builder: (_, s) => TitleDetailsScreen(id: s.pathParameters['id']!)),
+                GoRoute(path: 'search', builder: (_, _) => const SearchScreen()),
+              ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [GoRoute(path: Routes.account, builder: (_, _) => const AccountScreen())]),
+        ],
+      ),
+    ],
+  );
+}

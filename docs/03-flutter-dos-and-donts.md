@@ -20,10 +20,10 @@
 | Do | Don't |
 |---|---|
 | Keep business rules in `domain/` as pure functions (`canWatch`, `resolveRow`) | Put `if (member.subscription…)` inside `build()` |
-| Screens read providers; providers call ports; only `data/` calls the API | Call dio, `ApiClient` or a repository implementation from a widget |
-| Bind every port in `app/di.dart` | Pick demo or HTTP with `if (Env.useMocks)` anywhere else |
+| Widgets read view models; view models call repositories; only `data/` calls the API | Call dio, `ApiClient` or a repository from a widget |
+| Pick `_remote` or `_local` only in `config/dependencies.dart` | Import a `_remote` or `_local` repository anywhere else |
 | Throw domain `Failure`s from repositories | Let `DioException` or `ApiError` reach a screen |
-| Map JSON in DTOs (`FilmDto.toEntity()`) | Put `fromJson` on an entity, or show a DTO in a widget |
+| Map JSON in API models (`TitleApiModel.toEntity()`) | Put `fromJson` on a domain model, or show an API model in a widget |
 
 ## Widgets
 
@@ -60,8 +60,8 @@
 
 ## Theming and design (docs/05-design-system.md)
 
-- Colours, text styles, spacing, radii and durations come from `core/design/tokens.dart` and the theme. Never type a hex value, a font size or a magic padding in a feature.
-- Reuse components (`AppButton`, `GlassPanel`, `PosterCard`) before writing a new one. A new one goes in `core/design/components/`.
+- Colours, text styles, spacing, radii and durations come from `ui/core/themes/` (tokens, typography, theme). Never type a hex value, a font size or a magic padding in a feature.
+- Reuse components (`AppButton`, `GlassPanel`, `PosterCard`) before writing a new one. A new one goes in `ui/core/ui/`.
 - One primary action per screen.
 
 ## Accessibility
@@ -92,11 +92,11 @@
 - Every request has a timeout (the `ApiClient` sets them).
 - Cancel what a closed screen started (auto-dispose providers do this).
 - Every data screen has four states: **skeleton, empty, offline/error with Try again, data** (docs/04-backend-readiness.md).
-- Demo data is the API's exact JSON, parsed by the same DTOs.
+- Demo data is the API's exact JSON, parsed by the same API models.
 
 ## Testing and git
 
 - Before every commit: `flutter analyze && flutter test`. Both green, no exceptions.
-- Test the domain rules with plain tests, repositories with fake sources, screens with overridden ports (docs/02-architecture.md).
+- Test the domain rules with plain tests, remote repositories with `FakeApiClient`, local ones against the demo files, and screens with overridden repository providers. Shared fakes live in `testing/` (docs/02-architecture.md).
 - Commit the generated `*.g.dart` files, so a fresh clone builds without running the generator.
 - Small commits with a message that says why.

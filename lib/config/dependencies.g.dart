@@ -1,0 +1,523 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'dependencies.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(tokenStore)
+final tokenStoreProvider = TokenStoreProvider._();
+
+final class TokenStoreProvider
+    extends $FunctionalProvider<TokenStore, TokenStore, TokenStore>
+    with $Provider<TokenStore> {
+  TokenStoreProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'tokenStoreProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$tokenStoreHash();
+
+  @$internal
+  @override
+  $ProviderElement<TokenStore> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TokenStore create(Ref ref) {
+    return tokenStore(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TokenStore value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TokenStore>(value),
+    );
+  }
+}
+
+String _$tokenStoreHash() => r'1a3723cb9c87a80308bd518f02c3e17b42cdd4e8';
+
+/// Set by the session view model: what to do when a token refresh fails
+/// (sign out). Lets the HTTP layer end the session without knowing the UI.
+
+@ProviderFor(SessionExpiry)
+final sessionExpiryProvider = SessionExpiryProvider._();
+
+/// Set by the session view model: what to do when a token refresh fails
+/// (sign out). Lets the HTTP layer end the session without knowing the UI.
+final class SessionExpiryProvider
+    extends $NotifierProvider<SessionExpiry, Future<void> Function()> {
+  /// Set by the session view model: what to do when a token refresh fails
+  /// (sign out). Lets the HTTP layer end the session without knowing the UI.
+  SessionExpiryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sessionExpiryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sessionExpiryHash();
+
+  @$internal
+  @override
+  SessionExpiry create() => SessionExpiry();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Future<void> Function() value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Future<void> Function()>(value),
+    );
+  }
+}
+
+String _$sessionExpiryHash() => r'b7af103b437438d4f4a9524480e50290a4ffce68';
+
+/// Set by the session view model: what to do when a token refresh fails
+/// (sign out). Lets the HTTP layer end the session without knowing the UI.
+
+abstract class _$SessionExpiry extends $Notifier<Future<void> Function()> {
+  Future<void> Function() build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref as $Ref<Future<void> Function(), Future<void> Function()>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<Future<void> Function(), Future<void> Function()>,
+              Future<void> Function(),
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(apiClient)
+final apiClientProvider = ApiClientProvider._();
+
+final class ApiClientProvider
+    extends $FunctionalProvider<ApiClient, ApiClient, ApiClient>
+    with $Provider<ApiClient> {
+  ApiClientProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'apiClientProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$apiClientHash();
+
+  @$internal
+  @override
+  $ProviderElement<ApiClient> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ApiClient create(Ref ref) {
+    return apiClient(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ApiClient value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ApiClient>(value),
+    );
+  }
+}
+
+String _$apiClientHash() => r'86b37f44f4a46e2f2c431b8de26e7f3799a3e5cd';
+
+/// The demo auth repository, kept so the other demo repositories can ask
+/// who is signed in (the real API reads that from the token).
+
+@ProviderFor(_authLocal)
+final _authLocalProvider = _AuthLocalProvider._();
+
+/// The demo auth repository, kept so the other demo repositories can ask
+/// who is signed in (the real API reads that from the token).
+
+final class _AuthLocalProvider
+    extends
+        $FunctionalProvider<
+          AuthRepositoryLocal,
+          AuthRepositoryLocal,
+          AuthRepositoryLocal
+        >
+    with $Provider<AuthRepositoryLocal> {
+  /// The demo auth repository, kept so the other demo repositories can ask
+  /// who is signed in (the real API reads that from the token).
+  _AuthLocalProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'_authLocalProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$_authLocalHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthRepositoryLocal> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AuthRepositoryLocal create(Ref ref) {
+    return _authLocal(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthRepositoryLocal value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthRepositoryLocal>(value),
+    );
+  }
+}
+
+String _$_authLocalHash() => r'7892b4f840c7140056787c333cf38ce2036abe09';
+
+@ProviderFor(authRepository)
+final authRepositoryProvider = AuthRepositoryProvider._();
+
+final class AuthRepositoryProvider
+    extends $FunctionalProvider<AuthRepository, AuthRepository, AuthRepository>
+    with $Provider<AuthRepository> {
+  AuthRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'authRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$authRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AuthRepository create(Ref ref) {
+    return authRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthRepository>(value),
+    );
+  }
+}
+
+String _$authRepositoryHash() => r'f4ec9266af09b1c5bfc01b3852b7b385f5613efd';
+
+@ProviderFor(titleRepository)
+final titleRepositoryProvider = TitleRepositoryProvider._();
+
+final class TitleRepositoryProvider
+    extends
+        $FunctionalProvider<TitleRepository, TitleRepository, TitleRepository>
+    with $Provider<TitleRepository> {
+  TitleRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'titleRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$titleRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<TitleRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TitleRepository create(Ref ref) {
+    return titleRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TitleRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TitleRepository>(value),
+    );
+  }
+}
+
+String _$titleRepositoryHash() => r'47a0fca5fbe5eaf2c20eacd4247c34b1ea2600fb';
+
+@ProviderFor(siteRepository)
+final siteRepositoryProvider = SiteRepositoryProvider._();
+
+final class SiteRepositoryProvider
+    extends $FunctionalProvider<SiteRepository, SiteRepository, SiteRepository>
+    with $Provider<SiteRepository> {
+  SiteRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'siteRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$siteRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SiteRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SiteRepository create(Ref ref) {
+    return siteRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SiteRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SiteRepository>(value),
+    );
+  }
+}
+
+String _$siteRepositoryHash() => r'548f31effc5f8418c13d1d44c18ca1b88e397ce3';
+
+@ProviderFor(libraryRepository)
+final libraryRepositoryProvider = LibraryRepositoryProvider._();
+
+final class LibraryRepositoryProvider
+    extends
+        $FunctionalProvider<
+          LibraryRepository,
+          LibraryRepository,
+          LibraryRepository
+        >
+    with $Provider<LibraryRepository> {
+  LibraryRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'libraryRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$libraryRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LibraryRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LibraryRepository create(Ref ref) {
+    return libraryRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LibraryRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LibraryRepository>(value),
+    );
+  }
+}
+
+String _$libraryRepositoryHash() => r'fcf0aa576f07cd8c610ca5db77cf5550f3cf348f';
+
+@ProviderFor(commentRepository)
+final commentRepositoryProvider = CommentRepositoryProvider._();
+
+final class CommentRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CommentRepository,
+          CommentRepository,
+          CommentRepository
+        >
+    with $Provider<CommentRepository> {
+  CommentRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'commentRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$commentRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CommentRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CommentRepository create(Ref ref) {
+    return commentRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CommentRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CommentRepository>(value),
+    );
+  }
+}
+
+String _$commentRepositoryHash() => r'074626f411343fc3de181f79fef3558062d70eb8';
+
+@ProviderFor(playbackRepository)
+final playbackRepositoryProvider = PlaybackRepositoryProvider._();
+
+final class PlaybackRepositoryProvider
+    extends
+        $FunctionalProvider<
+          PlaybackRepository,
+          PlaybackRepository,
+          PlaybackRepository
+        >
+    with $Provider<PlaybackRepository> {
+  PlaybackRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'playbackRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$playbackRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<PlaybackRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PlaybackRepository create(Ref ref) {
+    return playbackRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PlaybackRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PlaybackRepository>(value),
+    );
+  }
+}
+
+String _$playbackRepositoryHash() =>
+    r'68799ad3cf6eb11627cf66ed05bcc20582a9228f';
+
+@ProviderFor(accountRepository)
+final accountRepositoryProvider = AccountRepositoryProvider._();
+
+final class AccountRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AccountRepository,
+          AccountRepository,
+          AccountRepository
+        >
+    with $Provider<AccountRepository> {
+  AccountRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'accountRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$accountRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AccountRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AccountRepository create(Ref ref) {
+    return accountRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AccountRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AccountRepository>(value),
+    );
+  }
+}
+
+String _$accountRepositoryHash() => r'f020026950db34c53627c4a90ad55c391d154a07';

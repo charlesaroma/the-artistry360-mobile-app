@@ -22,7 +22,8 @@ Future<T?> showAppSheet<T>(BuildContext context, {required String title, require
         child: GlassPanel(
           radius: AppRadii.stage,
           rim: false,
-          child: ColoredBox(
+          // A Material surface, so the sheet's rows (lists, checkboxes) show their ripple.
+          child: Material(
             color: AppColors.surfaceElevated.withValues(alpha: 0.75),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               const SizedBox(height: AppSpace.sm),

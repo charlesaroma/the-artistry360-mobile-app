@@ -94,6 +94,8 @@ class _HomeHeroState extends ConsumerState<HomeHero> with SingleTickerProviderSt
               duration: still ? AppDurations.slow : AppDurations.hero,
               switchInCurve: AppCurves.cinema,
               switchOutCurve: AppCurves.cinema,
+              // Fill the hero: the default layout sizes the picture to itself.
+              layoutBuilder: (current, previous) => Stack(fit: StackFit.expand, children: [...previous, ?current]),
               transitionBuilder: (child, t) => FadeTransition(
                 opacity: t,
                 child: still

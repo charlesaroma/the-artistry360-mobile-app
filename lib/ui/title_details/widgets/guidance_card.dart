@@ -29,7 +29,7 @@ class GuidanceCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.shield_outlined, size: 18, color: AppColors.textSecondary),
             const SizedBox(width: AppSpace.sm),
-            Semantics(header: true, child: Text('PARENTAL GUIDANCE', style: AppText.caption.copyWith(color: AppColors.textSecondary, letterSpacing: 1.8, fontWeight: FontWeight.w700))),
+            Flexible(child: Semantics(header: true, child: Text('PARENTAL GUIDANCE', style: AppText.caption.copyWith(color: AppColors.textSecondary, letterSpacing: 1.8, fontWeight: FontWeight.w700)))),
           ]),
           const SizedBox(height: AppSpace.md),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

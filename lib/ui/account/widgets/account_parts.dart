@@ -96,7 +96,13 @@ class AccountTile extends StatelessWidget {
       leading: Icon(icon, color: danger ? AppColors.danger : AppColors.textSecondary),
       title: Text(title, style: AppText.bodyStrong.copyWith(fontSize: 15, color: color)),
       subtitle: subtitle == null ? null : Text(subtitle!, style: AppText.small.copyWith(fontSize: 13)),
-      trailing: trailing ?? (onTap == null ? null : const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted)),
+      // A right-hand control never takes over the row at large text sizes.
+      trailing: trailing == null
+          ? (onTap == null ? null : const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted))
+          : ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.4),
+              child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: trailing),
+            ),
     );
   }
 }

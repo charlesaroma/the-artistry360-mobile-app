@@ -28,7 +28,8 @@ class AppChip extends StatelessWidget {
         border: Border.all(color: selected ? AppColors.brand.withValues(alpha: 0.6) : AppColors.borderSubtle),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(label, style: AppText.caption.copyWith(color: fg, fontSize: 13)),
+        // Shrinks with "…" rather than overflow, e.g. a long genre at large text sizes.
+        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.caption.copyWith(color: fg, fontSize: 13))),
         if (onRemove != null)
           IconButton(
             onPressed: onRemove,

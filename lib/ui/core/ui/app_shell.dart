@@ -46,24 +46,34 @@ class _GlassTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, bottom > 0 ? bottom - 6 : AppSpace.md),
-      child: ClipRRect(
-        borderRadius: AppRadii.pillAll,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppColors.surfaceElevated.withValues(alpha: 0.72),
-              borderRadius: AppRadii.pillAll,
-              border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
-            ),
-            child: SizedBox(
-              height: 64,
-              child: Row(children: [
-                for (var i = 0; i < AppShell._tabs.length; i++)
-                  Expanded(child: _Tab(tab: AppShell._tabs[i], selected: i == index, onTap: () => onSelect(i))),
-              ]),
+    // Tab labels grow with the phone's text size only up to 130%, as system
+    // tab bars do; beyond that they'd no longer fit, and the icons still say
+    // where each tab goes.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, bottom > 0 ? bottom - 6 : AppSpace.md),
+        child: ClipRRect(
+          borderRadius: AppRadii.pillAll,
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.surfaceElevated.withValues(alpha: 0.72),
+                borderRadius: AppRadii.pillAll,
+                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 64),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < AppShell._tabs.length; i++)
+                      Expanded(
+                        child: _Tab(tab: AppShell._tabs[i], selected: i == index, onTap: () => onSelect(i)),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -89,20 +99,28 @@ class _Tab extends StatelessWidget {
       child: InkResponse(
         onTap: onTap,
         radius: 36,
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          AnimatedScale(
-            scale: selected ? 1.1 : 1,
-            duration: AppDurations.base,
-            curve: AppCurves.outSoft,
-            child: Icon(selected ? tab.$2 : tab.$1, color: color, size: 24),
+        child: Padding(
+          // Sized by its content (at least the bar's 64), so larger text fits.
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedScale(
+                scale: selected ? 1.1 : 1,
+                duration: AppDurations.base,
+                curve: AppCurves.outSoft,
+                child: Icon(selected ? tab.$2 : tab.$1, color: color, size: 24),
+              ),
+              const SizedBox(height: 3),
+              AnimatedDefaultTextStyle(
+                duration: AppDurations.base,
+                style: AppText.caption.copyWith(color: color, fontSize: 11, fontWeight: selected ? FontWeight.w700 : FontWeight.w600),
+                child: Text(tab.$3, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+            ],
           ),
-          const SizedBox(height: 3),
-          AnimatedDefaultTextStyle(
-            duration: AppDurations.base,
-            style: AppText.caption.copyWith(color: color, fontSize: 11, fontWeight: selected ? FontWeight.w700 : FontWeight.w600),
-            child: Text(tab.$3),
-          ),
-        ]),
+        ),
       ),
     );
   }

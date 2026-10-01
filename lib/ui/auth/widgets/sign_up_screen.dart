@@ -74,7 +74,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         child: Form(
           key: _form,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const AuthHeading(title: 'Create your account', subtitle: 'Films, series and class replays from Artistry360, on your phone.'),
+            const AuthHeading(title: 'Create your account', subtitle: 'Films, series and class replays from The Artistry360, on your phone.'),
             const SizedBox(height: AppSpace.xl),
             TextFormField(
               controller: _name,

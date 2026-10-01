@@ -21,7 +21,7 @@
         "role": "Director"
       },
       {
-        "name": "Artistry360",
+        "name": "The Artistry360",
         "role": "Producer"
       }
     ],
@@ -55,7 +55,7 @@
     "title": "Kings & Queens",
     "type": "film",
     "synopsis": "A high-school drama club shoots its first film and learns what it costs to tell the truth on camera.",
-    "description": "Shot over six weekends in Kampala with Artistry360 students in every role, Kings & Queens follows a drama club that turns a school project into a feature film, and a friendship that nearly doesn't survive it.",
+    "description": "Shot over six weekends in Kampala with The Artistry360 students in every role, Kings & Queens follows a drama club that turns a school project into a feature film, and a friendship that nearly doesn't survive it.",
     "categoryIds": [
       "cat_drama"
     ],
@@ -150,7 +150,7 @@
     ],
     "crew": [
       {
-        "name": "Artistry360 Films",
+        "name": "The Artistry360 Films",
         "role": "Producer"
       }
     ],
@@ -263,7 +263,7 @@
     "cast": [],
     "crew": [
       {
-        "name": "Artistry360 Faculty",
+        "name": "The Artistry360 Faculty",
         "role": "Instructor"
       }
     ],
@@ -523,7 +523,7 @@
     "cast": [],
     "crew": [
       {
-        "name": "Artistry360 Faculty",
+        "name": "The Artistry360 Faculty",
         "role": "Instructor"
       }
     ],
@@ -551,7 +551,7 @@
     },
     "title": "Breath, Voice, Presence",
     "type": "class",
-    "synopsis": "The warm-up every Artistry360 student learns in week one.",
+    "synopsis": "The warm-up every student at The Artistry360 learns in week one.",
     "description": "",
     "categoryIds": [
       "cat_masterclass"
@@ -700,7 +700,7 @@
         "role": "Executive Producer"
       },
       {
-        "name": "Artistry360 Films",
+        "name": "The Artistry360 Films",
         "role": "Producer"
       }
     ],
@@ -734,7 +734,7 @@
       "playbackUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
       "autoplay": true
     },
-    "synopsis": "One intake of Artistry360 students, two years, and the cameras that never switch off.",
+    "synopsis": "One intake of The Artistry360 students, two years, and the cameras that never switch off.",
     "description": "Campus Lights follows a single cohort from their first audition to their first festival. Shot entirely by students, on and off camera.",
     "categoryIds": [
       "cat_drama",
@@ -914,7 +914,7 @@
     "cast": [],
     "crew": [
       {
-        "name": "Artistry360 Films",
+        "name": "The Artistry360 Films",
         "role": "Producer"
       }
     ],

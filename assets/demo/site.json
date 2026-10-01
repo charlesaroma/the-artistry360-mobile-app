@@ -66,7 +66,7 @@
   ],
   "announcement": {
     "enabled": false,
-    "text": "New Artistry360 films every month.",
+    "text": "New films from The Artistry360 every month.",
     "linkLabel": "Browse the latest",
     "linkUrl": "/films"
   }

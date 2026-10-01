@@ -42,11 +42,14 @@ const screens = [
   '/legal/terms',
 ];
 
-/// Phone sizes in physical pixels, with their pixel ratio and text scale.
+/// Phone and tablet sizes in physical pixels, with their pixel ratio and text scale.
 const phones = {
   'iPhone 16 (390 × 844)': (Size(1170, 2532), 3.0, 1.0),
   'iPhone SE (320 × 568)': (Size(640, 1136), 2.0, 1.0),
   'text at 200%': (Size(1170, 2532), 3.0, 2.0),
+  'iPad 11" portrait (834 × 1194)': (Size(1668, 2388), 2.0, 1.0),
+  'iPad 11" landscape (1194 × 834)': (Size(2388, 1668), 2.0, 1.0),
+  'iPad 13" portrait (1032 × 1376)': (Size(2064, 2752), 2.0, 1.0),
 };
 
 final member = Member(

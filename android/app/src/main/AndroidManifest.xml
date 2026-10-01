@@ -4,7 +4,7 @@
     <!-- Wi-Fi only playback: is this Wi-Fi or mobile data? -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
-        android:label="Artistry360 Stream"
+        android:label="Artistry360"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

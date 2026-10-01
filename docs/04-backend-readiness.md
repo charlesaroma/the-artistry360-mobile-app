@@ -21,6 +21,8 @@
 
 ## Screens → repositories → endpoints
 
+**The canonical list of every endpoint, for all clients, is `the_artistry360_2024/docs/12-backend-integration.md`** (section "the stream site and the mobile app"). Joshua builds the API against it, and the server's design is in `17-api-server.md` there. This table maps the app's screens and repositories to those endpoints; when a path changes, change `12` first, then here.
+
 Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design (website repo `docs/17-api-server.md`) when the server is built. Repository methods are exactly as in `lib/data/repositories/`.
 
 | Screen | Repository method | Endpoint | Sign-in |

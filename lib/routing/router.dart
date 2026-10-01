@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:artistry360_stream/routing/routes.dart';
+import 'package:artistry360_stream/ui/account/widgets/about_screen.dart';
 import 'package:artistry360_stream/ui/account/widgets/account_screen.dart';
 import 'package:artistry360_stream/ui/account/widgets/activity_screen.dart';
 import 'package:artistry360_stream/ui/account/widgets/devices_screen.dart';
@@ -88,6 +89,7 @@ GoRouter router(Ref ref) {
                 GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
                 GoRoute(path: 'help', builder: (_, _) => const HelpScreen()),
                 GoRoute(path: 'legal', builder: (_, _) => const LegalListScreen()),
+                GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
               ],
             ),
           ]),

@@ -28,6 +28,7 @@ abstract final class Routes {
   static const privacy = '/account/privacy';
   static const help = '/account/help';
   static const legalList = '/account/legal';
+  static const about = '/account/about';
 
   /// A legal page, shown in the app: terms, privacy, refunds, community,
   /// cookies, copyright.

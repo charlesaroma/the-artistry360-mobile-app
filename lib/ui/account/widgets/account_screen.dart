@@ -55,7 +55,7 @@ class AccountScreen extends ConsumerWidget {
               icon: Icons.info_outline_rounded,
               title: 'About',
               subtitle: 'Version ${ref.watch(appVersionProvider).value ?? ''}',
-              onTap: () => showLicensePage(context: context, applicationName: 'The Artistry360', applicationVersion: ref.read(appVersionProvider).value),
+              onTap: () => go(Routes.about),
             ),
           ]),
           OutlinedButton.icon(

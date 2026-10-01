@@ -38,6 +38,7 @@ const screens = [
   Routes.privacy,
   Routes.help,
   Routes.legalList,
+  Routes.about,
   '/legal/privacy', // tables and lists
   '/legal/terms',
 ];

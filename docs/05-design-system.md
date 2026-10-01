@@ -72,3 +72,17 @@ Quicksand, bundled in `assets/fonts/` (SIL Open Font Licence), weights 400–700
 - Screen side padding 20; section gap 32; row item width 130 (phones) to 180 (tablets).
 - The hero is 4:5 on phones and 16:9 on tablets and in landscape.
 - Bottom tabs float on glass above content; content has bottom padding so nothing hides behind them.
+
+## Layout: phones and tablets (`ui/core/themes/layout.dart`)
+
+| Rule | Phones | Tablets (shorter side ≥ 600) |
+|---|---|---|
+| Orientation (`utils/orientation.dart`) | Portrait; the player turns landscape | Any, as iPad and Android tablet users expect |
+| Reading screens (Account, legal, Plans, title sections, comments) | Screen margin (20) | `readableInsets`: 680 wide, centred |
+| Text over artwork (Home hero, title stage) | Full width | At most 600 to 680, left-aligned |
+| Bottom sheets | Full width | 680, centred |
+| Tab bar | Full width, floating | 520, centred |
+| Posters in rows (`posterWidth`) | 132 | 164 (≥ 700 wide), 184 (≥ 1000) |
+| Poster grids | Columns of about 150 | Columns of about 176 |
+
+`test/ui/screen_tour_test.dart` opens every screen on a 390 pt phone, an iPhone SE, 200% text, and 11" and 13" iPads (portrait and landscape), and fails on any overflow.

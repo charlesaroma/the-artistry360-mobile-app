@@ -129,7 +129,7 @@ class _HomeHeroState extends ConsumerState<HomeHero> with SingleTickerProviderSt
           // ── Copy ──
           Positioned(
             left: AppSpace.screen,
-            right: AppSpace.screen,
+            right: (size.width - AppSpace.screen - 600).clamp(AppSpace.screen, double.infinity),
             bottom: widget.films.length > 1 ? 76 : AppSpace.section,
             child: _Copy(key: ValueKey('copy-${film.id}'), film: film),
           ),

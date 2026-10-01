@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 
@@ -53,25 +54,32 @@ class _GlassTabBar extends StatelessWidget {
       maxScaleFactor: 1.3,
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, bottom > 0 ? bottom - 6 : AppSpace.md),
-        child: ClipRRect(
-          borderRadius: AppRadii.pillAll,
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.surfaceElevated.withValues(alpha: 0.72),
-                borderRadius: AppRadii.pillAll,
-                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
-              ),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 64),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < AppShell._tabs.length; i++)
-                      Expanded(
-                        child: _Tab(tab: AppShell._tabs[i], selected: i == index, onTap: () => onSelect(i)),
-                      ),
-                  ],
+        // A comfortable width, centred on tablets.
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppLayout.tabBar),
+            child: ClipRRect(
+              borderRadius: AppRadii.pillAll,
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceElevated.withValues(alpha: 0.72),
+                    borderRadius: AppRadii.pillAll,
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 64),
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < AppShell._tabs.length; i++)
+                          Expanded(
+                            child: _Tab(tab: AppShell._tabs[i], selected: i == index, onTap: () => onSelect(i)),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

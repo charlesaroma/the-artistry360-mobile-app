@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:artistry360_stream/domain/use_cases/browse_films.dart';
 import 'package:artistry360_stream/routing/routes.dart';
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/ui/community_card.dart';
 import 'package:artistry360_stream/ui/core/ui/content_row.dart';
@@ -77,7 +78,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 // ── Community ──
                 SliverPadding(
-                  padding: EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.section, AppSpace.screen, bottom + AppSpace.section),
+                  padding: readableInsets(context).copyWith(top: AppSpace.section, bottom: bottom + AppSpace.section),
                   sliver: SliverToBoxAdapter(child: CommunityCard(home.community)),
                 ),
               ],

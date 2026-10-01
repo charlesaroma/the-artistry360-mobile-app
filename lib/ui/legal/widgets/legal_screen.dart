@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:artistry360_stream/domain/models/legal_doc.dart';
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 import 'package:artistry360_stream/ui/core/ui/states.dart';
@@ -23,7 +24,7 @@ class LegalScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(legalDocProvider(slug))),
         data: (d) => ListView(
-          padding: EdgeInsets.fromLTRB(AppSpace.screen, AppSpace.sm, AppSpace.screen, MediaQuery.paddingOf(context).bottom + AppSpace.xl),
+          padding: readableInsets(context).copyWith(top: AppSpace.sm, bottom: MediaQuery.paddingOf(context).bottom + AppSpace.xl),
           children: [
             Text('Last updated ${d.updated}', style: AppText.caption),
             if (d.summary.isNotEmpty) ...[const SizedBox(height: AppSpace.lg), _Summary(d.summary)],

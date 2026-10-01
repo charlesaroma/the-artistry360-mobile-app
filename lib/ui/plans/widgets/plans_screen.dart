@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:artistry360_stream/domain/models/failure.dart';
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 import 'package:artistry360_stream/ui/core/ui/app_button.dart';
@@ -56,7 +57,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
               _planId ??= current ?? plans.where((p) => p.highlight).firstOrNull?.id ?? plans.firstOrNull?.id;
               final chosen = plans.where((p) => p.id == _planId).firstOrNull;
               return ListView(
-                padding: EdgeInsets.fromLTRB(AppSpace.screen, 0, AppSpace.screen, MediaQuery.paddingOf(context).bottom + AppSpace.xl),
+                padding: readableInsets(context).copyWith(bottom: MediaQuery.paddingOf(context).bottom + AppSpace.xl),
                 children: [
                   // ── Header ──
                   Semantics(header: true, child: Text(current == null ? 'Choose your plan' : 'Your plan', style: AppText.title)),

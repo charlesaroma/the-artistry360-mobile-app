@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:artistry360_stream/domain/models/film.dart';
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 import 'package:artistry360_stream/ui/core/ui/community_card.dart';
@@ -48,7 +49,8 @@ class _Page extends ConsumerWidget {
     final similar = ref.watch(similarTitlesProvider(film.id)).value ?? const [];
     final community = ref.watch(siteConfigProvider).value?.community;
     const gap = SizedBox(height: AppSpace.section + AppSpace.sm);
-    const side = EdgeInsets.symmetric(horizontal: AppSpace.screen);
+    // Sections read at a comfortable width; rows of posters still run edge to edge.
+    final side = readableInsets(context);
 
     return CustomScrollView(slivers: [
       SliverToBoxAdapter(child: TitleStage(film, actions: TitleActions(film))),

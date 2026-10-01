@@ -3,6 +3,8 @@
 // scrolling track whose far edge fades so the next card peeks.
 import 'package:flutter/material.dart';
 
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
+import 'package:artistry360_stream/ui/core/ui/poster_card.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 
@@ -40,27 +42,31 @@ class ContentRow extends StatelessWidget {
     required this.title,
     required this.itemCount,
     required this.itemBuilder,
-    this.itemWidth = 132,
-    this.height = 288,
+    this.itemWidth,
+    this.height,
     this.onSeeAll,
   });
 
   final String title;
   final int itemCount;
   final IndexedWidgetBuilder itemBuilder;
-  final double itemWidth;
-  final double height;
+  /// Defaults to the poster width for this screen ([posterWidth]).
+  final double? itemWidth;
+
+  /// Defaults to a poster card's height plus room for its shadow.
+  final double? height;
   final VoidCallback? onSeeAll;
 
   @override
   Widget build(BuildContext context) {
+    final width = itemWidth ?? posterWidth(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(title, onSeeAll: onSeeAll),
         const SizedBox(height: AppSpace.md),
         SizedBox(
-          height: height,
+          height: height ?? PosterCard.heightFor(width) + 22,
           // The right edge fades out: there's more this way.
           child: ShaderMask(
             blendMode: BlendMode.dstIn,
@@ -74,7 +80,7 @@ class ContentRow extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(AppSpace.screen, 4, AppSpace.screen, 18),
               itemCount: itemCount,
               separatorBuilder: (_, _) => const SizedBox(width: AppSpace.md),
-              itemBuilder: (context, i) => SizedBox(width: itemWidth, child: itemBuilder(context, i)),
+              itemBuilder: (context, i) => SizedBox(width: width, child: itemBuilder(context, i)),
             ),
           ),
         ),

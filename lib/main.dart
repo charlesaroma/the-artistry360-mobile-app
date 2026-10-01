@@ -5,10 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:artistry360_stream/app.dart';
+import 'package:artistry360_stream/utils/orientation.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  // Portrait everywhere; the player turns landscape while it's open.
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // Phones in portrait (the player turns landscape); tablets turn freely.
+  SystemChrome.setPreferredOrientations(appOrientations());
   runApp(const ProviderScope(child: Artistry360App()));
 }

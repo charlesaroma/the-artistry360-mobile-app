@@ -18,6 +18,7 @@ import 'package:artistry360_stream/ui/player/view_models/playback_session.dart';
 import 'package:artistry360_stream/ui/player/view_models/player_viewmodel.dart';
 import 'package:artistry360_stream/ui/player/widgets/player_layers.dart';
 import 'package:artistry360_stream/ui/player/widgets/player_settings_sheet.dart';
+import 'package:artistry360_stream/utils/orientation.dart';
 
 /// The full-screen player. A [PlaybackSession] does the playing; this screen
 /// owns what's on screen: landscape and full screen while open, the secure
@@ -101,7 +102,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     await SystemChrome.setPreferredOrientations(DeviceOrientation.values);
     await Future<void>.delayed(Duration(milliseconds: landscape ? 50 : 350));
     await SystemChrome.setPreferredOrientations(
-      landscape ? [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight] : [DeviceOrientation.portraitUp],
+      landscape ? [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight] : appOrientations(),
     );
   }
 

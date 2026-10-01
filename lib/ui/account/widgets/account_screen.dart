@@ -7,6 +7,7 @@ import 'package:artistry360_stream/domain/models/member.dart';
 import 'package:artistry360_stream/routing/routes.dart';
 import 'package:artistry360_stream/ui/account/view_models/account_viewmodel.dart';
 import 'package:artistry360_stream/ui/account/widgets/account_parts.dart';
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 import 'package:artistry360_stream/ui/core/view_models/payments_viewmodel.dart';
@@ -26,7 +27,7 @@ class AccountScreen extends ConsumerWidget {
 
     return Scaffold(
       body: ListView(
-        padding: EdgeInsets.fromLTRB(AppSpace.screen, MediaQuery.paddingOf(context).top + AppSpace.md, AppSpace.screen, MediaQuery.paddingOf(context).bottom + AppSpace.section),
+        padding: readableInsets(context).copyWith(top: MediaQuery.paddingOf(context).top + AppSpace.md, bottom: MediaQuery.paddingOf(context).bottom + AppSpace.section),
         children: [
           Semantics(header: true, child: Text('Account', style: AppText.title)),
           const SizedBox(height: AppSpace.lg),

@@ -3,6 +3,7 @@
 // Used for filters, the season picker and player settings.
 import 'package:flutter/material.dart';
 
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 import 'package:artistry360_stream/ui/core/ui/glass_panel.dart';
@@ -15,6 +16,8 @@ Future<T?> showAppSheet<T>(BuildContext context, {required String title, require
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: 0.6),
+    // On tablets the sheet stays a readable width, centred.
+    constraints: const BoxConstraints(maxWidth: AppLayout.readable),
     builder: (context) => ConstrainedBox(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
       child: Padding(

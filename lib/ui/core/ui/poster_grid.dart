@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'package:artistry360_stream/domain/models/film.dart';
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/ui/poster_card.dart';
 import 'package:artistry360_stream/ui/core/ui/title_poster.dart';
@@ -18,7 +19,8 @@ class SliverPosterGrid extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpace.screen),
       sliver: SliverLayoutBuilder(builder: (context, c) {
         const gap = AppSpace.md;
-        final columns = ((c.crossAxisExtent + gap) / (150 + gap)).floor().clamp(2, 8);
+        final minWidth = isTablet(context) ? 176.0 : 150.0;
+        final columns = ((c.crossAxisExtent + gap) / (minWidth + gap)).floor().clamp(2, 8);
         final width = (c.crossAxisExtent - gap * (columns - 1)) / columns;
         return SliverGrid.builder(
           itemCount: films.length,

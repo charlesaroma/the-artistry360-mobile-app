@@ -3,6 +3,7 @@
 // grouped cards of rows, and a confirm dialog.
 import 'package:flutter/material.dart';
 
+import 'package:artistry360_stream/ui/core/themes/layout.dart';
 import 'package:artistry360_stream/ui/core/themes/tokens.dart';
 import 'package:artistry360_stream/ui/core/themes/typography.dart';
 
@@ -18,7 +19,7 @@ class AccountPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(AppSpace.screen, 0, AppSpace.screen, MediaQuery.paddingOf(context).bottom + AppSpace.section),
+        padding: readableInsets(context).copyWith(bottom: MediaQuery.paddingOf(context).bottom + AppSpace.section),
         children: [
           Semantics(header: true, child: Text(title, style: AppText.title)),
           if (intro != null) ...[const SizedBox(height: AppSpace.sm), Text(intro!, style: AppText.small)],

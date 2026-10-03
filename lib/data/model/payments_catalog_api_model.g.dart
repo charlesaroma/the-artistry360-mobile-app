@@ -32,7 +32,7 @@ PlanApiModel _$PlanApiModelFromJson(Map<String, dynamic> json) => PlanApiModel(
 
 FilmsApiModel _$FilmsApiModelFromJson(Map<String, dynamic> json) =>
     FilmsApiModel(
-      rentalHours: (json['rentalHours'] as num?)?.toInt() ?? 48,
+      rentalHours: (json['rentalHours'] as num?)?.toInt() ?? 24,
       offers:
           (json['offers'] as List<dynamic>?)
               ?.map(

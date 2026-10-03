@@ -56,7 +56,7 @@ class PlanApiModel {
 
 @JsonSerializable(createToJson: false)
 class FilmsApiModel {
-  const FilmsApiModel({this.rentalHours = 48, this.offers = const []});
+  const FilmsApiModel({this.rentalHours = 24, this.offers = const []});
   final int rentalHours;
   final List<FilmOfferApiModel> offers;
 

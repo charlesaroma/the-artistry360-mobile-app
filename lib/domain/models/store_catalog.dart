@@ -38,7 +38,7 @@ class FilmOffer {
 }
 
 class StoreCatalog {
-  const StoreCatalog({required this.plans, required this.films, this.rentalHours = 48});
+  const StoreCatalog({required this.plans, required this.films, this.rentalHours = 24});
   final List<Plan> plans;
 
   /// By title id.

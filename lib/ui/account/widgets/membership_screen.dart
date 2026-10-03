@@ -34,7 +34,7 @@ class MembershipScreen extends ConsumerWidget {
       _PlanCard(member),
       if (rented.isNotEmpty)
         AccountGroup(title: 'Films you rented', children: [
-          for (final t in rented) AccountTile(icon: Icons.movie_outlined, title: t, subtitle: '48 hours from first play'),
+          for (final t in rented) AccountTile(icon: Icons.movie_outlined, title: t, subtitle: '24 hours from first play'),
         ]),
       const _History(),
       AccountGroup(children: [

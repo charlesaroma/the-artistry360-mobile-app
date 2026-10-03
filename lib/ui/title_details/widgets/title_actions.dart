@@ -47,7 +47,7 @@ class TitleActions extends ConsumerWidget {
       ),
       if (!action.allowed) ...[
         const SizedBox(height: AppSpace.sm),
-        Text(rent ? 'Watch for 48 hours from when you first press Play.' : 'Included with every plan, with no ads.', style: AppText.small, textAlign: TextAlign.center),
+        Text(rent ? 'Watch for 24 hours from when you first press Play.' : 'Included with every plan, with no ads.', style: AppText.small, textAlign: TextAlign.center),
       ],
       const SizedBox(height: AppSpace.lg),
       // ── Rate · My List · Share ──

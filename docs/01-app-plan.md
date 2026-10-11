@@ -103,7 +103,7 @@ The web's TanStack Query ideas, in Riverpod:
 | Optimistic update (watchlist toggle) | The `AsyncNotifier` sets the new state first and restores the old one on error |
 | `MemberContext` and the `["member", id]` realm | `sessionProvider` (`AsyncNotifier<Member?>`). Every member provider watches it, so signing out or switching account resets all member data at once |
 | Persist only `["site", …]` | Catalogue JSON cached on disk for an instant cold start. Member data is never persisted; only the refresh token, in secure storage |
-| Socket events → `invalidateQueries` (web plan section 7) | `data/services/realtime` maps each server event to `ref.invalidate(...)` |
+| Socket events → `invalidateQueries` (web `14-state-management.md` §12) | A `LiveEntity` revision that data providers watch; see "Live updates" below |
 
 Example:
 
@@ -135,6 +135,31 @@ class MyList extends _$MyList {
   }
 }
 ```
+
+### Live updates
+
+A Studio upload, edit or scheduled release reaches the app without a pull-to-refresh. The server contract is in the websites' `docs/17-api-server.md` §8.
+
+**Layers** (`test/architecture_test.dart` holds these):
+- `data/services/realtime/live_invalidation.dart` is the Socket.IO transport only.
+  - It joins `/public` always, and `/member` while signed in. The member token is in the handshake and is re-read on each reconnect.
+  - It reports entities that pass the namespace's root check (`parseInvalidate`).
+- `data/repositories/live_updates/`: `LiveUpdatesRepositoryRemote` exposes those as a stream. `…Local`, for the demo flavor, never emits. `config/dependencies.dart` picks one.
+- `ui/core/view_models/live_updates_viewmodel.dart` maps each entity to a `LiveEntity` (`liveEntitiesFor`) and bumps `liveRevisionProvider(entity)`.
+  - Each data provider watches its entity's revision, so a bump refetches exactly what is on screen.
+  - A bare root (after a reconnect) bumps everything under it.
+
+| Server entity | `LiveEntity` | Watched by |
+|---|---|---|
+| `["site","titles"]` | `titles` | `titles`, `title(id)`, `playerTitle(id)` (and through them Home, Films, Search, My List, similar titles) |
+| `["site","types"]`, `["site","categories"]` | `taxonomy` | `taxonomy` |
+| `["site","stream-site"]` | `site` | `siteConfig` |
+| `["site","plans"]` | `plans` | `storeCatalog` |
+| `["site","faq"]`, `["site","legal"]` | `faq`, `legal` | `faq`, `legalDoc(slug)` |
+| `["member", …]` | `member` | `MyLibrary`, `devices`, `paymentHistory` |
+
+- **Back from the background after 30 s or more:** `app.dart` (`AppLifecycleListener`) calls `refreshAll()`, because the socket sleeps with the app. This is the backfill, not polling.
+- **Scheduled releases:** the server emits `["site","titles"]` at `releaseAt` and sends the "new release" push. The demo catalogue applies the same visibility rule as the API (`isTitleVisible`): video ready, and published or past its scheduled time.
 
 ## 6. Sign-in and tokens
 

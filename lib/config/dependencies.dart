@@ -22,6 +22,9 @@ import 'package:artistry360_stream/data/repositories/content/content_repository_
 import 'package:artistry360_stream/data/repositories/library/library_repository.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository_remote.dart';
+import 'package:artistry360_stream/data/repositories/live_updates/live_updates_repository.dart';
+import 'package:artistry360_stream/data/repositories/live_updates/live_updates_repository_local.dart';
+import 'package:artistry360_stream/data/repositories/live_updates/live_updates_repository_remote.dart';
 import 'package:artistry360_stream/data/repositories/payments/payments_repository.dart';
 import 'package:artistry360_stream/data/repositories/payments/payments_repository_local.dart';
 import 'package:artistry360_stream/data/repositories/payments/payments_repository_remote.dart';
@@ -128,3 +131,16 @@ PaymentsRepository paymentsRepository(Ref ref) {
 /// Legal pages: the API, with the bundled copy as the offline fallback.
 @Riverpod(keepAlive: true)
 ContentRepository contentRepository(Ref ref) => _demo(ref) ? ContentRepositoryLocal() : ContentRepositoryRemote(ref.watch(apiClientProvider));
+
+/// Changes made elsewhere, over the API's socket; nothing in the demo.
+@Riverpod(keepAlive: true)
+LiveUpdatesRepository liveUpdatesRepository(Ref ref) {
+  final LiveUpdatesRepository repo = _demo(ref)
+      ? const LiveUpdatesRepositoryLocal()
+      : LiveUpdatesRepositoryRemote(
+          origin: ref.watch(flavorProvider).apiBaseUrl,
+          token: () => ref.read(tokenStoreProvider).accessToken,
+        );
+  ref.onDispose(repo.dispose);
+  return repo;
+}

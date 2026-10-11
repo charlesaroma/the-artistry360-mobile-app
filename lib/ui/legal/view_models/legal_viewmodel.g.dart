@@ -59,7 +59,7 @@ final class LegalDocProvider
   }
 }
 
-String _$legalDocHash() => r'30568dce023091690cecdabb51a9f138eae93fde';
+String _$legalDocHash() => r'86850c5f504c85c9d43ba5087c691e8b259305a6';
 
 final class LegalDocFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<LegalDoc>, String> {

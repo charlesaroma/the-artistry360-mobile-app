@@ -36,9 +36,12 @@ abstract final class Routes {
 
   static String title(String id) => '/title/${Uri.encodeComponent(id)}';
 
-  /// The player for a film, or one episode of a series.
-  static String watch(String id, {String? episodeId}) =>
-      Uri(path: '/watch/${Uri.encodeComponent(id)}', queryParameters: episodeId == null ? null : {'ep': episodeId}).toString();
+  /// The player for a film, or one episode of a series. [fromStart] plays from
+  /// 0:00 instead of the saved place (`t=0`, the same as the website).
+  static String watch(String id, {String? episodeId, bool fromStart = false}) {
+    final query = {'ep': ?episodeId, if (fromStart) 't': '0'};
+    return Uri(path: '/watch/${Uri.encodeComponent(id)}', queryParameters: query.isEmpty ? null : query).toString();
+  }
 
   /// The Films tab showing [tab] (`films`, `series`…), filtered by genre
   /// (category ids) and access (`free`, `subscription`, `ppv`).

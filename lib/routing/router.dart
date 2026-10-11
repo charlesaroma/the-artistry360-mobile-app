@@ -100,7 +100,7 @@ GoRouter router(Ref ref) {
       GoRoute(path: Routes.search, builder: (_, _) => const SearchScreen()),
       GoRoute(path: Routes.plans, builder: (_, _) => const PlansScreen()),
       GoRoute(path: '/legal/:doc', builder: (_, s) => LegalScreen(slug: s.pathParameters['doc']!)),
-      GoRoute(path: '/watch/:id', builder: (_, s) => PlayerScreen(titleId: s.pathParameters['id']!, episodeId: s.uri.queryParameters['ep'])),
+      GoRoute(path: '/watch/:id', builder: (_, s) => PlayerScreen(titleId: s.pathParameters['id']!, episodeId: s.uri.queryParameters['ep'], fromStart: s.uri.queryParameters['t'] == '0')),
     ],
   );
 }

@@ -100,7 +100,7 @@ final class DevicesProvider
   }
 }
 
-String _$devicesHash() => r'9fecbd1dad4815de12bea7021e7f75025b9605d7';
+String _$devicesHash() => r'fcfef5d5e2166db48b023a5a7b2e30c4eb8c0c8d';
 
 @ProviderFor(paymentHistory)
 final paymentHistoryProvider = PaymentHistoryProvider._();
@@ -141,7 +141,7 @@ final class PaymentHistoryProvider
   }
 }
 
-String _$paymentHistoryHash() => r'9f928383ccd97a332572efc3e4375dc424e66e1a';
+String _$paymentHistoryHash() => r'ea155395e22c6b7bf9c173fee43432ead6d478bb';
 
 @ProviderFor(faq)
 final faqProvider = FaqProvider._();
@@ -180,7 +180,7 @@ final class FaqProvider
   }
 }
 
-String _$faqHash() => r'5e8ff5343fcc6047f9a6d37091958936d8fac751';
+String _$faqHash() => r'07f6b1895af68901b4de435604890c449ffc0e57';
 
 @ProviderFor(appVersion)
 final appVersionProvider = AppVersionProvider._();

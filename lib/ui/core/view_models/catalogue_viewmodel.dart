@@ -6,6 +6,7 @@ import 'package:artistry360_stream/config/dependencies.dart';
 import 'package:artistry360_stream/domain/models/film.dart';
 import 'package:artistry360_stream/domain/models/taxonomy.dart';
 import 'package:artistry360_stream/utils/cache_for.dart';
+import 'package:artistry360_stream/ui/core/view_models/live_updates_viewmodel.dart';
 
 part 'catalogue_viewmodel.g.dart';
 
@@ -14,6 +15,7 @@ part 'catalogue_viewmodel.g.dart';
 @riverpod
 Future<List<Film>> titles(Ref ref) {
   ref.cacheFor(const Duration(minutes: 10));
+  ref.watch(liveRevisionProvider(LiveEntity.titles));
   return ref.watch(titleRepositoryProvider).titles();
 }
 
@@ -21,5 +23,6 @@ Future<List<Film>> titles(Ref ref) {
 @riverpod
 Future<Taxonomy> taxonomy(Ref ref) {
   ref.cacheFor(const Duration(minutes: 30));
+  ref.watch(liveRevisionProvider(LiveEntity.taxonomy));
   return ref.watch(titleRepositoryProvider).taxonomy();
 }

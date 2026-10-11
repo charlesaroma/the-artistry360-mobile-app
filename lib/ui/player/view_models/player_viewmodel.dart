@@ -6,6 +6,7 @@ import 'package:artistry360_stream/domain/models/film.dart';
 import 'package:artistry360_stream/domain/models/network_kind.dart';
 import 'package:artistry360_stream/domain/models/playback_grant.dart';
 import 'package:artistry360_stream/ui/core/view_models/playback_settings_viewmodel.dart';
+import 'package:artistry360_stream/ui/core/view_models/live_updates_viewmodel.dart';
 
 part 'player_viewmodel.g.dart';
 
@@ -22,7 +23,10 @@ Future<PlaybackGrant> playback(Ref ref, String titleId, {String? episodeId}) asy
 
 /// The title being played: its name, episodes, rating and intro times.
 @riverpod
-Future<Film> playerTitle(Ref ref, String id) => ref.watch(titleRepositoryProvider).title(id);
+Future<Film> playerTitle(Ref ref, String id) {
+  ref.watch(liveRevisionProvider(LiveEntity.titles));
+  return ref.watch(titleRepositoryProvider).title(id);
+}
 
 /// A subtitle track's WebVTT text, keyed by its file.
 @riverpod

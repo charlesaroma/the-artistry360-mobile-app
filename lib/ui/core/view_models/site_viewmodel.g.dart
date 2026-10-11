@@ -49,4 +49,4 @@ final class SiteConfigProvider
   }
 }
 
-String _$siteConfigHash() => r'a597ca8bb2ca247c31452e6ff7a7084c654f3071';
+String _$siteConfigHash() => r'8db289d66b560af6dd78fe9f67ebe4e569b46a6a';

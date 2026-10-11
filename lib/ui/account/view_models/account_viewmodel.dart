@@ -9,6 +9,7 @@ import 'package:artistry360_stream/data/repositories/account/account_repository.
 import 'package:artistry360_stream/domain/models/account.dart';
 import 'package:artistry360_stream/domain/models/member.dart';
 import 'package:artistry360_stream/ui/core/view_models/session_viewmodel.dart';
+import 'package:artistry360_stream/ui/core/view_models/live_updates_viewmodel.dart';
 
 part 'account_viewmodel.g.dart';
 
@@ -58,13 +59,22 @@ class AccountActions extends _$AccountActions {
 }
 
 @riverpod
-Future<List<DeviceSession>> devices(Ref ref) => ref.watch(accountRepositoryProvider).sessions();
+Future<List<DeviceSession>> devices(Ref ref) {
+  ref.watch(liveRevisionProvider(LiveEntity.member));
+  return ref.watch(accountRepositoryProvider).sessions();
+}
 
 @riverpod
-Future<List<PaymentRecord>> paymentHistory(Ref ref) => ref.watch(paymentsRepositoryProvider).history();
+Future<List<PaymentRecord>> paymentHistory(Ref ref) {
+  ref.watch(liveRevisionProvider(LiveEntity.member));
+  return ref.watch(paymentsRepositoryProvider).history();
+}
 
 @riverpod
-Future<List<FaqItem>> faq(Ref ref) => ref.watch(contentRepositoryProvider).faq();
+Future<List<FaqItem>> faq(Ref ref) {
+  ref.watch(liveRevisionProvider(LiveEntity.faq));
+  return ref.watch(contentRepositoryProvider).faq();
+}
 
 @riverpod
 Future<String> appVersion(Ref ref) => ref.watch(deviceServiceProvider).appVersion();

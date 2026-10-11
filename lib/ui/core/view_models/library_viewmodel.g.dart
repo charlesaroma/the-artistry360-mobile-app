@@ -33,7 +33,7 @@ final class MyLibraryProvider
   MyLibrary create() => MyLibrary();
 }
 
-String _$myLibraryHash() => r'3ee4a675c4833ee8d2e8664e63ec4343543b45d4';
+String _$myLibraryHash() => r'b87afe00809ea0041a4dd2262ca0840dcdc3adea';
 
 abstract class _$MyLibrary extends $AsyncNotifier<Library> {
   FutureOr<Library> build();

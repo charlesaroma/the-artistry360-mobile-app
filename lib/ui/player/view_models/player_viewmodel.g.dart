@@ -155,7 +155,7 @@ final class PlayerTitleProvider
   }
 }
 
-String _$playerTitleHash() => r'95b671c832e241b1fe09d30cf67101f0120dd6e7';
+String _$playerTitleHash() => r'41d8ff539e2600e6966d47de43e2c41d228563d5';
 
 /// The title being played: its name, episodes, rating and intro times.
 

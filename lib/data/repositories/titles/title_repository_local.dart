@@ -6,13 +6,29 @@ import 'package:artistry360_stream/domain/models/failure.dart';
 import 'package:artistry360_stream/domain/models/film.dart';
 import 'package:artistry360_stream/domain/models/taxonomy.dart';
 
+/// Whether a title (as the API's JSON) is out: its video is ready, and it is
+/// published or scheduled with its release time passed. The server applies
+/// the same rule to `GET streaming/titles`, and the web's catalogApi.ts too.
+bool isTitleVisible(Map<String, dynamic> json, DateTime now) {
+  final video = json['video'];
+  if (video is Map && video['status'] != null && video['status'] != 'ready') return false;
+  return switch (json['publishStatus']) {
+    null || 'published' => true,
+    'scheduled' => DateTime.tryParse('${json['releaseAt']}')?.isAfter(now) == false,
+    _ => false,
+  };
+}
+
 /// assets/demo/titles.json, types.json and categories.json: the API's own
-/// JSON, parsed by the same API models. Like the API, only published titles.
+/// JSON, parsed by the same API models. Like the API, only titles that are out.
 class TitleRepositoryLocal implements TitleRepository {
-  Future<List<Film>> _published() async => [
-        for (final j in (await loadDemoJson('titles') as List).cast<Map<String, dynamic>>())
-          if (j['publishStatus'] == null || j['publishStatus'] == 'published') TitleApiModel.fromJson(j).toEntity(),
-      ];
+  Future<List<Film>> _published() async {
+    final now = DateTime.now();
+    return [
+      for (final j in (await loadDemoJson('titles') as List).cast<Map<String, dynamic>>())
+        if (isTitleVisible(j, now)) TitleApiModel.fromJson(j).toEntity(),
+    ];
+  }
 
   @override
   Future<List<Film>> titles() async {

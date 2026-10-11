@@ -720,3 +720,56 @@ final class ContentRepositoryProvider
 }
 
 String _$contentRepositoryHash() => r'13d88a80da6d68ae56c6d0b37da2267020d6a05d';
+
+/// Changes made elsewhere, over the API's socket; nothing in the demo.
+
+@ProviderFor(liveUpdatesRepository)
+final liveUpdatesRepositoryProvider = LiveUpdatesRepositoryProvider._();
+
+/// Changes made elsewhere, over the API's socket; nothing in the demo.
+
+final class LiveUpdatesRepositoryProvider
+    extends
+        $FunctionalProvider<
+          LiveUpdatesRepository,
+          LiveUpdatesRepository,
+          LiveUpdatesRepository
+        >
+    with $Provider<LiveUpdatesRepository> {
+  /// Changes made elsewhere, over the API's socket; nothing in the demo.
+  LiveUpdatesRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'liveUpdatesRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveUpdatesRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LiveUpdatesRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LiveUpdatesRepository create(Ref ref) {
+    return liveUpdatesRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LiveUpdatesRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LiveUpdatesRepository>(value),
+    );
+  }
+}
+
+String _$liveUpdatesRepositoryHash() =>
+    r'7fee612df93ebb3d9c77465f96aca61989e1ea28';

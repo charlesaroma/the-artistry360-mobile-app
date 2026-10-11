@@ -10,6 +10,7 @@ import 'package:artistry360_stream/domain/models/member.dart';
 import 'package:artistry360_stream/domain/models/store_catalog.dart';
 import 'package:artistry360_stream/ui/core/view_models/session_viewmodel.dart';
 import 'package:artistry360_stream/utils/cache_for.dart';
+import 'package:artistry360_stream/ui/core/view_models/live_updates_viewmodel.dart';
 
 part 'payments_viewmodel.g.dart';
 
@@ -17,6 +18,7 @@ part 'payments_viewmodel.g.dart';
 @riverpod
 Future<StoreCatalog> storeCatalog(Ref ref) {
   ref.cacheFor(const Duration(minutes: 30));
+  ref.watch(liveRevisionProvider(LiveEntity.plans));
   return ref.watch(paymentsRepositoryProvider).catalog();
 }
 

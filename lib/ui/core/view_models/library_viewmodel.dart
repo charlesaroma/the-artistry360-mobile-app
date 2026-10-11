@@ -8,6 +8,7 @@ import 'package:artistry360_stream/config/dependencies.dart';
 import 'package:artistry360_stream/data/repositories/library/library_repository.dart';
 import 'package:artistry360_stream/domain/models/library.dart';
 import 'package:artistry360_stream/ui/core/view_models/session_viewmodel.dart';
+import 'package:artistry360_stream/ui/core/view_models/live_updates_viewmodel.dart';
 
 part 'library_viewmodel.g.dart';
 
@@ -21,6 +22,8 @@ class MyLibrary extends _$MyLibrary {
   Future<Library> build() async {
     final memberId = ref.watch(sessionProvider.select((s) => s.value?.id));
     if (memberId == null) return Library.empty;
+    // Changed elsewhere (the website, another phone): reload.
+    ref.watch(liveRevisionProvider(LiveEntity.member));
     return ref.watch(libraryRepositoryProvider).load();
   }
 

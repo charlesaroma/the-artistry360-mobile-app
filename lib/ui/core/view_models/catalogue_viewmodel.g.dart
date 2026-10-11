@@ -52,7 +52,7 @@ final class TitlesProvider
   }
 }
 
-String _$titlesHash() => r'1b3f9246ce091d8fcf91588729058faab8dd1852';
+String _$titlesHash() => r'd748d9c50305d65fdfb7c83c05294a8e0f87a369';
 
 /// Types and categories, for filters and labels. They rarely change.
 
@@ -91,4 +91,4 @@ final class TaxonomyProvider
   }
 }
 
-String _$taxonomyHash() => r'8b2fd0ab5acd8911b8cbc6ee86b4922d1693ae20';
+String _$taxonomyHash() => r'bc0be0bc8aff0c70642b5979ae8c1f680ae15237';

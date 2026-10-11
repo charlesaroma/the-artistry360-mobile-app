@@ -50,7 +50,7 @@ final class StoreCatalogProvider
   }
 }
 
-String _$storeCatalogHash() => r'536a387aebcde18a7b5e3bc939c76945f2ef08c4';
+String _$storeCatalogHash() => r'dfdd4ef404ef1618c27d0015c495b54a4c95e6d0';
 
 /// Purchases confirmed later (renewals, restores, Ask to Buy). `app.dart`
 /// listens and updates the session.

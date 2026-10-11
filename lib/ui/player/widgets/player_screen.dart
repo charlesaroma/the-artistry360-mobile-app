@@ -25,9 +25,12 @@ import 'package:artistry360_stream/utils/orientation.dart';
 /// window, showing and hiding the controls, double-tap seeking, the rating
 /// notice, and covering the picture while an iPhone records its screen.
 class PlayerScreen extends ConsumerStatefulWidget {
-  const PlayerScreen({super.key, required this.titleId, this.episodeId});
+  const PlayerScreen({super.key, required this.titleId, this.episodeId, this.fromStart = false});
   final String titleId;
   final String? episodeId;
+
+  /// Start over: ignore the saved place.
+  final bool fromStart;
 
   @override
   ConsumerState<PlayerScreen> createState() => _PlayerScreenState();
@@ -51,6 +54,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     super.initState();
     _session = PlaybackSession(
       episodeId: widget.episodeId,
+      fromStart: widget.fromStart,
       stingAllowed: !(WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations),
       deps: SessionDeps(
         loadTitle: () => _whileLoading(playerTitleProvider(widget.titleId).future),

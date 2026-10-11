@@ -47,10 +47,13 @@ class SessionDeps {
 }
 
 class PlaybackSession extends ChangeNotifier {
-  PlaybackSession({required this.deps, required this.episodeId, required this.stingAllowed});
+  PlaybackSession({required this.deps, required this.episodeId, required this.stingAllowed, this.fromStart = false});
 
   final SessionDeps deps;
   final String? episodeId;
+
+  /// Start over: play from 0:00 even with a saved place.
+  final bool fromStart;
 
   /// False under reduced motion: no sting then.
   final bool stingAllowed;
@@ -133,8 +136,10 @@ class PlaybackSession extends ChangeNotifier {
     }
   }
 
-  /// Pick up where the member stopped, unless they'd nearly finished.
+  /// Pick up where the member stopped, unless they'd nearly finished or
+  /// asked to start over.
   Future<void> _resume(VideoPlayerController v, Film f) async {
+    if (fromStart) return;
     final library = deps.library();
     final saved = episode == null ? library?.progress[f.id] : library?.episodes[episode!.id];
     if (saved != null && saved.isUnfinished) await v.seekTo(Duration(milliseconds: (saved.seconds * 1000).round()));

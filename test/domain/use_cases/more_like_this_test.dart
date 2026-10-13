@@ -12,7 +12,7 @@ void main() {
       film('both', categoryIds: ['drama', 'crime'], views: 1),
       film('type', views: 99),
       film('genre', type: 'short', categoryIds: ['drama'], views: 50),
-      film('none', type: 'class'),
+      film('none', type: 'bts'),
     ];
     expect(moreLikeThis(me, all).map((f) => f.id), ['both', 'type', 'genre']);
     expect(moreLikeThis(me, all, limit: 1).map((f) => f.id), ['both']);

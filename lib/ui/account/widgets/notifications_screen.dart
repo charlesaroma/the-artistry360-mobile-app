@@ -32,8 +32,8 @@ class NotificationsScreen extends ConsumerWidget {
 
     return AccountPage(title: 'Notifications', intro: 'Your phone asks for permission the first time one is turned on.', children: [
       AccountGroup(children: [
-        row('New releases', 'New films, series and class replays.', p.newReleases, (v) => set((x) => x.copyWith(newReleases: v))),
-        row('Reminders', "Live classes, and titles you saved when they're out.", p.reminders, (v) => set((x) => x.copyWith(reminders: v))),
+        row('New releases', 'New films, series and documentaries.', p.newReleases, (v) => set((x) => x.copyWith(newReleases: v))),
+        row('Reminders', "Titles you saved, when they're out.", p.reminders, (v) => set((x) => x.copyWith(reminders: v))),
         row('Account and billing', 'Receipts, renewals and security alerts. Always on.', true, null),
       ]),
     ]);

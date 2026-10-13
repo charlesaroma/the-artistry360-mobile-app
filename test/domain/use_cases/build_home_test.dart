@@ -9,7 +9,7 @@ import '../../../testing/models/films.dart';
 void main() {
   final films = [
     film('a', views: 5, releaseAt: DateTime(2026, 1), access: AccessTier.free, categoryIds: ['cat_drama']),
-    film('b', views: 50, releaseAt: DateTime(2026, 6), type: 'class', featured: true),
+    film('b', views: 50, releaseAt: DateTime(2026, 6), type: 'bts', featured: true),
     film('c', views: 20, releaseAt: DateTime(2025, 3), access: AccessTier.payPerView),
   ];
   List<String> ids(List<Film> f) => [for (final x in f) x.id];
@@ -23,7 +23,7 @@ void main() {
     test('tier, type and category', () {
       expect(ids(resolveRow('tier:free', films)), ['a']);
       expect(ids(resolveRow('tier:ppv', films)), ['c']);
-      expect(ids(resolveRow('type:class', films)), ['b']);
+      expect(ids(resolveRow('type:bts', films)), ['b']);
       expect(ids(resolveRow('category:cat_drama', films)), ['a']);
     });
     test('unknown sources are empty, not errors', () {

@@ -65,7 +65,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             textInputAction: TextInputAction.search,
             style: AppText.body,
             decoration: InputDecoration(
-              hintText: 'Films, series, classes, people',
+              hintText: 'Films, series, documentaries, people',
               prefixIcon: const Icon(Icons.search_rounded),
               isDense: true,
               suffixIcon: _query.isEmpty

@@ -15,13 +15,13 @@
     "slug": "thriller"
   },
   {
-    "id": "cat_masterclass",
-    "name": "Masterclass",
-    "slug": "masterclass"
+    "id": "cat_makingof",
+    "name": "Making Of",
+    "slug": "making-of"
   },
   {
-    "id": "cat_screen",
-    "name": "Screen Acting",
-    "slug": "screen-acting"
+    "id": "cat_local",
+    "name": "Made in Uganda",
+    "slug": "made-in-uganda"
   }
 ]

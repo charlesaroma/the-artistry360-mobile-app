@@ -9,7 +9,7 @@ Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client
 | E-01 | Flutter app, same accounts, plans and content as the web | Whole plan; one API |
 | E-02 | Email, phone OTP, Google; Sign in with Apple on iOS | Section 6 |
 | E-03 | Home, catalogue, search, title, HLS player, continue watching, My List, profile | Sections 1, 7 |
-| E-04 | Live classes and push reminders | Section 8 |
+| E-04 | ~~Live classes and push reminders~~ Dropped: no classes in streaming | Section 8 |
 | E-05 | Free ad-supported titles through AdMob | Sections 3, 7 |
 | E-06 | Voting and academy stay on the website. **The app doesn't link to them** (decided 30 Sep 2026) | `06-account.md` |
 | E-07 | Purchases follow the store rules: in-app purchases through Apple and Google billing (changed from reader-style, 30 Sep 2026) | Section 2 |
@@ -26,7 +26,7 @@ Status: phase A1 started (30 Sep 2026); see section 12. Requirements: the Client
 | Title | Poster, age-rating badge and content warnings, story, cast and crew, **seasons and episodes** for series, rate (like, love, not for me), My List, share |
 | Player | See section 7 |
 | My List | Saved titles and Continue Watching |
-| Live classes | Timetable, reminders, join the live stream, class chat |
+| ~~Live classes~~ | Dropped (client, 13 Oct 2026): no classes in the app or on the stream site |
 | Account | Everything in the app, no website links: membership and payments, profile and sign-in, devices, playback, notifications, viewing activity, privacy and data (delete account), help, legal, about, sign out. See **`06-account.md`** |
 | Links out (E-06) | None. Voting and the academy stay on the main website and aren't linked from the app |
 | Legal | Terms, Privacy, Refunds, Community, Cookies & Ads, Copyright, **shown inside the app** from the same text as the website |
@@ -71,7 +71,7 @@ Not in v1: downloads (PRD: none), Chromecast and AirPlay casting, profiles, comm
 | Preferences | `shared_preferences` | Playback settings: auto next, skip intro, subtitles, data saver |
 | Video | `video_player` (ExoPlayer and AVPlayer: HLS, picture-in-picture) with our own controls | Native players handle HLS best. Spike `media_kit` in week 1 in case quality or subtitle track choice needs it |
 | Ads | `interactive_media_ads` (IMA pre-roll, the same VAST tag as the web) and `google_mobile_ads` (AdMob, MOU) | Free tier only; subscribers see none |
-| Push | `firebase_messaging` (FCM; APNs through Firebase) + `flutter_local_notifications` | Live class reminders |
+| Push | `firebase_messaging` (FCM; APNs through Firebase) + `flutter_local_notifications` | New-release and saved-title reminders |
 | Crashes | Firebase Crashlytics | |
 | Live chat | `socket_io_client` | The same Socket.IO server as the web |
 
@@ -184,12 +184,9 @@ A Studio upload, edit or scheduled release reaches the app without a pull-to-ref
 - Free tier: an IMA pre-roll (the Studio's ad settings), plus AdMob placements agreed with the Client.
 - Protection: Android `FLAG_SECURE` blocks screenshots and screen recording of the player. iOS detects screen capture and blurs the video.
 
-## 8. Live classes
+## 8. No classes
 
-A timetable from `GET academy/live-classes?upcoming=true`, then:
-- **Remind me:** a local notification, plus a server push if the class time changes.
-- **Join:** the live HLS stream.
-- **Chat:** a Socket.IO room for the class.
+Dropped (Alexon, 13 Oct 2026): the app and the stream site carry no classes at all, live or recorded. Streaming is films, series, shorts, documentaries and behind the scenes. Academy classes live on theartistry360.com only.
 
 ## 9. Deep links
 
@@ -214,7 +211,7 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
 |---|---|---|
 | A1 | Shell | Flavors, theme, router, dio and errors, sign in (email, Google, Apple), home, Films, title page |
 | A2 | Watching | Player, progress and resume, series, My List, search, Account |
-| A3 | Live and ads | Live classes, chat, reminders and push, IMA and AdMob |
+| A3 | Push and ads | Reminders and push, IMA and AdMob |
 | A4 | Release | Deep links, store listings, privacy forms, TestFlight and internal testing, release |
 
 ## 12. Progress

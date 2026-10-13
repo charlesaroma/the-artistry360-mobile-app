@@ -28,7 +28,7 @@ class AboutScreen extends ConsumerWidget {
           if (version.isNotEmpty) Text('Version $version', style: AppText.small),
           const SizedBox(height: AppSpace.md),
           Text(
-            'Films, series and class replays from The Artistry360, made in Kampala.',
+            'Films, series and documentaries from The Artistry360, made in Kampala.',
             textAlign: TextAlign.center,
             style: AppText.body.copyWith(color: AppColors.textSecondary),
           ),

@@ -1,5 +1,5 @@
 // ─── Taxonomy ─────────────────────────────────────────────────────
-// Types (Film, Series, Class Replay…) and categories (Drama, Comedy…),
+// Types (Film, Series, Documentary…) and categories (Drama, Comedy…),
 // edited in the Studio. Pure Dart.
 
 /// A type or a category: an id and the name shown to members.

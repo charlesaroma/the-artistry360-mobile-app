@@ -2,7 +2,7 @@
   "community": {
     "enabled": true,
     "heading": "Join the Artistry360 community",
-    "body": "Get new releases, class times and behind-the-scenes first.",
+    "body": "Get new releases and behind-the-scenes first.",
     "channelUrl": "https://whatsapp.com/channel/0029VaA360StreamSample",
     "groupUrl": "https://chat.whatsapp.com/A360StreamCommunitySample"
   },
@@ -40,9 +40,9 @@
       "enabled": true
     },
     {
-      "id": "classes",
-      "label": "Class Replays",
-      "source": "type:class",
+      "id": "bts",
+      "label": "Behind the Scenes",
+      "source": "type:bts",
       "enabled": true
     },
     {

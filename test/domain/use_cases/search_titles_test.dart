@@ -9,7 +9,7 @@ Film f(String id, String title, {String type = 'film', int? year, AccessTier acc
 void main() {
   final catalogue = [
     f('1', 'Kings & Queens', year: 2025, backdrop: 'b1'),
-    f('2', 'Monologue Masterclass', type: 'class', year: 2026, access: AccessTier.free),
+    f('2', 'Finding the Want', type: 'bts', year: 2026, access: AccessTier.free),
     f('3', 'Campus Lights', type: 'series', year: 2026, series: true, backdrop: 'b3'),
     f('4', 'Boda Nights', year: 2024, synopsis: 'A rider crosses Kampala after midnight.'),
   ];

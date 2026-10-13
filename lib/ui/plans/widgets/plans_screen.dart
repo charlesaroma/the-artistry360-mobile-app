@@ -64,7 +64,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
                   const SizedBox(height: AppSpace.sm),
                   Text(
                     current == null
-                        ? 'Every film, series and class replay. No ads. Watch on the app and the web.'
+                        ? 'Every film, series and documentary. No ads. Watch on the app and the web.'
                         : 'Renews ${shortDate(sub!.renewsAt)}. Switch plans here; cancel any time in your store subscriptions.',
                     style: AppText.lead.copyWith(fontSize: 15),
                   ),

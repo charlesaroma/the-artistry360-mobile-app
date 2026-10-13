@@ -76,7 +76,7 @@ class _PaywallState extends ConsumerState<_Paywall> {
               if (plan != null) ...[
                 Text('Choose a plan', style: AppText.subheading),
                 const SizedBox(height: AppSpace.xs),
-                Text('Every film, series and class replay, with no ads.', style: AppText.small),
+                Text('Every film, series and documentary, with no ads.', style: AppText.small),
                 const SizedBox(height: AppSpace.lg),
                 for (final p in plans) ...[
                   PlanCard(plan: p, selected: p.id == plan.id, onTap: () => setState(() => _planId = p.id)),

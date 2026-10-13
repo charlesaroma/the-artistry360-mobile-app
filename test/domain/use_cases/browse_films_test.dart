@@ -9,7 +9,7 @@ import '../../../testing/models/films.dart';
 void main() {
   final films = [
     film('a', title: 'Boda Nights', views: 90, releaseAt: DateTime(2026, 9), access: AccessTier.payPerView, categoryIds: ['cat_thriller']),
-    film('b', title: 'Acting 101', type: 'class', views: 10, releaseAt: DateTime(2026, 1), access: AccessTier.free, categoryIds: ['cat_masterclass']),
+    film('b', title: 'A Day on Set', type: 'bts', views: 10, releaseAt: DateTime(2026, 1), access: AccessTier.free, categoryIds: ['cat_makingof']),
     film('c', title: 'Kings & Queens', views: 50, releaseAt: DateTime(2025, 6), categoryIds: ['cat_drama'], featured: true),
     film('d', title: 'The Short', type: 'short', views: 5, releaseAt: DateTime(2024, 1), access: AccessTier.free, categoryIds: ['cat_drama']),
   ];
@@ -18,7 +18,7 @@ void main() {
   test('tabs pick their types; All shows everything, newest first', () {
     expect(ids(applyFilter(films, const FilmFilter())), ['a', 'b', 'c', 'd']);
     expect(ids(applyFilter(films, const FilmFilter(tab: 'films'))), ['a', 'c']);
-    expect(ids(applyFilter(films, const FilmFilter(tab: 'classes'))), ['b']);
+    expect(ids(applyFilter(films, const FilmFilter(tab: 'bts'))), ['b']);
     expect(tabOf('nope').id, '', reason: 'unknown tab falls back to All');
     expect(tabForType('short').id, 'shorts');
   });

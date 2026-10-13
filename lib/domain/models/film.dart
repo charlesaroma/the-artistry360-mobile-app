@@ -1,5 +1,5 @@
 // ─── Film ─────────────────────────────────────────────────────────
-// A film, short, class replay, documentary or series, as the app thinks
+// A film, series, short, documentary or behind-the-scenes piece, as the app thinks
 // of it. Named `Film` to stay clear of Flutter's `Title` widget. Pure Dart.
 
 /// One title in the catalogue.

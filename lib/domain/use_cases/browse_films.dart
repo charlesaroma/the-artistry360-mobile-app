@@ -21,7 +21,6 @@ const filmTabs = [
   FilmTab('films', 'Films', ['film']),
   FilmTab('series', 'Series', ['series']),
   FilmTab('shorts', 'Shorts', ['short']),
-  FilmTab('classes', 'Classes', ['class']),
   FilmTab('documentaries', 'Documentaries', ['documentary']),
   FilmTab('bts', 'Behind the Scenes', ['bts']),
 ];
@@ -99,7 +98,7 @@ List<Film> applyFilter(List<Film> films, FilmFilter filter) {
 }
 
 /// Genres worth offering for these titles: the categories they actually use,
-/// so Films offers Drama and Comedy and Classes offers Masterclass.
+/// so Films offers Drama and Comedy and Behind the Scenes offers Making Of.
 List<Tag> genresFor(List<Film> films, List<Tag> categories) {
   final used = {for (final f in films) ...f.categoryIds};
   return categories.where((c) => used.contains(c.id)).toList();

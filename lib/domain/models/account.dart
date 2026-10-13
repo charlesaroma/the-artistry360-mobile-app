@@ -44,7 +44,7 @@ class NotificationPrefs {
   const NotificationPrefs({this.newReleases = true, this.reminders = true});
   final bool newReleases;
 
-  /// Live classes and titles you saved coming out.
+  /// Titles you saved, when they come out.
   final bool reminders;
 
   NotificationPrefs copyWith({bool? newReleases, bool? reminders}) =>

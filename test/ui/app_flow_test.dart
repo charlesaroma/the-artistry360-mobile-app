@@ -107,7 +107,7 @@ void main() {
 
     // A free title can be played by any signed-in member.
     await backToHome();
-    await openFromSearch('monologue', 'Monologue Masterclass: Finding the Want');
+    await openFromSearch('finding the want', 'Finding the Want: On Set with Alexon');
     expect(find.text('Play'), findsOneWidget);
     expect(find.text('Subscribe to watch'), findsNothing);
 

@@ -25,8 +25,8 @@ class PurchaseFinePrint extends ConsumerWidget {
     final account = ios ? 'Apple Account' : 'Google account';
     final text = subscription
         ? 'Payment is charged to your $account when you confirm. Plans renew automatically at the same price until you cancel, '
-            'at least 24 hours before the renewal date, in your $store subscriptions. Films are rented for 24 hours from first play.'
-        : 'Payment is charged to your $account when you confirm. The film is yours to watch for 24 hours from when you first press Play.';
+            'at least 24 hours before the renewal date, in your $store subscriptions. Films are rented for 24 hours from payment.'
+        : 'Payment is charged to your $account when you confirm. The film is yours to watch for 24 hours from when you pay.';
 
     Widget link(String label, VoidCallback onTap) => TextButton(
           onPressed: onTap,

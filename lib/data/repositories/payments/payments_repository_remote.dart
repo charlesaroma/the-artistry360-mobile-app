@@ -63,7 +63,8 @@ class PaymentsRepositoryRemote implements PaymentsRepository {
   @override
   Future<Member> rent(FilmOffer film) {
     final f = _catalog?.films.offers.where((x) => x.titleId == film.titleId).firstOrNull;
-    final id = f?.store.idFor(apple: _store.isApple);
+    // The product for the price stage right now (early access, premiere or standard).
+    final id = f?.offerAt(DateTime.now())?.store.idFor(apple: _store.isApple);
     if (id != null) _filmFor[id] = film.titleId;
     return _buy(id, consumable: true);
   }

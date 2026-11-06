@@ -29,7 +29,7 @@ class TitleActions extends ConsumerWidget {
     final action = ref.watch(playActionProvider(film));
     final saved = ref.watch(myLibraryProvider.select((l) => l.value?.onList(film.id) ?? false));
     final rent = film.access == AccessTier.payPerView;
-    final price = ref.watch(storeCatalogProvider.select((c) => rent ? c.value?.films[film.id]?.priceLabel : null));
+    final price = ref.watch(storeCatalogProvider.select((c) => rent ? c.value?.films[film.id]?.quoteAt(DateTime.now()).priceLabel : null));
 
     Future<void> play({bool fromStart = false}) async {
       if (!action.allowed && !await showPaywall(context, film)) return;
@@ -51,7 +51,7 @@ class TitleActions extends ConsumerWidget {
       ],
       if (!action.allowed) ...[
         const SizedBox(height: AppSpace.sm),
-        Text(rent ? 'Watch for 24 hours from when you first press Play.' : 'Included with every plan, with no ads.', style: AppText.small, textAlign: TextAlign.center),
+        Text(rent ? 'Watch for 24 hours from when you pay.' : 'Included with every plan, with no ads.', style: AppText.small, textAlign: TextAlign.center),
       ],
       const SizedBox(height: AppSpace.lg),
       // ── Rate · My List · Share ──

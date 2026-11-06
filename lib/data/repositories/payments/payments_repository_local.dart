@@ -28,11 +28,7 @@ class PaymentsRepositoryLocal implements PaymentsRepository {
   Future<Member> subscribe(Plan plan) async {
     final me = _me();
     await demoLatency(1200);
-    final days = switch (plan.interval) {
-      PlanInterval.month => 30,
-      PlanInterval.quarter => 91,
-      PlanInterval.year => 365,
-    };
+    final days = plan.interval.days;
     return _members.save(Member(
       id: me.id,
       name: me.name,

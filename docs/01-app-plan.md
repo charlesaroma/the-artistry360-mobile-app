@@ -286,7 +286,7 @@ Each phase needs the API modules from the website repo's `docs/17-api-server.md`
   3. the server confirms the receipt (`POST payments/apple|google/verify`);
   4. only then is the purchase completed with the store.
 - **Later confirmations:** renewals, restores and "Ask to Buy" approvals are confirmed as they arrive and update the member.
-- **Paywall on a locked title:** "Rent · UGX 1,000" (24 hours from payment; the price follows the premiere: early access, premiere, then standard, see docs/04) for pay-per-view, and "Subscribe to watch" with the plan cards for plan titles. Episodes open it too.
+- **Paywall on a locked title:** "Rent · UGX <fee>" (24 hours from payment; one fee the client edits any time, see docs/04) for pay-per-view, and "Subscribe to watch" with the plan cards for plan titles. Episodes open it too.
 - **Plans screen** (`/plans`): the current plan is marked, with switching plans.
 - **The stores' required small print:** auto-renewal, cancelling in the store, charged to your Apple or Google account, Terms, Privacy, and Restore purchases.
 - **Legal pages in the app** (`/legal/:doc`) from the website's own text. They're exported to `assets/demo/legal/` and are also the offline fallback, and they open when signed out.

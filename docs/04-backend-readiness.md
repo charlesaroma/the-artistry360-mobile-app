@@ -49,7 +49,7 @@ Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design
 | Subtitles | `PlaybackRepository.captionText(caption)` | the caption file's https URL (site-relative paths resolve against the stream site), fetched **without** the member's token | — |
 | Player progress | `LibraryRepository.saveProgress(...)` every 5 s and on exit | `PUT library/progress` `{ titleId, episodeId?, seconds, duration, done }` (new) | Yes |
 | Viewing activity | `removeProgress(id)`, `clearProgress` | `DELETE library/progress[/:titleId]` (new) | Yes |
-| Plans and film rentals for sale | `PaymentsRepository.catalog` | `GET payments/catalog` → `{ plans[{ id, name, priceUGX, interval, benefits, highlight, store{ apple, google } }], films{ rentalHours, offers[{ titleId, priceUGX, store }] } }` (new) | Yes |
+| Plans and film rentals for sale | `PaymentsRepository.catalog` | `GET payments/catalog` → `{ plans[{ id, name, priceUGX, interval, benefits, highlight, store{ apple, google } }], films{ rentalHours (24), offers[{ titleId, priceUGX, store } or { titleId, premiereAt, premiereDays, stages{ early, premiere, standard: { priceUGX, store } } }] } }`; a plan may also carry `period{ name, days }` for an editable billing period (weekly…) (new) | Yes |
 | Subscribe, rent | `subscribe(plan)`, `rent(film)` → the store sheet, then | `POST payments/apple/verify` `{ productId, transactionId, receipt, titleId? }`, `POST payments/google/verify` `{ productId, purchaseToken, titleId? }` → the member (new) | Yes |
 | Renewals, refunds, Ask to Buy | `PaymentsRepository.updates` (store stream) | + App Store Server Notifications v2 and Google RTDN webhooks on the server (new) | — |
 | Restore purchases | `restore()` | the store, then the verify endpoints | Yes |
@@ -73,3 +73,11 @@ Endpoints are relative to `/api/v1`. **new** marks ones to add to the API design
 1. The endpoint exists on staging and matches the API model; if the shape differs, change the API model (and the demo JSON), never the domain model.
 2. `test/data/model/demo_parity_test.dart` still passes with the updated demo JSON.
 3. Run `flutter run -t lib/main_staging.dart`: each screen shows data, or its offline/error state with Try again. It never shows a crash or a blank screen.
+
+## Pay-per-view premiere pricing (app ready, backend and store setup to do)
+
+A film's price follows its premiere, as on the websites: **early access** before `premiereAt` (UGX 100,000), **premiere** for `premiereDays` after it (50,000), then **standard** (1,000). Each purchase is watched for **24 hours from payment**. The app shows the stage and when it ends ("Premiere price until 26 Dec"), and buys the store product for the stage at the moment of purchase (`lib/domain/models/film_pricing.dart`, the same rule as the websites). A film without a schedule keeps its single `priceUGX` + `store`.
+
+**Store setup (App Store Connect and Play Console):** create **three consumable products shared by every film**, not one per film: `film_100000`, `film_50000`, `film_1000` (Apple: `com.theartistry360.stream.film.100000` / `.50000` / `.1000`). Apple and Google offer fixed price points, so pick the nearest tier; the app shows the store's own price and falls back to the Studio's UGX figure. Prices in the stores can differ from the website because of the stores' commission (MOU 9.1).
+
+**Server (Josh):** `POST payments/apple|google/verify` already receives `productId` and `titleId`. Verify the receipt, then grant the rental `expiresAt = paidAt + 24 h`. The server decides what the stage is, not the app: if the product bought doesn't match the film's stage at that moment (the stage changed while the sheet was open), still grant the rental, since the store has charged the customer, and report the mismatch for review rather than refusing. Return `period{ name, days }` on plans so a new billing period shows correctly. Full contract: the Studio repo's docs/12.

@@ -13,6 +13,7 @@ import 'package:artistry360_stream/ui/core/ui/plan_card.dart';
 import 'package:artistry360_stream/ui/core/ui/purchase_fine_print.dart';
 import 'package:artistry360_stream/ui/core/ui/states.dart';
 import 'package:artistry360_stream/ui/core/view_models/payments_viewmodel.dart';
+import 'package:artistry360_stream/utils/dates.dart';
 
 /// Opens the ways to watch [film]: rent it, or pick a plan. Resolves true
 /// once the member can watch it.
@@ -52,6 +53,7 @@ class _PaywallState extends ConsumerState<_Paywall> {
           error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(storeCatalogProvider)),
           data: (catalog) {
             final rental = widget.film.access == AccessTier.payPerView ? catalog.films[widget.film.id] : null;
+            final quote = rental?.quoteAt(DateTime.now());
             final plans = widget.film.access == AccessTier.subscription ? catalog.plans : const <Plan>[];
             final plan = plans.where((p) => p.id == _planId).firstOrNull ?? plans.where((p) => p.highlight).firstOrNull ?? plans.firstOrNull;
             if (rental == null && plan == null) {
@@ -62,10 +64,14 @@ class _PaywallState extends ConsumerState<_Paywall> {
               if (rental != null) ...[
                 Text('Rent this film', style: AppText.subheading),
                 const SizedBox(height: AppSpace.xs),
-                Text('Yours to watch for ${catalog.rentalHours} hours from when you first press Play.', style: AppText.small),
+                Text('Yours to watch for ${catalog.rentalHours} hours from when you pay.', style: AppText.small),
+                if (quote!.stage.label.isNotEmpty) ...[
+                  const SizedBox(height: AppSpace.xs),
+                  Text(quote.changesAt == null ? quote.stage.label : '${quote.stage.label} until ${shortDate(quote.changesAt!)}', style: AppText.small.copyWith(color: AppColors.brand, fontWeight: FontWeight.w700)),
+                ],
                 const SizedBox(height: AppSpace.lg),
                 AppButton(
-                  label: 'Rent for ${rental.priceLabel}',
+                  label: 'Rent for ${quote.priceLabel}',
                   icon: Icons.play_arrow_rounded,
                   expand: true,
                   loading: busy == rental.titleId,

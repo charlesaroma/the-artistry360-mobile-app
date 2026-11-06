@@ -2,6 +2,25 @@
   "currency": "UGX",
   "plans": [
     {
+      "id": "plan_weekly",
+      "name": "Weekly",
+      "priceUGX": 6000,
+      "interval": "week",
+      "period": {
+        "name": "Weekly",
+        "days": 7
+      },
+      "benefits": [
+        "Every film, series and documentary",
+        "No ads"
+      ],
+      "highlight": false,
+      "store": {
+        "apple": "com.theartistry360.stream.plan.weekly",
+        "google": "plan_weekly"
+      }
+    },
+    {
       "id": "plan_monthly",
       "name": "Monthly",
       "priceUGX": 20000,
@@ -50,30 +69,90 @@
     }
   ],
   "films": {
-    "rentalHours": 48,
+    "rentalHours": 24,
     "offers": [
       {
         "titleId": "ttl_004",
-        "priceUGX": 10000,
-        "store": {
-          "apple": "com.theartistry360.stream.film.10000",
-          "google": "film_10000"
+        "premiereAt": "2027-01-15T18:00:00Z",
+        "premiereDays": 14,
+        "stages": {
+          "early": {
+            "priceUGX": 100000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.100000",
+              "google": "film_100000"
+            }
+          },
+          "premiere": {
+            "priceUGX": 50000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.50000",
+              "google": "film_50000"
+            }
+          },
+          "standard": {
+            "priceUGX": 1000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.1000",
+              "google": "film_1000"
+            }
+          }
         }
       },
       {
         "titleId": "ttl_012",
-        "priceUGX": 8000,
-        "store": {
-          "apple": "com.theartistry360.stream.film.8000",
-          "google": "film_8000"
+        "premiereAt": "2026-11-01T18:00:00Z",
+        "premiereDays": 14,
+        "stages": {
+          "early": {
+            "priceUGX": 100000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.100000",
+              "google": "film_100000"
+            }
+          },
+          "premiere": {
+            "priceUGX": 50000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.50000",
+              "google": "film_50000"
+            }
+          },
+          "standard": {
+            "priceUGX": 1000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.1000",
+              "google": "film_1000"
+            }
+          }
         }
       },
       {
         "titleId": "ttl_013",
-        "priceUGX": 5000,
-        "store": {
-          "apple": "com.theartistry360.stream.film.5000",
-          "google": "film_5000"
+        "premiereAt": "2026-09-01T18:00:00Z",
+        "premiereDays": 14,
+        "stages": {
+          "early": {
+            "priceUGX": 100000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.100000",
+              "google": "film_100000"
+            }
+          },
+          "premiere": {
+            "priceUGX": 50000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.50000",
+              "google": "film_50000"
+            }
+          },
+          "standard": {
+            "priceUGX": 1000,
+            "store": {
+              "apple": "com.theartistry360.stream.film.1000",
+              "google": "film_1000"
+            }
+          }
         }
       }
     ]

@@ -111,7 +111,10 @@ class PlaybackSession extends ChangeNotifier {
 
       final v = deps.openVideo(Uri.parse(g.url));
       await v.initialize();
-      if (_disposed) return v.dispose();
+      if (_disposed) {
+        await v.dispose();
+        return;
+      }
       video = v..addListener(_onTick);
 
       await _resume(v, f);

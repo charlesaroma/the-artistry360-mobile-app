@@ -114,7 +114,7 @@ class FilmOfferApiModel {
       premiereDays: premiereDays,
       stagePrices: {
         for (final e in stages.entries)
-          if (FilmStage.values.asNameMap()[e.key] case final stage?) stage: price(e.value.store.idFor(apple: apple), e.value.priceUGX),
+          ?FilmStage.values.asNameMap()[e.key]: price(e.value.store.idFor(apple: apple), e.value.priceUGX),
       },
     );
   }
